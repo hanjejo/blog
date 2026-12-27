@@ -107,6 +107,7 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
   const mainEl = createFakeElement('main', { 'data-post-main': '' });
   const h1 = createFakeElement('h1', {}, '온톨로지 기초');
   const tocH2 = createFakeElement('h2', {}, '목차');
+  const tocUl = createFakeElement('ul', {}, '');
   const h2First = createFakeElement('h2', { id: 'sec-1' }, '1. 개념');
   const pFirst = createFakeElement('p', {}, '첫 번째 본문');
   const h2Second = createFakeElement('h2', { id: 'sec-2' }, '2. 구조');
@@ -115,7 +116,7 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
   const pThird = createFakeElement('p', {}, '세 번째 본문');
   const stepFooter = createFakeElement('nav', { 'data-step-footer': '' });
 
-  [h1, tocH2, h2First, pFirst, h2Second, pSecond, h2Third, pThird, stepFooter].forEach((el) => {
+  [h1, tocH2, tocUl, h2First, pFirst, h2Second, pSecond, h2Third, pThird, stepFooter].forEach((el) => {
     mainEl.appendChild(el);
   });
 
@@ -176,6 +177,8 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
     fakeDocument,
     fakeWindow,
     mainEl,
+    tocH2,
+    tocUl,
     pSecond,
     modeToggle,
     allBtn,
@@ -252,6 +255,9 @@ describe('initPostReader DOM 컨트롤러', () => {
     assert.equal(sections[2].getAttribute('hidden'), 'until-found');
     assert.equal(fixture.stepFooter.hidden, false);
     assert.equal(fixture.stepProgressEl.textContent, '2 / 3 단계');
+    assert.equal(fixture.tocH2.getAttribute('data-inline-toc'), '');
+    assert.equal(fixture.tocUl.getAttribute('data-inline-toc'), '');
+    assert.equal(fixture.mainEl.classList.contains('is-step-mode'), true);
     assert.equal(fixture.historyCalls.at(-1).nextUrl, '/blog/ontology/basics.html?mode=step&step=2');
   });
 

@@ -371,12 +371,20 @@
   .post-side-toc {
     display: none;
   }
+  /* 단계별 보기에서는 상단 스텝 바가 목차를 대신하므로 인라인 목차를 숨긴다. */
+  .post-main.is-step-mode [data-inline-toc] {
+    display: none;
+  }
   @media (min-width: 1280px) {
     .post-layout-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 264px;
       gap: 40px;
       align-items: start;
+    }
+    /* 와이드 화면에서는 우측 Sticky 목차가 항상 보이므로 본문 상단 인라인 목차를 숨긴다. */
+    .post-main [data-inline-toc] {
+      display: none;
     }
     .post-side-toc {
       display: block;

@@ -68,6 +68,7 @@
     const children = Array.prototype.slice.call(mainEl.children || []);
     const sections = [];
     let current = null;
+    let expectTocList = false;
 
     children.forEach(function (node) {
       // 하단 이전/다음 내비게이션은 마지막 섹션 안으로 묶이지 않도록 제외한다.
@@ -79,11 +80,19 @@
       const text = (node.textContent || '').trim();
       const isTocHeading = tag === 'H2' && text === '목차';
 
-      // "목차" 헤딩과 바로 뒤의 kramdown 목차 리스트는 도입부로 유지한다.
+      // "목차" 헤딩과 바로 뒤의 kramdown 목차 리스트를 인라인 목차로 표시해 와이드·단계별 화면에서 숨길 수 있게 한다.
       if (isTocHeading) {
+        node.setAttribute('data-inline-toc', '');
+        expectTocList = true;
         current = null;
         return;
       }
+      if (expectTocList && (tag === 'UL' || tag === 'OL')) {
+        node.setAttribute('data-inline-toc', '');
+        expectTocList = false;
+        return;
+      }
+      expectTocList = false;
 
       if (tag === 'H2') {
         const wrapper = doc.createElement('section');
@@ -197,6 +206,9 @@
     // 현재 모드와 단계에 맞춰 섹션 표시, 버튼 상태, 진행 문구, URL을 동기화한다.
     function render(syncUrl) {
       const isStepMode = currentMode === MODE_STEP;
+      if (mainEl.classList && typeof mainEl.classList.toggle === 'function') {
+        mainEl.classList.toggle('is-step-mode', isStepMode);
+      }
 
       // 섹션 가시성 갱신 (단계별 모드에서는 현재 단계 외 섹션을 hidden="until-found"로 숨김)
       sections.forEach(function (sec) {

@@ -7,10 +7,15 @@ const {
   ALL_TAG,
   parsePostTags,
   normalizeTag,
+  normalizeQuery,
   matchesTag,
+  matchesQuery,
   readTagFromSearch,
+  readQueryFromSearch,
   buildTagUrl,
+  buildFilterUrl,
   formatFilterStatus,
+  formatEmptyMessage,
   initTagFilter
 } = require('../assets/js/tag-filter.js');
 
@@ -51,6 +56,15 @@ function createFakeElement(attrs = {}) {
         handler({ target: targetEl });
       }
     },
+    dispatchEvent(type, payload = {}) {
+      const handler = listeners.get(type);
+      if (handler) {
+        handler(payload);
+      }
+    },
+    focus() {
+      element.focused = true;
+    },
     closest(selector) {
       const attrMatch = selector.match(/^\[([^\]]+)\]$/);
       if (attrMatch && attributes.has(attrMatch[1])) {
@@ -72,9 +86,21 @@ function createFakeDomFixture(initialSearch = '') {
     createFakeElement({ 'data-tag-filter': 'RAG' })
   ];
   const postItems = [
-    createFakeElement({ 'data-post-item': '', 'data-tags': 'AI 에이전트' }),
-    createFakeElement({ 'data-post-item': '', 'data-tags': '온톨로지' }),
-    createFakeElement({ 'data-post-item': '', 'data-tags': 'RAG|온톨로지' })
+    createFakeElement({
+      'data-post-item': '',
+      'data-tags': 'AI 에이전트',
+      'data-search-text': 'AI 에이전트 정리 루프 하네스 도구 호출'
+    }),
+    createFakeElement({
+      'data-post-item': '',
+      'data-tags': '온톨로지',
+      'data-search-text': '온톨로지 기초 정리 OWL 추론 지식 그래프'
+    }),
+    createFakeElement({
+      'data-post-item': '',
+      'data-tags': 'RAG|온톨로지',
+      'data-search-text': 'RAG 응용 계층 Hybrid BM25 온톨로지'
+    })
   ];
   const filterList = createFakeElement({ 'data-tag-filter-list': '' });
   filterList.querySelectorAll = () => filterButtons;
@@ -82,6 +108,10 @@ function createFakeDomFixture(initialSearch = '') {
   const postList = createFakeElement({ 'data-post-list': '' });
   postList.querySelectorAll = () => postItems;
 
+  const searchForm = createFakeElement({ 'data-search-form': '' });
+  const searchInput = createFakeElement({ 'data-search-input': '' });
+  searchInput.value = '';
+  const searchClearBtn = createFakeElement({ 'data-search-clear': '' });
   const statusEl = createFakeElement({ 'data-filter-status': '' });
   const emptyStateEl = createFakeElement({ 'data-empty-state': '' });
   const emptyMessageEl = createFakeElement({ 'data-empty-message': '' });
@@ -90,6 +120,9 @@ function createFakeDomFixture(initialSearch = '') {
   const selectorMap = {
     '[data-tag-filter-list]': filterList,
     '[data-post-list]': postList,
+    '[data-search-form]': searchForm,
+    '[data-search-input]': searchInput,
+    '[data-search-clear]': searchClearBtn,
     '[data-filter-status]': statusEl,
     '[data-empty-state]': emptyStateEl,
     '[data-empty-message]': emptyMessageEl,
@@ -127,6 +160,9 @@ function createFakeDomFixture(initialSearch = '') {
     fakeWindow,
     filterList,
     postList,
+    searchForm,
+    searchInput,
+    searchClearBtn,
     filterButtons,
     postItems,
     statusEl,
@@ -257,6 +293,74 @@ describe('initTagFilter DOM 컨트롤러', () => {
     // Assert: 전체 글이 복원되고 빈 상태 영역이 숨겨진다.
     assert.equal(fixture.emptyStateEl.hidden, true);
     assert.deepEqual(fixture.postItems.map((item) => item.hidden), [false, false, false]);
+  });
+
+  it('검색어 입력 시 다중 토큰 AND 매칭으로 필터링하고 지우기 버튼으로 복원한다', () => {
+    // Arrange: 초기 상태의 필터 컨트롤러를 준비한다.
+    const fixture = createFakeDomFixture('');
+    const controller = initTagFilter({ document: fixture.fakeDocument, window: fixture.fakeWindow });
+
+    // Act: "rag bm25" 다중 키워드를 입력한다.
+    fixture.searchInput.value = 'rag bm25';
+    fixture.searchInput.dispatchEvent('input');
+
+    // Assert: 두 토큰을 모두 포함하는 세 번째 글만 표시되고 URL에 q 파라미터가 반영된다.
+    assert.equal(controller.getActiveQuery(), 'rag bm25');
+    assert.deepEqual(fixture.postItems.map((item) => item.hidden), [true, true, false]);
+    assert.equal(fixture.searchClearBtn.hidden, false);
+    assert.equal(fixture.statusEl.textContent, '"rag bm25" 검색 결과: 1개의 글');
+    assert.equal(fixture.historyCalls.at(-1).nextUrl, '/blog/?q=rag+bm25');
+
+    // Act: 지우기 버튼을 클릭한다.
+    fixture.searchClearBtn.dispatchClick(fixture.searchClearBtn);
+
+    // Assert: 검색어와 필터가 초기화되고 입력창에 포커스가 돌아온다.
+    assert.equal(fixture.searchInput.value, '');
+    assert.equal(fixture.searchInput.focused, true);
+    assert.equal(fixture.searchClearBtn.hidden, true);
+    assert.deepEqual(fixture.postItems.map((item) => item.hidden), [false, false, false]);
+  });
+
+  it('태그 필터와 검색어를 함께 조합하고 초기화 버튼으로 둘 다 복원한다', () => {
+    // Arrange: ?tag=온톨로지&q=bm25 조합 URL로 초기화한다.
+    const fixture = createFakeDomFixture('?tag=%EC%98%A8%ED%86%A8%EB%A1%9C%EC%A7%80&q=bm25');
+    const controller = initTagFilter({ document: fixture.fakeDocument, window: fixture.fakeWindow });
+
+    // Assert: 온톨로지 태그이면서 bm25가 포함된 세 번째 글만 표시된다.
+    assert.equal(controller.getActiveTag(), '온톨로지');
+    assert.equal(controller.getActiveQuery(), 'bm25');
+    assert.equal(fixture.searchInput.value, 'bm25');
+    assert.deepEqual(fixture.postItems.map((item) => item.hidden), [true, true, false]);
+    assert.equal(fixture.statusEl.textContent, '#온톨로지 태그 · "bm25" 검색 결과: 1개의 글');
+
+    // Act: 일치하지 않는 검색어로 변경한 뒤 초기화 버튼을 클릭한다.
+    fixture.searchInput.value = '없는키워드';
+    fixture.searchInput.dispatchEvent('input');
+    assert.equal(fixture.emptyStateEl.hidden, false);
+    assert.equal(fixture.emptyMessageEl.textContent, '#온톨로지 태그에서 "없는키워드"에 해당하는 글이 없습니다.');
+
+    fixture.resetBtn.dispatchClick(fixture.resetBtn);
+
+    // Assert: 태그와 검색어가 모두 초기화된다.
+    assert.equal(controller.getActiveTag(), ALL_TAG);
+    assert.equal(controller.getActiveQuery(), '');
+    assert.equal(fixture.searchInput.value, '');
+    assert.deepEqual(fixture.postItems.map((item) => item.hidden), [false, false, false]);
+  });
+});
+
+describe('검색 순수 함수', () => {
+  it('검색어를 정규화하고 공백 구분 다중 토큰 AND 매칭을 수행한다', () => {
+    // Arrange & Act & Assert: 공백 정규화, 대소문자 무시, 다중 토큰 매칭을 확인한다.
+    assert.equal(normalizeQuery('  Outbox   Saga  '), 'Outbox Saga');
+    assert.equal(matchesQuery('실용적 EDA: Outbox와 Saga 패턴', 'eda outbox'), true);
+    assert.equal(matchesQuery('실용적 EDA: Outbox와 Saga 패턴', 'eda kafka'), false);
+    assert.equal(readQueryFromSearch('?tag=EDA&q=outbox+saga'), 'outbox saga');
+    assert.equal(
+      buildFilterUrl('https://hanjejo.github.io/blog/?ref=home#top', 'EDA', 'outbox'),
+      '/blog/?ref=home&tag=EDA&q=outbox#top'
+    );
+    assert.equal(formatEmptyMessage(ALL_TAG, '없는글'), '"없는글"에 해당하는 글이 없습니다.');
   });
 });
 

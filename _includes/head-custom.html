@@ -214,6 +214,42 @@
   }
 
   /* 글 상세 페이지 상단 탐색 및 태그 바 */
+  .blog-shell {
+    width: 100%;
+    max-width: 1040px;
+    margin: 28px auto 64px;
+    padding: 0 18px;
+    box-sizing: border-box;
+  }
+
+  /* 뷰포트 폭 단계별 컨테이너 확장 (모바일 -> 데스크톱 -> 와이드 2단) */
+  @media (min-width: 768px) {
+    .blog-shell {
+      margin: 40px auto 72px;
+      padding: 0 28px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .blog-shell.is-post-page {
+      max-width: min(1360px, 94vw);
+    }
+  }
+
+  /* 본문 이미지(SVG 포함)가 넓은 화면에서 컨테이너 폭에 맞춰 자연스럽게 확대되도록 설정 */
+  .markdown-body img {
+    width: 100%;
+    max-width: 920px;
+    height: auto;
+  }
+
+  /* 반응형 제목 타이포그래피 (WCAG 1.4.4 200% 확대 준수) */
+  .markdown-body h1 {
+    font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.25rem);
+  }
+  .markdown-body h2 {
+    font-size: clamp(1.28rem, 1.12rem + 0.65vw, 1.65rem);
+  }
+
   .post-topbar {
     margin-bottom: 20px;
     padding-bottom: 12px;
@@ -226,6 +262,12 @@
     justify-content: space-between;
     gap: 10px 16px;
   }
+  .post-nav-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
   .markdown-body .post-back-link {
     font-size: 0.92em;
     font-weight: 600;
@@ -233,6 +275,195 @@
   }
   .markdown-body .post-back-link:hover {
     text-decoration: underline;
+  }
+
+  /* 전체 보기 / 단계별 보기 전환 토글 */
+  .reader-mode-toggle {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--blog-border);
+    border-radius: 999px;
+    background-color: var(--blog-surface);
+    gap: 2px;
+  }
+  .reader-mode-btn {
+    min-block-size: 30px;
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--blog-text-muted);
+    font: inherit;
+    font-size: 0.84em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .reader-mode-btn:hover {
+    color: var(--blog-text);
+  }
+  .reader-mode-btn.is-active,
+  .reader-mode-btn[aria-pressed="true"] {
+    background-color: var(--blog-chip-active-bg);
+    color: var(--blog-chip-active-text);
+  }
+
+  /* 단계별 보기 상단 스텝 바 */
+  .step-bar {
+    margin: 0 0 22px;
+    padding: 14px 16px;
+    border: 1px solid var(--blog-border);
+    border-radius: 10px;
+    background-color: var(--blog-surface);
+  }
+  .step-bar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .step-progress {
+    font-size: 0.86em;
+    font-weight: 600;
+    color: var(--blog-accent);
+  }
+  .markdown-body .step-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .markdown-body .step-chip-list li {
+    margin: 0;
+  }
+  .step-chip {
+    min-block-size: 30px;
+    padding: 4px 11px;
+    border: 1px solid var(--blog-border);
+    border-radius: 999px;
+    background-color: var(--blog-bg);
+    color: var(--blog-text);
+    font: inherit;
+    font-size: 0.82em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .step-chip:hover {
+    background-color: var(--blog-surface-hover);
+    border-color: var(--blog-accent-border);
+  }
+  .step-chip.is-active {
+    background-color: var(--blog-chip-active-bg);
+    border-color: var(--blog-chip-active-bg);
+    color: var(--blog-chip-active-text);
+  }
+
+  /* 포스트 본문 + 와이드 화면 우측 Sticky 목차 2단 레이아웃 */
+  .post-layout-grid {
+    display: block;
+  }
+  .post-main {
+    min-width: 0;
+  }
+  .post-side-toc {
+    display: none;
+  }
+  @media (min-width: 1280px) {
+    .post-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 264px;
+      gap: 40px;
+      align-items: start;
+    }
+    .post-side-toc {
+      display: block;
+      position: sticky;
+      top: 28px;
+      max-height: calc(100dvh - 56px);
+      overflow-y: auto;
+    }
+  }
+  .side-toc-card {
+    padding: 14px 16px;
+    border: 1px solid var(--blog-border);
+    border-radius: 10px;
+    background-color: var(--blog-surface);
+  }
+  .side-toc-title {
+    margin: 0 0 10px;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--blog-text-muted);
+    letter-spacing: 0.02em;
+  }
+  .markdown-body .side-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .markdown-body .side-toc-list li {
+    margin: 0;
+  }
+  .markdown-body .side-toc-link {
+    display: block;
+    padding: 4px 8px;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+    color: var(--blog-text-muted);
+    font-size: 0.84em;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .markdown-body .side-toc-link:hover {
+    color: var(--blog-text);
+    background-color: var(--blog-surface-hover);
+    text-decoration: none;
+  }
+  .markdown-body .side-toc-link.is-current {
+    border-left-color: var(--blog-accent);
+    background-color: var(--blog-accent-subtle);
+    color: var(--blog-accent);
+    font-weight: 600;
+  }
+
+  /* 단계별 보기 하단 이전/다음 버튼 */
+  .step-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--blog-border);
+  }
+  .step-nav-btn {
+    min-block-size: 38px;
+    padding: 8px 16px;
+    border: 1px solid var(--blog-border);
+    border-radius: 8px;
+    background-color: var(--blog-surface);
+    color: var(--blog-text);
+    font: inherit;
+    font-size: 0.92em;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .step-nav-btn:hover:not(:disabled) {
+    background-color: var(--blog-surface-hover);
+    border-color: var(--blog-accent-border);
+  }
+  .step-nav-btn.is-primary:not(:disabled) {
+    background-color: var(--blog-chip-active-bg);
+    border-color: var(--blog-chip-active-bg);
+    color: var(--blog-chip-active-text);
+  }
+  .step-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   /* 터치 기기(coarse pointer)에서 버튼 터치 영역 확보 */

@@ -62,16 +62,27 @@ def strip_fenced_code(text: str) -> list[tuple[int, str]]:
     return lines
 
 
+def strip_front_matter(lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
+    # 문서 최상단의 YAML Front Matter(--- ... ---) 구간을 건너뛰어 본문 줄만 반환한다.
+    if not lines or lines[0][1].strip() != "---":
+        return lines
+    for idx in range(1, len(lines)):
+        if lines[idx][1].strip() == "---":
+            return lines[idx + 1 :]
+    return lines
+
+
 def lint_post_structure(path: Path, text: str) -> list[str]:
     # 블로그 본문(*/*.md)의 H1, kramdown 목차, H2 순차 번호, 헤딩 깊이 점프를 검증한다.
     errors: list[str] = []
     rel = path.relative_to(ROOT)
-    lines = strip_fenced_code(text)
+    lines = strip_front_matter(strip_fenced_code(text))
 
-    # 1. 문서 첫 줄에 H1 제목이 하나만 있는지 확인한다.
+    # 1. 본문 첫 비공백 줄에 H1 제목이 하나만 있는지 확인한다.
+    first_non_empty = next(((ln, l) for ln, l in lines if l.strip()), None)
     h1_lines = [(ln, l) for ln, l in lines if l.startswith("# ")]
-    if len(h1_lines) != 1 or h1_lines[0][0] != 1:
-        errors.append(f"{rel}: 첫 줄에 H1(# 제목)이 정확히 1개 있어야 합니다.")
+    if len(h1_lines) != 1 or first_non_empty is None or h1_lines[0][0] != first_non_empty[0]:
+        errors.append(f"{rel}: 본문 첫 줄에 H1(# 제목)이 정확히 1개 있어야 합니다.")
 
     # 2. kramdown 자동 목차({: .no_toc } + {:toc}) 설정 여부를 확인한다.
     if "{: .no_toc }" not in text or "{:toc}" not in text:

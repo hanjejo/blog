@@ -1,4 +1,4 @@
-name: Markdown Lint
+name: Blog Validation & Build
 
 on:
   pull_request:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  lint:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,5 +18,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run markdown structure & link lint
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run markdown structure, code-fence, link & README lint
         run: python3 scripts/lint_markdown.py
+
+      - name: Run Python validation script unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Run JavaScript unit & metadata tests
+        run: node --test tests/*.test.js
+
+      - name: Build site with GitHub Pages Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Verify rendered HTML links, anchors & Rouge syntax highlighting
+        run: python3 scripts/verify_jekyll_site.py _site /blog

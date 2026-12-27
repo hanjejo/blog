@@ -1,62 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290" role="img" aria-label="Plan-and-Execute 다이어그램">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="760" height="294" role="img" aria-label="Plan-and-Execute 다이어그램">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8250df"/>
     </marker>
   </defs>
   <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .node { fill: #f6f8fa; stroke: #57606a; }
+    .node-yellow { fill: #fff8c5; stroke: #9a6700; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; }
+    .node-purple { fill: #fbefff; stroke: #8250df; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 14px; }
+    .sub { fill: #57606a; font-size: 12px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .label-purple { fill: #8250df; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    .line-purple { stroke: #8250df; stroke-width: 1.6; fill: none; }
     @media (prefers-color-scheme: dark) {
-      [fill="#ffffff"] { fill: #0d1117; }
-      [fill="#f6f8fa"] { fill: #151b23; }
-      [fill="#ddf4ff"] { fill: #0c2d6b; }
-      [fill="#dafbe1"] { fill: #12261e; }
-      [fill="#fff8c5"] { fill: #3b2e00; }
-      [fill="#fbefff"] { fill: #2d1b3d; }
-      [fill="#57606a"] { fill: #9198a1; }
-      [fill="#1f2328"] { fill: #e6edf3; }
-      [fill="#8250df"] { fill: #bc8cff; }
-      [stroke="#d0d7de"] { stroke: #3d444d; }
-      [stroke="#57606a"] { stroke: #9198a1; }
-      [stroke="#0969da"] { stroke: #4493f8; }
-      [stroke="#1a7f37"] { stroke: #3fb950; }
-      [stroke="#9a6700"] { stroke: #d29922; }
-      [stroke="#8250df"] { stroke: #bc8cff; }
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-yellow { fill: #3b2e00; stroke: #d29922; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-purple { fill: #2d1b3d; stroke: #bc8cff; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .label-purple { fill: #bc8cff; }
+      .line { stroke: #9198a1; }
+      .line-purple { stroke: #bc8cff; }
+      #arrow path { fill: #9198a1; }
+      #arrow-purple path { fill: #bc8cff; }
     }
   </style>
-  <rect x="1" y="1" width="818" height="288" rx="12" fill="#ffffff" stroke="#d0d7de"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" font-size="14" fill="#1f2328" text-anchor="middle">
-    <rect x="20" y="100" width="80" height="60" rx="8" fill="#f6f8fa" stroke="#57606a"/>
-    <text x="60" y="130" dominant-baseline="central">목표</text>
 
-    <rect x="130" y="100" width="100" height="60" rx="8" fill="#f6f8fa" stroke="#57606a"/>
-    <text x="180" y="130" dominant-baseline="central">Planner</text>
+  <rect class="bg" x="1" y="1" width="878" height="338" rx="14"/>
 
-    <rect x="260" y="100" width="140" height="60" rx="8" fill="#fff8c5" stroke="#9a6700"/>
-    <text x="330" y="130" dominant-baseline="central">Plan (단계 목록)</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Main row -->
+    <rect class="node" x="24" y="112" width="80" height="64" rx="10"/>
+    <text class="title" x="64" y="144" dominant-baseline="central">목표</text>
 
-    <rect x="430" y="100" width="150" height="60" rx="8" fill="#ddf4ff" stroke="#0969da"/>
-    <text x="505" y="130" dominant-baseline="central">Executor (ReAct)</text>
+    <rect class="node" x="140" y="112" width="110" height="64" rx="10"/>
+    <text class="title" x="195" y="135" dominant-baseline="central">Planner</text>
+    <text class="sub" x="195" y="156" dominant-baseline="central">계획 수립</text>
 
-    <rect x="620" y="100" width="150" height="60" rx="8" fill="#f6f8fa" stroke="#57606a"/>
-    <text x="695" y="130" dominant-baseline="central">Verify (검증)</text>
+    <rect class="node-yellow" x="286" y="112" width="140" height="64" rx="10"/>
+    <text class="title" x="356" y="135" dominant-baseline="central">Plan</text>
+    <text class="sub" x="356" y="156" dominant-baseline="central">단계 목록 (외부 상태)</text>
 
-    <rect x="200" y="210" width="160" height="50" rx="8" fill="#fbefff" stroke="#8250df"/>
-    <text x="280" y="235" dominant-baseline="central">Replanner</text>
+    <rect class="node-blue" x="462" y="112" width="160" height="64" rx="10"/>
+    <text class="title" x="542" y="135" dominant-baseline="central">Executor</text>
+    <text class="sub" x="542" y="156" dominant-baseline="central">단계 실행 (ReAct)</text>
 
-    <rect x="620" y="210" width="150" height="50" rx="8" fill="#dafbe1" stroke="#1a7f37"/>
-    <text x="695" y="235" dominant-baseline="central">Done (종료)</text>
+    <rect class="node" x="658" y="112" width="160" height="64" rx="10"/>
+    <text class="title" x="738" y="135" dominant-baseline="central">Verify</text>
+    <text class="sub" x="738" y="156" dominant-baseline="central">단계 결과 검증</text>
 
-    <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
-      <line x1="100" y1="130" x2="130" y2="130"/>
-      <line x1="230" y1="130" x2="260" y2="130"/>
-      <line x1="400" y1="130" x2="430" y2="130"/>
-      <line x1="580" y1="130" x2="620" y2="130"/>
-      <line x1="695" y1="160" x2="695" y2="210"/>
-      <path d="M650,160 V235 H360"/>
-      <line x1="280" y1="210" x2="280" y2="160"/>
+    <!-- Bottom row -->
+    <rect class="node-purple" x="286" y="246" width="140" height="58" rx="10"/>
+    <text class="title" x="356" y="266" dominant-baseline="central">Replanner</text>
+    <text class="sub" x="356" y="286" dominant-baseline="central">남은 계획 수정</text>
+
+    <rect class="node-green" x="658" y="246" width="160" height="58" rx="10"/>
+    <text class="title" x="738" y="266" dominant-baseline="central">Done</text>
+    <text class="sub" x="738" y="286" dominant-baseline="central">종료</text>
+
+    <!-- Standard arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="104" y1="144" x2="138" y2="144"/>
+      <line x1="250" y1="144" x2="284" y2="144"/>
+      <line x1="426" y1="144" x2="460" y2="144"/>
+      <line x1="622" y1="144" x2="656" y2="144"/>
+      <!-- Next step loop -->
+      <path d="M738,112 V58 Q738,50 730,50 H550 Q542,50 542,58 V110"/>
+      <!-- All steps done -->
+      <line x1="738" y1="176" x2="738" y2="244"/>
     </g>
 
-    <text x="695" y="188" font-size="12" fill="#57606a">통과</text>
-    <text x="500" y="226" font-size="12" fill="#57606a">실패 시 계획 수정</text>
+    <!-- Replan arrows -->
+    <g class="line-purple" marker-end="url(#arrow-purple)">
+      <path d="M690,176 V206 Q690,214 682,214 H630 Q622,214 622,222 V267 Q622,275 614,275 H428"/>
+      <line x1="356" y1="246" x2="356" y2="178"/>
+    </g>
+
+    <!-- Labels -->
+    <text class="label" x="640" y="36">통과 (남은 단계 실행)</text>
+    <text class="label" x="750" y="214" text-anchor="start">모든 단계 통과</text>
+    <text class="label-purple" x="525" y="263">실패 시 계획 수정</text>
+    <text class="label-purple" x="344" y="214" text-anchor="end">수정된 계획 반영</text>
   </g>
 </svg>

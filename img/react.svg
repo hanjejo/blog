@@ -1,54 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280" width="780" height="280" role="img" aria-label="ReAct 루프 다이어그램">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="760" height="278" role="img" aria-label="ReAct 루프 다이어그램">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
     </marker>
   </defs>
   <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .node { fill: #f6f8fa; stroke: #57606a; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 14px; }
+    .sub { fill: #57606a; font-size: 12px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
     @media (prefers-color-scheme: dark) {
-      [fill="#ffffff"] { fill: #0d1117; }
-      [fill="#f6f8fa"] { fill: #151b23; }
-      [fill="#ddf4ff"] { fill: #0c2d6b; }
-      [fill="#dafbe1"] { fill: #12261e; }
-      [fill="#fff8c5"] { fill: #3b2e00; }
-      [fill="#fbefff"] { fill: #2d1b3d; }
-      [fill="#57606a"] { fill: #9198a1; }
-      [fill="#1f2328"] { fill: #e6edf3; }
-      [fill="#8250df"] { fill: #bc8cff; }
-      [stroke="#d0d7de"] { stroke: #3d444d; }
-      [stroke="#57606a"] { stroke: #9198a1; }
-      [stroke="#0969da"] { stroke: #4493f8; }
-      [stroke="#1a7f37"] { stroke: #3fb950; }
-      [stroke="#9a6700"] { stroke: #d29922; }
-      [stroke="#8250df"] { stroke: #bc8cff; }
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
     }
   </style>
-  <rect x="1" y="1" width="778" height="278" rx="12" fill="#ffffff" stroke="#d0d7de"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" font-size="14" fill="#1f2328" text-anchor="middle">
-    <rect x="20" y="100" width="90" height="60" rx="8" fill="#f6f8fa" stroke="#57606a"/>
-    <text x="65" y="130" dominant-baseline="central">목표</text>
 
-    <rect x="150" y="100" width="120" height="60" rx="8" fill="#ddf4ff" stroke="#0969da"/>
-    <text x="210" y="130" dominant-baseline="central">Thought (추론)</text>
+  <rect class="bg" x="1" y="1" width="818" height="298" rx="14"/>
 
-    <rect x="320" y="100" width="170" height="60" rx="8" fill="#f6f8fa" stroke="#57606a"/>
-    <text x="405" y="130" dominant-baseline="central">Action (도구 호출)</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Main row -->
+    <rect class="node" x="28" y="110" width="96" height="64" rx="10"/>
+    <text class="title" x="76" y="142" dominant-baseline="central">목표</text>
 
-    <rect x="540" y="100" width="190" height="60" rx="8" fill="#f6f8fa" stroke="#57606a"/>
-    <text x="635" y="130" dominant-baseline="central">Observation (결과)</text>
+    <rect class="node-blue" x="164" y="110" width="150" height="64" rx="10"/>
+    <text class="title" x="239" y="133" dominant-baseline="central">Thought</text>
+    <text class="sub" x="239" y="154" dominant-baseline="central">상황 판단 · 추론</text>
 
-    <rect x="150" y="210" width="200" height="50" rx="8" fill="#dafbe1" stroke="#1a7f37"/>
-    <text x="250" y="235" dominant-baseline="central">Final answer (종료)</text>
+    <rect class="node" x="358" y="110" width="176" height="64" rx="10"/>
+    <text class="title" x="446" y="133" dominant-baseline="central">Action</text>
+    <text class="sub" x="446" y="154" dominant-baseline="central">도구 호출</text>
 
-    <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
-      <line x1="110" y1="130" x2="150" y2="130"/>
-      <line x1="270" y1="130" x2="320" y2="130"/>
-      <line x1="490" y1="130" x2="540" y2="130"/>
-      <path d="M635,100 V50 H210 V100"/>
-      <line x1="210" y1="160" x2="210" y2="210"/>
+    <rect class="node" x="578" y="110" width="212" height="64" rx="10"/>
+    <text class="title" x="684" y="133" dominant-baseline="central">Observation</text>
+    <text class="sub" x="684" y="154" dominant-baseline="central">실행 결과 · 오류 관찰</text>
+
+    <!-- Final answer -->
+    <rect class="node-green" x="144" y="224" width="190" height="52" rx="10"/>
+    <text class="title" x="239" y="242" dominant-baseline="central">Final answer</text>
+    <text class="sub" x="239" y="261" dominant-baseline="central">최종 답변 후 종료</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="124" y1="142" x2="162" y2="142"/>
+      <line x1="314" y1="142" x2="356" y2="142"/>
+      <line x1="534" y1="142" x2="576" y2="142"/>
+      <path d="M684,110 V56 Q684,48 676,48 H247 Q239,48 239,56 V108"/>
+      <line x1="239" y1="174" x2="239" y2="222"/>
     </g>
 
-    <text x="420" y="40" font-size="12" fill="#57606a">Observation를 붙여 다음 스텝</text>
-    <text x="225" y="188" font-size="12" fill="#57606a">충분하면 종료</text>
+    <!-- Labels -->
+    <text class="label" x="462" y="34">Observation을 컨텍스트에 붙여 다음 스텝으로</text>
+    <text class="label" x="253" y="202" text-anchor="start">정보가 충분하면 종료</text>
   </g>
 </svg>

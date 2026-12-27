@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="언더엔지니어링, 적정 균형점(실용적 EDA), 오버엔지니어링 비교 스펙트럼 다이어그램">
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .col-red { fill: #fff5f5; stroke: #cf222e; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .col-blue { fill: #f0f8ff; stroke: #0969da; stroke-width: 2.2; }
+    .col-amber { fill: #fffbeb; stroke: #9a6700; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.1; }
+    .card-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .badge-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1; }
+    .badge-blue { fill: #0969da; stroke: #0969da; stroke-width: 1; }
+    .badge-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 14px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 14.5px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 14px; }
+    .badge-text-red { fill: #cf222e; font-weight: 600; font-size: 11px; }
+    .badge-text-white { fill: #ffffff; font-weight: 700; font-size: 11px; }
+    .badge-text-amber { fill: #9a6700; font-weight: 600; font-size: 11px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .col-red { fill: #251316; stroke: #f85149; }
+      .col-blue { fill: #0e1c2f; stroke: #4493f8; }
+      .col-amber { fill: #241d0c; stroke: #d29922; }
+      .card { fill: #151b23; stroke: #3d444d; }
+      .card-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .badge-red { fill: #3c1618; stroke: #f85149; }
+      .badge-blue { fill: #1f6feb; stroke: #4493f8; }
+      .badge-amber { fill: #35270b; stroke: #d29922; }
+      .h-red { fill: #ff7b72; }
+      .h-blue { fill: #58a6ff; }
+      .h-amber { fill: #e3b341; }
+      .badge-text-red { fill: #ff7b72; }
+      .badge-text-white { fill: #ffffff; }
+      .badge-text-amber { fill: #e3b341; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left Column: Under-engineering -->
+    <rect class="col-red" x="22" y="24" width="256" height="316" rx="12"/>
+    <text class="h-red" x="150" y="50">언더엔지니어링</text>
+    <rect class="badge-red" x="72" y="60" width="156" height="22" rx="11"/>
+    <text class="badge-text-red" x="150" y="71" dominant-baseline="central">단순하지만 운영 사고 빈발</text>
+
+    <rect class="card" x="38" y="96" width="224" height="48" rx="8"/>
+    <text class="title" x="150" y="114" dominant-baseline="central">동기 API 연쇄 호출</text>
+    <text class="sub" x="150" y="131" dominant-baseline="central">부가 기능 장애가 핵심 기능 중단</text>
+
+    <rect class="card" x="38" y="154" width="224" height="48" rx="8"/>
+    <text class="title" x="150" y="172" dominant-baseline="central">Dual Write 방치</text>
+    <text class="sub" x="150" y="189" dominant-baseline="central">DB 커밋 후 발행 실패 시 영구 유실</text>
+
+    <rect class="card" x="38" y="212" width="224" height="48" rx="8"/>
+    <text class="title" x="150" y="230" dominant-baseline="central">멱등성 · DLQ 부재</text>
+    <text class="sub" x="150" y="247" dominant-baseline="central">중복 결제 · 실패 메시지 증발</text>
+
+    <rect class="card" x="38" y="270" width="224" height="48" rx="8"/>
+    <text class="title" x="150" y="288" dominant-baseline="central">쓰기 DB에 무거운 집계 직접 실행</text>
+    <text class="sub" x="150" y="305" dominant-baseline="central">조회 부하가 트랜잭션 지연 유발</text>
+
+    <!-- Center Column: Sweet Spot (Pragmatic EDA) -->
+    <rect class="col-blue" x="294" y="14" width="272" height="334" rx="12"/>
+    <text class="h-blue" x="430" y="42">적정 균형점 (실용적 EDA)</text>
+    <rect class="badge-blue" x="342" y="52" width="176" height="22" rx="11"/>
+    <text class="badge-text-white" x="430" y="63" dominant-baseline="central">대부분의 실무 규모 권장</text>
+
+    <rect class="card-blue" x="310" y="88" width="240" height="44" rx="8"/>
+    <text class="title" x="430" y="104" dominant-baseline="central">기존 상태 기반(CRUD) DB 유지</text>
+    <text class="sub" x="430" y="120" dominant-baseline="central">익숙한 데이터 모델 · 디버깅 단순</text>
+
+    <rect class="card-blue" x="310" y="140" width="240" height="44" rx="8"/>
+    <text class="title" x="430" y="156" dominant-baseline="central">At-least-once + 멱등성 · DLQ</text>
+    <text class="sub" x="430" y="172" dominant-baseline="central">최소 비용으로 중복 · 유실 차단</text>
+
+    <rect class="card-blue" x="310" y="192" width="240" height="44" rx="8"/>
+    <text class="title" x="430" y="208" dominant-baseline="central">Transactional Outbox</text>
+    <text class="sub" x="430" y="224" dominant-baseline="central">로컬 TX로 Dual Write 안전 해결</text>
+
+    <rect class="card-blue" x="310" y="244" width="240" height="44" rx="8"/>
+    <text class="title" x="430" y="260" dominant-baseline="central">2PC 대신 Saga (보상 트랜잭션)</text>
+    <text class="sub" x="430" y="276" dominant-baseline="central">전역 락 없이 서비스 간 정합성 회복</text>
+
+    <rect class="card-blue" x="310" y="296" width="240" height="42" rx="8"/>
+    <text class="title" x="430" y="311" dominant-baseline="central">Event Sourcing 없는 경량 CQRS</text>
+    <text class="sub" x="430" y="327" dominant-baseline="central">조회 병목 영역만 읽기 모델 분리</text>
+
+    <!-- Right Column: Over-engineering -->
+    <rect class="col-amber" x="582" y="24" width="256" height="316" rx="12"/>
+    <text class="h-amber" x="710" y="50">오버엔지니어링</text>
+    <rect class="badge-amber" x="626" y="60" width="168" height="22" rx="11"/>
+    <text class="badge-text-amber" x="710" y="71" dominant-baseline="central">초대규모 외에는 비용 초과</text>
+
+    <rect class="card" x="598" y="96" width="224" height="48" rx="8"/>
+    <text class="title" x="710" y="114" dominant-baseline="central">2PC 분산 트랜잭션</text>
+    <text class="sub" x="710" y="131" dominant-baseline="central">서비스 간 전역 락 · 가용성 저하</text>
+
+    <rect class="card" x="598" y="154" width="224" height="48" rx="8"/>
+    <text class="title" x="710" y="172" dominant-baseline="central">전면 Event Sourcing</text>
+    <text class="sub" x="710" y="189" dominant-baseline="central">영구 스키마 호환 · 업캐스팅 부담</text>
+
+    <rect class="card" x="598" y="212" width="224" height="48" rx="8"/>
+    <text class="title" x="710" y="230" dominant-baseline="central">End-to-End Exactly-once 강제</text>
+    <text class="sub" x="710" y="247" dominant-baseline="central">성능 급락 · 인프라 결합도 폭증</text>
+
+    <rect class="card" x="598" y="270" width="224" height="48" rx="8"/>
+    <text class="title" x="710" y="288" dominant-baseline="central">초기부터 대형 풀스택 일괄 도입</text>
+    <text class="sub" x="710" y="305" dominant-baseline="central">소규모에 Kafka · CDC · 메시 과투자</text>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="370">초고처리량 · 금융 원장 등 특수한 규모를 제외하면, 가운데 균형점이 운영 안정성과 단순성의 최적점이다</text>
+  </g>
+</svg>

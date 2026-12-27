@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="2PC 없는 일관성 확보: Saga 정상 흐름과 실패 시 보상 트랜잭션 다이어그램">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .band-green { fill: #f6f8fa; stroke: #1a7f37; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .band-red { fill: #fff5f5; stroke: #cf222e; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .node-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.3; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13.5px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11.5px; }
+    .tag-red { fill: #cf222e; font-weight: 600; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; }
+    .line-red { stroke: #cf222e; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .band-green { fill: #0f1b14; stroke: #3fb950; }
+      .band-red { fill: #251316; stroke: #f85149; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .node-red { fill: #3c1618; stroke: #f85149; }
+      .h-green { fill: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .tag-red { fill: #ff7b72; }
+      .label { fill: #9198a1; }
+      .line-green { stroke: #3fb950; }
+      .line-red { stroke: #f85149; }
+      #arrow-green path { fill: #3fb950; }
+      #arrow-red path { fill: #f85149; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Band: Happy Path -->
+    <rect class="band-green" x="24" y="20" width="812" height="126" rx="12"/>
+    <text class="h-green" x="218" y="42">정상 흐름 (각 서비스 로컬 트랜잭션 커밋 · 전역 락 없음)</text>
+
+    <rect class="node-green" x="44" y="58" width="160" height="64" rx="9"/>
+    <text class="title" x="124" y="80" dominant-baseline="central">1. 주문 생성</text>
+    <text class="sub" x="124" y="100" dominant-baseline="central">status = PENDING</text>
+
+    <rect class="node-green" x="246" y="58" width="160" height="64" rx="9"/>
+    <text class="title" x="326" y="80" dominant-baseline="central">2. 결제 승인</text>
+    <text class="sub" x="326" y="100" dominant-baseline="central">결제 로컬 TX 커밋</text>
+
+    <rect class="node-green" x="448" y="58" width="160" height="64" rx="9"/>
+    <text class="title" x="528" y="80" dominant-baseline="central">3. 재고 차감</text>
+    <text class="sub" x="528" y="100" dominant-baseline="central">재고 로컬 TX 커밋</text>
+
+    <rect class="node-blue" x="650" y="58" width="166" height="64" rx="9"/>
+    <text class="title" x="733" y="80" dominant-baseline="central">4. 주문 확정</text>
+    <text class="sub" x="733" y="100" dominant-baseline="central">status = CONFIRMED</text>
+
+    <g class="line-green" marker-end="url(#arrow-green)">
+      <line x1="204" y1="90" x2="244" y2="90"/>
+      <line x1="406" y1="90" x2="446" y2="90"/>
+      <line x1="608" y1="90" x2="648" y2="90"/>
+    </g>
+
+    <!-- Bottom Band: Compensation Path -->
+    <rect class="band-red" x="24" y="164" width="812" height="156" rx="12"/>
+    <text class="h-red" x="242" y="186">실패 시 보상 흐름 (역방향 보상 트랜잭션으로 정합성 복구)</text>
+
+    <rect class="node-amber" x="44" y="212" width="186" height="66" rx="9"/>
+    <text class="title" x="137" y="234" dominant-baseline="central">주문 취소 (보상)</text>
+    <text class="sub" x="137" y="255" dominant-baseline="central">status = CANCELLED</text>
+
+    <rect class="node-amber" x="294" y="212" width="198" height="66" rx="9"/>
+    <text class="title" x="393" y="234" dominant-baseline="central">결제 취소 · 환불 (보상)</text>
+    <text class="sub" x="393" y="255" dominant-baseline="central">멱등하게 환불 처리</text>
+
+    <rect class="node-red" x="556" y="212" width="260" height="66" rx="9"/>
+    <text class="title" x="686" y="234" dominant-baseline="central">3. 재고 차감 실패</text>
+    <text class="sub" x="686" y="255" dominant-baseline="central">재고 부족 이벤트 / 실패 응답 반환</text>
+
+    <g class="line-red" marker-end="url(#arrow-red)">
+      <line x1="556" y1="245" x2="494" y2="245"/>
+      <line x1="294" y1="245" x2="232" y2="245"/>
+    </g>
+    <text class="tag-red" x="524" y="233">보상 시작</text>
+    <text class="tag-red" x="262" y="233">연쇄 보상</text>
+    <text class="sub" x="430" y="302">2PC처럼 모든 DB에 락을 걸지 않고, 완료된 앞 단계를 업무적으로 되돌리는 보상 트랜잭션으로 일관성을 맞춘다</text>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="344">강한 분산 락(2PC) 대신 로컬 트랜잭션과 명시적 보상 흐름으로 가용성과 단순성을 지킨다</text>
+  </g>
+</svg>

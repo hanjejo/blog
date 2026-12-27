@@ -1,3 +1,11 @@
+---
+title: "RAG 응용 계층 정리: Hybrid부터 온톨로지 기반 RAG까지"
+description: Naive·Advanced·Modular RAG 발전 단계부터 Hybrid, Graph, 온톨로지 기반 RAG 아키텍처를 비교합니다.
+tags:
+  - RAG
+  - 온톨로지
+---
+
 # RAG 응용 계층 정리: Hybrid부터 온톨로지 기반 RAG까지
 
 ## 목차

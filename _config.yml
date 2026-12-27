@@ -1,0 +1,8 @@
+theme: jekyll-theme-primer
+title: blog
+description: AI 에이전트, RAG, 온톨로지 등 기술 주제를 정리하는 블로그
+lang: ko
+exclude:
+  - scripts
+  - tests
+  - README.md

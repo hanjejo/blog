@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.title and page.title != site.title %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | default: 'blog' | escape }}{% endif %}</title>
+    {% if page.description %}
+    <meta name="description" content="{{ page.description | escape }}">
+    {% elsif site.description %}
+    <meta name="description" content="{{ site.description | escape }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      {% if page.tags and page.tags.size > 0 %}
+      <header class="post-topbar">
+        <nav class="post-nav" aria-label="글 탐색">
+          <a class="post-back-link" href="{{ '/' | relative_url }}">← 전체 글 목록</a>
+          <ul class="post-meta-tags" role="list">
+            {% for tag in page.tags %}
+            <li>
+              <a class="post-tag-link" href="{{ '/' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag | escape }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </header>
+      {% endif %}
+
+      <main>
+        {{ content }}
+      </main>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>

@@ -270,7 +270,8 @@ def main() -> int:
 
     for md_path in md_files:
         text = md_path.read_text(encoding="utf-8")
-        if md_path.name != "README.md":
+        # 저장소 루트의 안내 문서(README.md, AGENTS.md 등)는 포스트 전용 구조 검증에서 제외한다.
+        if md_path.parent != ROOT:
             all_errors.extend(lint_post_structure(md_path, text))
         all_errors.extend(lint_links_and_blocks(md_path, text))
         all_errors.extend(lint_tables(md_path, text))

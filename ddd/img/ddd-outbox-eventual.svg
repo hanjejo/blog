@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="760" height="300" role="img" aria-label="단일 분산 트랜잭션 결합(Before)과 DB 커밋 후 Transactional Outbox 기반 비동기 이벤트 전파(After) 비교">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-bad { fill: #fff8f8; stroke: #cf222e; stroke-width: 1.3; }
+    .panel-good { fill: #f4fbf6; stroke: #1a7f37; stroke-width: 1.3; }
+    .tx-box { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.4; stroke-dasharray: 5 3; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.2; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 11.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 10.8px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-bad { fill: #201214; stroke: #f85149; }
+      .panel-good { fill: #0f1d16; stroke: #3fb950; }
+      .tx-box { fill: #0c2d6b; stroke: #4493f8; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-red { fill: #321214; stroke: #f85149; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .h-red { fill: #ff7b72; }
+      .h-green { fill: #3fb950; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-green { stroke: #3fb950; }
+      #arrow path { fill: #9198a1; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="338" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top: Before (Synchronous coupling inside DB Tx) -->
+    <rect class="panel-bad" x="24" y="18" width="812" height="114" rx="12"/>
+    <text class="h-red" x="44" y="40" text-anchor="start">Before · DB 트랜잭션 안에 외부 호출/이벤트 발행을 함께 넣는 경우 (위험)</text>
+
+    <rect class="node-red" x="44" y="54" width="212" height="62" rx="8"/>
+    <text class="title" x="150" y="76" dominant-baseline="central">Order DB 트랜잭션 열림</text>
+    <text class="sub" x="150" y="96" dominant-baseline="central">orders.status = CANCELLED</text>
+
+    <rect class="node-red" x="314" y="54" width="228" height="62" rx="8"/>
+    <text class="title" x="428" y="76" dominant-baseline="central">외부 PG 환불 · 알림 API 동기 호출</text>
+    <text class="sub" x="428" y="96" dominant-baseline="central">지연 시 DB 락 점유 · 커넥션 풀 고갈</text>
+
+    <rect class="node-red" x="600" y="54" width="216" height="62" rx="8"/>
+    <text class="title" x="708" y="76" dominant-baseline="central">부분 실패 불일치</text>
+    <text class="sub" x="708" y="96" dominant-baseline="central">PG 환불 후 DB 롤백(또는 반대) 발생</text>
+
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="256" y1="85" x2="312" y2="85"/>
+      <line x1="542" y1="85" x2="598" y2="85"/>
+    </g>
+
+    <!-- Bottom: After (Transactional Outbox + Eventual Consistency) -->
+    <rect class="panel-good" x="24" y="148" width="812" height="150" rx="12"/>
+    <text class="h-green" x="44" y="170" text-anchor="start">After · Transactional Outbox 패턴 (DB 원자 커밋 + 커밋 후 비동기 전파)</text>
+
+    <!-- Local DB Transaction Box -->
+    <rect class="tx-box" x="44" y="184" width="270" height="98" rx="10"/>
+    <text class="h-blue" x="179" y="203">단일 로컬 DB 트랜잭션 (원자적 커밋)</text>
+    <rect class="node" x="58" y="214" width="114" height="54" rx="7"/>
+    <text class="title" x="115" y="233" dominant-baseline="central">Order 저장</text>
+    <text class="sub" x="115" y="251" dominant-baseline="central">CANCELLED</text>
+    <rect class="node-amber" x="186" y="214" width="114" height="54" rx="7"/>
+    <text class="title" x="243" y="233" dominant-baseline="central">Outbox 적재</text>
+    <text class="sub" x="243" y="251" dominant-baseline="central">OrderCancelled</text>
+
+    <!-- Relay / Broker -->
+    <rect class="node-amber" x="358" y="202" width="160" height="68" rx="9"/>
+    <text class="title" x="438" y="226" dominant-baseline="central">Outbox Relay / 브로커</text>
+    <text class="sub" x="438" y="248" dominant-baseline="central">커밋 후 비동기 발행·재시도</text>
+
+    <!-- Consumers -->
+    <rect class="node-green" x="568" y="186" width="248" height="44" rx="8"/>
+    <text class="title" x="692" y="203" dominant-baseline="central">결제 컨텍스트 (환불 실행)</text>
+    <text class="sub" x="692" y="219" dominant-baseline="central">멱등 키(eventId)로 중복 실행 방지</text>
+
+    <rect class="node-green" x="568" y="240" width="248" height="44" rx="8"/>
+    <text class="title" x="692" y="257" dominant-baseline="central">재고 · 알림 컨텍스트 (재고 복구)</text>
+    <text class="sub" x="692" y="273" dominant-baseline="central">독립 트랜잭션으로 결과적 일관성 달성</text>
+
+    <g class="line-green" marker-end="url(#arrow-green)">
+      <line x1="314" y1="236" x2="356" y2="236"/>
+      <path d="M 518 224 L 542 224 L 542 208 L 566 208"/>
+      <path d="M 518 248 L 542 248 L 542 262 L 566 262"/>
+    </g>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="320">주문 저장과 이벤트 기록만 로컬 DB에서 원자적으로 커밋하고, 외부 전파는 커밋 후 비동기로 처리해 안전성을 지킨다</text>
+  </g>
+</svg>

@@ -151,23 +151,22 @@ EDA의 뼈대는 네 가지 요소로 이루어집니다.
 - **처리 이력 테이블 방식**: 소비자 DB에 `processed_events(event_id PRIMARY KEY, processed_at)` 테이블을 두고, 비즈니스 변경과 `event_id` 삽입을 **같은 로컬 DB 트랜잭션**에 묶습니다. 이미 처리된 `event_id`가 다시 오면 UNIQUE 제약(또는 사전 조회)으로 즉시 무시하고 ACK를 반환합니다.
 - **상태 전이 조건 방식**: `UPDATE orders SET status = 'PAID' WHERE id = :id AND status = 'PENDING'`처럼 현재 상태가 기대값일 때만 갱신되도록 조건을 걸어 중복 실행을 무력화합니다.
 
-```text
-// 1. 하나의 로컬 DB 트랜잭션 안에서 중복 여부를 원자적으로 판별한다.
-begin_transaction()
-inserted = db.insert_ignore("processed_events", event_id=event.id)
+```typescript
+async function handleOrderEvent(event: OrderEvent, db: Database, ack: () => Promise<void>): Promise<void> {
+  // 1. 하나의 로컬 DB 트랜잭션 안에서 중복 처리 여부와 상태 변경을 원자적으로 묶는다.
+  await db.transaction(async (tx) => {
+    const inserted = await tx.insertIgnore('processed_events', { eventId: event.id });
+    if (!inserted) {
+      return;
+    }
 
-// 이미 처리한 이벤트라면 부수 효과를 생략하고 정상 완료로 간주한다.
-if not inserted:
-    rollback()
-    ack(event)
-    return
+    // 2. 최초 수신 이벤트에 대해서만 도메인 상태를 갱신한다.
+    await applyDomainChange(tx, event.payload);
+  });
 
-// 2. 도메인 상태 변경을 반영하고 트랜잭션을 커밋한다.
-apply_domain_change(event.payload)
-commit()
-
-// 3. DB 커밋 이후 브로커에 소비 완료(ACK)를 알린다.
-ack(event)
+  // 3. DB 커밋이 끝난 뒤 브로커에 소비 완료(ACK)를 알린다.
+  await ack();
+}
 ```
 
 ### Retry와 DLQ (Dead Letter Queue)
@@ -193,10 +192,10 @@ ack(event)
 
 실무에서 가장 흔하면서도 치명적인 버그는 **DB 저장과 이벤트 발행을 한 메서드 안에 나란히 쓰는 Dual Write**입니다.
 
-```text
-// 언더엔지니어링: DB와 브로커는 하나의 트랜잭션으로 묶이지 않는다.
-db.save(order)              // 1. 커밋 성공
-broker.publish(OrderCreated) // 2. 직전 크래시·네트워크 오류 → 이벤트 영구 유실!
+```typescript
+// 언더엔지니어링: DB 저장과 브로커 발행은 하나의 트랜잭션으로 묶이지 않는다.
+await orderRepository.save(order);               // 1. DB 커밋 성공
+await broker.publish('OrderCreated', eventBody); // 2. 직전 크래시·네트워크 오류 → 이벤트 영구 유실!
 ```
 
 순서를 바꿔 브로커 발행 뒤 DB에 저장해도 마찬가지입니다. DB 커밋이 실패해 롤백되면 실제로는 존재하지 않는 주문의 **유령 이벤트(Ghost Event)**가 다른 서비스로 퍼져 나갑니다.

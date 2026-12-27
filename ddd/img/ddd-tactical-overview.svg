@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="바운디드 컨텍스트 내부의 전술 설계 빌딩 블록 전체 조립도">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .bc { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.6; stroke-dasharray: 7 4; }
+    .agg-box { fill: #f0f7ff; stroke: #0969da; stroke-width: 1.5; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .node-purple { fill: #fbefff; stroke: #8250df; stroke-width: 1.3; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12.5px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 12.5px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .bc { fill: #101722; stroke: #4493f8; }
+      .agg-box { fill: #0d1829; stroke: #4493f8; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-purple { fill: #271052; stroke: #a371f7; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-purple { fill: #bc8cff; }
+      .h-amber { fill: #d29922; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-blue { stroke: #58a6ff; }
+      #arrow path { fill: #9198a1; }
+      #arrow-blue path { fill: #58a6ff; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left Input -->
+    <rect class="node" x="20" y="120" width="114" height="76" rx="10"/>
+    <text class="title" x="77" y="148" dominant-baseline="central">API 요청</text>
+    <text class="sub" x="77" y="170" dominant-baseline="central">Command 입력</text>
+
+    <!-- Main Bounded Context Frame -->
+    <rect class="bc" x="158" y="20" width="680" height="292" rx="14"/>
+    <text class="h-blue" x="498" y="42">바운디드 컨텍스트 내부 — 전술 빌딩 블록 조립도</text>
+
+    <!-- App Service -->
+    <rect class="node-amber" x="176" y="106" width="142" height="104" rx="10"/>
+    <text class="h-amber" x="247" y="130">App Service</text>
+    <text class="sub" x="247" y="152">유스케이스 조율</text>
+    <text class="sub" x="247" y="170">트랜잭션 시작/커밋</text>
+    <text class="sub" x="247" y="188">(도메인 규칙 X)</text>
+
+    <!-- Aggregate Boundary -->
+    <rect class="agg-box" x="348" y="60" width="256" height="176" rx="12"/>
+    <text class="h-blue" x="476" y="82">③ Aggregate (일관성 경계)</text>
+
+    <rect class="node-blue" x="368" y="96" width="216" height="46" rx="8"/>
+    <text class="title" x="476" y="114" dominant-baseline="central">Aggregate Root (Order)</text>
+    <text class="sub" x="476" y="131" dominant-baseline="central">외부 진입점 · 불변식 보호</text>
+
+    <rect class="node" x="368" y="156" width="102" height="64" rx="8"/>
+    <text class="title" x="419" y="178" dominant-baseline="central">Entity</text>
+    <text class="sub" x="419" y="199" dominant-baseline="central">OrderLine (ID)</text>
+
+    <rect class="node-green" x="482" y="156" width="102" height="64" rx="8"/>
+    <text class="h-green" x="533" y="178" dominant-baseline="central">Value Object</text>
+    <text class="sub" x="533" y="199" dominant-baseline="central">Money · Address</text>
+
+    <!-- Domain Service (bottom of center) -->
+    <rect class="node-purple" x="348" y="250" width="256" height="46" rx="9"/>
+    <text class="h-purple" x="476" y="267" dominant-baseline="central">④ Domain Service / Policy</text>
+    <text class="sub" x="476" y="284" dominant-baseline="central">여러 객체에 걸친 순수 업무 계산 (할인·수수료)</text>
+
+    <!-- Right column: Repository & Domain Event -->
+    <rect class="node-green" x="634" y="66" width="186" height="96" rx="10"/>
+    <text class="h-green" x="727" y="90">④ Repository (Port)</text>
+    <text class="sub" x="727" y="113">애그리거트 단위 조회·저장</text>
+    <text class="sub" x="727" y="132">DB/ORM 구현 격리</text>
+    <text class="sub" x="727" y="149">(1 트랜잭션 = 1 루트)</text>
+
+    <rect class="node-amber" x="634" y="186" width="186" height="106" rx="10"/>
+    <text class="h-amber" x="727" y="210">⑤ Domain Event</text>
+    <text class="sub" x="727" y="233">OrderCancelled 등 발행</text>
+    <text class="sub" x="727" y="252">Outbox 경유 비동기 전파</text>
+    <text class="sub" x="727" y="271">타 애그리거트·컨텍스트 반응</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="134" y1="158" x2="174" y2="158"/>
+    </g>
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="318" y1="138" x2="346" y2="138"/>
+      <path d="M 247 106 L 247 48 L 727 48 L 727 64"/>
+      <line x1="604" y1="220" x2="632" y2="220"/>
+    </g>
+    <text class="sub" x="498" y="56">조회 · 저장 호출</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="340">App Service는 흐름과 트랜잭션만 조율하고, 핵심 업무 규칙은 Aggregate·Entity·VO·Domain Service 안에 응집한다</text>
+  </g>
+</svg>

@@ -166,6 +166,7 @@
     const stepperBar = doc.querySelector('[data-step-bar]');
     const stepListEl = doc.querySelector('[data-step-list]');
     const stepProgressEl = doc.querySelector('[data-step-progress]');
+    const stepProgressFillEl = doc.querySelector('[data-step-progress-fill]');
     const stepFooter = doc.querySelector('[data-step-footer]');
     const prevBtn = doc.querySelector('[data-step-prev]');
     const nextBtn = doc.querySelector('[data-step-next]');
@@ -233,6 +234,10 @@
       }
       if (stepProgressEl) {
         stepProgressEl.textContent = formatStepProgress(currentStep, sections.length);
+      }
+      if (stepProgressFillEl && stepProgressFillEl.style) {
+        const percent = Math.round(((currentStep + 1) / sections.length) * 100);
+        stepProgressFillEl.style.width = percent + '%';
       }
       if (prevBtn) {
         prevBtn.disabled = currentStep <= 0;

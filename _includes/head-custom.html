@@ -310,8 +310,8 @@
 
   /* 단계별 보기 상단 스텝 바 */
   .step-bar {
-    margin: 0 0 22px;
-    padding: 14px 16px;
+    margin: 0 0 20px;
+    padding: 10px 14px;
     border: 1px solid var(--blog-border);
     border-radius: 10px;
     background-color: var(--blog-surface);
@@ -319,24 +319,47 @@
   .step-bar-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
+    gap: 12px;
   }
   .step-progress {
+    flex-shrink: 0;
     font-size: 0.86em;
     font-weight: 600;
     color: var(--blog-accent);
   }
+  .step-progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--blog-border);
+    overflow: hidden;
+  }
+  .step-progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background-color: var(--blog-accent);
+    transition: width 0.2s ease;
+  }
+  /* 좁은 화면에서는 칩 목록을 한 줄 가로 스크롤로 컴팩트하게 유지한다. */
   .markdown-body .step-chip-list {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     gap: 6px;
     list-style: none;
-    margin: 0;
-    padding: 0;
+    margin: 10px 0 0;
+    padding: 0 0 2px;
   }
   .markdown-body .step-chip-list li {
+    flex-shrink: 0;
     margin: 0;
+  }
+  /* 와이드 화면에서는 우측 Sticky 목차가 단계 점프를 담당하므로 상단 칩 목록을 숨긴다. */
+  @media (min-width: 1280px) {
+    .markdown-body .step-chip-list {
+      display: none;
+    }
   }
   .step-chip {
     min-block-size: 30px;

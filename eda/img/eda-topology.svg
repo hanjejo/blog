@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="Broker 토폴로지(Choreography)와 Mediator 토폴로지(Orchestration) 구조 비교 다이어그램">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .band-blue { fill: #f6f8fa; stroke: #0969da; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .band-green { fill: #f6f8fa; stroke: #1a7f37; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13.5px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .tag-blue { fill: #0969da; font-weight: 600; font-size: 10.5px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.6; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .band-blue { fill: #101722; stroke: #4493f8; }
+      .band-green { fill: #0f1b14; stroke: #3fb950; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-amber { fill: #e3b341; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .tag-blue { fill: #58a6ff; }
+      .label { fill: #9198a1; }
+      .line-blue { stroke: #4493f8; }
+      .line-green { stroke: #3fb950; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Band: Broker Topology (Choreography) -->
+    <rect class="band-blue" x="22" y="18" width="816" height="142" rx="12"/>
+    <text class="h-blue" x="222" y="40">Broker 토폴로지 (Choreography · 중앙 지휘자 없음)</text>
+
+    <rect class="node" x="40" y="58" width="132" height="58" rx="9"/>
+    <text class="title" x="106" y="79" dominant-baseline="central">주문 서비스</text>
+    <text class="sub" x="106" y="98" dominant-baseline="central">최초 이벤트 발행</text>
+
+    <rect class="node-blue" x="256" y="58" width="132" height="58" rx="9"/>
+    <text class="title" x="322" y="79" dominant-baseline="central">결제 서비스</text>
+    <text class="sub" x="322" y="98" dominant-baseline="central">구독 후 다음 발행</text>
+
+    <rect class="node-blue" x="472" y="58" width="132" height="58" rx="9"/>
+    <text class="title" x="538" y="79" dominant-baseline="central">재고 서비스</text>
+    <text class="sub" x="538" y="98" dominant-baseline="central">구독 후 다음 발행</text>
+
+    <rect class="node-blue" x="686" y="58" width="134" height="58" rx="9"/>
+    <text class="title" x="753" y="79" dominant-baseline="central">배송 · 알림</text>
+    <text class="sub" x="753" y="98" dominant-baseline="central">독립 후속 처리</text>
+
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="172" y1="87" x2="254" y2="87"/>
+      <line x1="388" y1="87" x2="470" y2="87"/>
+      <line x1="604" y1="87" x2="684" y2="87"/>
+    </g>
+    <text class="tag-blue" x="213" y="76">OrderCreated</text>
+    <text class="tag-blue" x="429" y="76">PaymentDone</text>
+    <text class="tag-blue" x="644" y="76">StockReserved</text>
+    <text class="sub" x="430" y="142">결합도가 낮고 알림·포인트 같은 파생 추가는 빠르지만, 핵심 단계가 4~5개 넘으면 전체 상태·실패 추적이 어려워짐</text>
+
+    <!-- Bottom Band: Mediator Topology (Orchestration) -->
+    <rect class="band-green" x="22" y="178" width="816" height="172" rx="12"/>
+    <text class="h-green" x="224" y="200">Mediator 토폴로지 (Orchestration · 중앙 조정자 제어)</text>
+
+    <rect class="node-green" x="40" y="236" width="206" height="78" rx="10"/>
+    <text class="title" x="143" y="262" dominant-baseline="central">오케스트레이터 (주문 Saga)</text>
+    <text class="sub" x="143" y="284" dominant-baseline="central">단계 순서 · 분기 · 실패 보상 지휘</text>
+
+    <rect class="node-blue" x="334" y="212" width="234" height="36" rx="8"/>
+    <text class="title" x="451" y="230" dominant-baseline="central">1. 결제 서비스 (승인 · 취소 지시)</text>
+
+    <rect class="node-blue" x="334" y="257" width="234" height="36" rx="8"/>
+    <text class="title" x="451" y="275" dominant-baseline="central">2. 재고 서비스 (차감 · 원복 지시)</text>
+
+    <rect class="node-blue" x="334" y="302" width="234" height="36" rx="8"/>
+    <text class="title" x="451" y="320" dominant-baseline="central">3. 배송 서비스 (출고 요청)</text>
+
+    <g class="line-green" marker-end="url(#arrow-green)">
+      <path d="M246,275 L290,275 L290,230 L332,230"/>
+      <line x1="246" y1="275" x2="332" y2="275"/>
+      <path d="M246,275 L290,275 L290,320 L332,320"/>
+    </g>
+
+    <rect class="node-amber" x="602" y="218" width="218" height="114" rx="10"/>
+    <text class="h-amber" x="711" y="242">실무 혼합 권장 기준</text>
+    <text class="sub" x="711" y="268">• 핵심 업무 · 보상 흐름 → Mediator</text>
+    <text class="sub" x="711" y="290">• 알림 · 적립 · 로그 → Broker</text>
+    <text class="sub" x="711" y="312">• 한 흐름의 복잡도를 한곳에서 통제</text>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="372">독립 파생 작업은 Broker로 가볍게 떼고, 순서·보상이 중요한 핵심 흐름은 Mediator로 통제하는 혼합 전략이 가장 단순하다</text>
+  </g>
+</svg>

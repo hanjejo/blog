@@ -14,3 +14,5 @@
 - **DDD**
   - [DDD 기초와 전략 설계: 유비쿼터스 언어·서브도메인·바운디드 컨텍스트·컨텍스트 맵](ddd/basics.md)
   - [DDD 전술 설계와 실무 적용: Entity·VO·Aggregate·Outbox·헥사고날](ddd/tactical.md)
+- **EDA**
+  - [실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기](eda/eda.md)

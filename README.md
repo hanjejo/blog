@@ -10,3 +10,6 @@
 - **RAG**
   - [RAG 기본기 정리: 파싱·청킹·임베딩·검색·리랭킹·생성](rag/basics.md)
   - [RAG 응용 계층 정리: Hybrid부터 온톨로지 기반 RAG까지](rag/applied.md)
+- **DDD**
+  - [DDD 기초와 전략 설계: 유비쿼터스 언어·서브도메인·바운디드 컨텍스트·컨텍스트 맵](ddd/basics.md)
+  - [DDD 전술 설계와 실무 적용: Entity·VO·Aggregate·Outbox·헥사고날](ddd/tactical.md)

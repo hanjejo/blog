@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 350" width="760" height="309" role="img" aria-label="비즈니스 차별화와 도메인 복잡도 2축으로 본 핵심·지원·일반 서브도메인 투자 전략 매트릭스">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .quad { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
+    .core { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.6; }
+    .support { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .generic { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.4; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13.5px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 13.5px; }
+    .axis-label { fill: #1f2328; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .axis { stroke: #57606a; stroke-width: 1.8; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .quad { fill: #151b23; stroke: #3d444d; }
+      .core { fill: #0c2d6b; stroke: #4493f8; }
+      .support { fill: #12261e; stroke: #3fb950; }
+      .generic { fill: #2b2108; stroke: #d29922; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-amber { fill: #d29922; }
+      .axis-label { fill: #e6edf3; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .axis { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="348" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Grid -->
+    <rect class="quad" x="114" y="28" width="690" height="248" rx="10"/>
+    <line x1="459" y1="28" x2="459" y2="276" stroke="#d0d7de" stroke-dasharray="5 4"/>
+    <line x1="114" y1="152" x2="804" y2="152" stroke="#d0d7de" stroke-dasharray="5 4"/>
+
+    <!-- Axes -->
+    <g class="axis" marker-end="url(#arrow)">
+      <line x1="114" y1="276" x2="114" y2="18"/>
+      <line x1="114" y1="276" x2="816" y2="276"/>
+    </g>
+
+    <text class="axis-label" x="60" y="140">비즈니스</text>
+    <text class="axis-label" x="60" y="158">차별화</text>
+    <text class="axis-label" x="60" y="176">(경쟁력)</text>
+    <text class="sub" x="60" y="48">높음 ↑</text>
+    <text class="sub" x="60" y="264">낮음</text>
+
+    <text class="axis-label" x="459" y="300">도메인 규칙의 복잡도 · 변경 빈도 →</text>
+    <text class="sub" x="176" y="296">단순 · 정형</text>
+    <text class="sub" x="742" y="296">복잡 · 수시 변경</text>
+
+    <!-- Core Subdomain (Top-Right) -->
+    <rect class="core" x="484" y="44" width="298" height="92" rx="10"/>
+    <text class="h-blue" x="633" y="67">핵심 서브도메인 (Core)</text>
+    <text class="title" x="633" y="89">예: 동적 가격·추천·매칭·핵심 주문/정산</text>
+    <text class="sub" x="633" y="110">전략: 사내 최정예 투입 · 깊은 DDD 모델링</text>
+    <text class="sub" x="633" y="126">직접 구현해 경쟁 우위로 유지</text>
+
+    <!-- Supporting Subdomain (Bottom-Left / Mid-Left) -->
+    <rect class="support" x="136" y="168" width="298" height="92" rx="10"/>
+    <text class="h-green" x="285" y="191">지원 서브도메인 (Supporting)</text>
+    <text class="title" x="285" y="213">예: 사내 어드민 · 카탈로그 관리 · 검수 도구</text>
+    <text class="sub" x="285" y="234">전략: 단순 CRUD · 트랜잭션 스크립트로 빠르게</text>
+    <text class="sub" x="285" y="250">과도한 전술 DDD 투자 지양</text>
+
+    <!-- Generic Subdomain (Bottom-Right) -->
+    <rect class="generic" x="484" y="168" width="298" height="92" rx="10"/>
+    <text class="h-amber" x="633" y="191">일반 서브도메인 (Generic)</text>
+    <text class="title" x="633" y="213">예: 인증(OAuth) · 결제 PG · 알림 · 검색 엔진</text>
+    <text class="sub" x="633" y="234">전략: 검증된 SaaS · 오픈소스 구매/도입</text>
+    <text class="sub" x="633" y="250">ACL로 감싸고 직접 구현하지 않음</text>
+
+    <!-- Top-Left note -->
+    <text class="sub" x="285" y="86">규칙은 단순하지만 차별화되는 영역</text>
+    <text class="sub" x="285" y="106">(단순 모델로 빠르게 실험 후 Core 승격 검토)</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="332">DDD는 전사 모든 코드에 바르는 은탄환이 아니라, 핵심 서브도메인(Core)에 모델링 역량을 집중하기 위한 지도다</text>
+  </g>
+</svg>

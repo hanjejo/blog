@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="760" height="265" role="img" aria-label="DDD 전략 설계에서 자주 발생하는 4가지 실패 패턴과 대응 원칙 진단표">
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .step { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .fail { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .fix { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .step { fill: #0c2d6b; stroke: #4493f8; }
+      .fail { fill: #2b2108; stroke: #d29922; }
+      .fix { fill: #12261e; stroke: #3fb950; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="298" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- 4 Columns -->
+    <rect class="step" x="28" y="24" width="192" height="44" rx="9"/>
+    <text class="h-blue" x="124" y="46" dominant-baseline="central">1. 투자 범위</text>
+
+    <rect class="step" x="232" y="24" width="192" height="44" rx="9"/>
+    <text class="h-blue" x="328" y="46" dominant-baseline="central">2. 데이터 경계</text>
+
+    <rect class="step" x="436" y="24" width="192" height="44" rx="9"/>
+    <text class="h-blue" x="532" y="46" dominant-baseline="central">3. 팀 · 조직 구조</text>
+
+    <rect class="step" x="640" y="24" width="192" height="44" rx="9"/>
+    <text class="h-blue" x="736" y="46" dominant-baseline="central">4. 경계 크기</text>
+
+    <!-- Row 2: Failure -->
+    <rect class="fail" x="28" y="84" width="192" height="76" rx="9"/>
+    <text class="title" x="124" y="110" dominant-baseline="central">전사 일괄 DDD 적용</text>
+    <text class="sub" x="124" y="136" dominant-baseline="central">단순 어드민까지 과도한 설계</text>
+
+    <rect class="fail" x="232" y="84" width="192" height="76" rx="9"/>
+    <text class="title" x="328" y="110" dominant-baseline="central">공용 DB 테이블 직접 조인</text>
+    <text class="sub" x="328" y="136" dominant-baseline="central">코드만 나눴지 경계는 무너짐</text>
+
+    <rect class="fail" x="436" y="84" width="192" height="76" rx="9"/>
+    <text class="title" x="532" y="110" dominant-baseline="central">팀과 컨텍스트 불일치</text>
+    <text class="sub" x="532" y="136" dominant-baseline="central">한 모델을 여러 팀이 동시 수정</text>
+
+    <rect class="fail" x="640" y="84" width="192" height="76" rx="9"/>
+    <text class="title" x="736" y="110" dominant-baseline="central">엔티티 단위 과분할</text>
+    <text class="sub" x="736" y="136" dominant-baseline="central">분산 호출 폭발 · 트랜잭션 지옥</text>
+
+    <!-- Row 3: Fix -->
+    <rect class="fix" x="28" y="176" width="192" height="76" rx="9"/>
+    <text class="title" x="124" y="202" dominant-baseline="central">핵심(Core) 도메인 집중</text>
+    <text class="sub" x="124" y="228" dominant-baseline="central">지원은 CRUD · 일반은 SaaS</text>
+
+    <rect class="fix" x="232" y="176" width="192" height="76" rx="9"/>
+    <text class="title" x="328" y="202" dominant-baseline="central">API · 이벤트 계약 통신</text>
+    <text class="sub" x="328" y="228" dominant-baseline="central">컨텍스트별 스키마 소유권 분리</text>
+
+    <rect class="fix" x="436" y="176" width="192" height="76" rx="9"/>
+    <text class="title" x="532" y="202" dominant-baseline="central">1 컨텍스트 = 1 팀 오너십</text>
+    <text class="sub" x="532" y="228" dominant-baseline="central">콘웨이 법칙에 맞춘 경계 정렬</text>
+
+    <rect class="fix" x="640" y="176" width="192" height="76" rx="9"/>
+    <text class="title" x="736" y="202" dominant-baseline="central">모듈러 모놀리스 우선</text>
+    <text class="sub" x="736" y="228" dominant-baseline="central">논리 경계 검증 후 필요 시 분리</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="280">노란색은 전략 설계에서 흔히 겪는 실패 패턴, 초록색은 경계를 건강하게 유지하기 위한 대응 원칙이다</text>
+  </g>
+</svg>

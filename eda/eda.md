@@ -74,6 +74,8 @@ EDA의 뼈대는 네 가지 요소로 이루어집니다.
 
 ### Queue vs Pub/Sub, Push vs Pull
 
+![Queue와 Pub/Sub 비교 및 Partition·Consumer Group 구조](img/eda-messaging-model.svg)
+
 | 구분 | Queue (Point-to-Point) | Pub/Sub (Topic) |
 |---|---|---|
 | **소비 구조** | 메시지 1건을 여러 워커 중 **1곳만** 처리 | 이벤트 1건을 구독 중인 **모든 서비스 그룹**이 각자 수신 |
@@ -106,6 +108,8 @@ EDA의 뼈대는 네 가지 요소로 이루어집니다.
 ## 3. 토폴로지 선택: Broker(Choreography) vs Mediator(Orchestration)
 
 이벤트가 여러 서비스를 거쳐 흐를 때, 전체 흐름을 누가 조율하느냐에 따라 두 가지 토폴로지로 나뉩니다.
+
+![Broker(Choreography)와 Mediator(Orchestration) 토폴로지 비교](img/eda-topology.svg)
 
 | 구분 | Broker 토폴로지 (Choreography · 안무) | Mediator 토폴로지 (Orchestration · 지휘) |
 |---|---|---|
@@ -147,6 +151,8 @@ EDA의 뼈대는 네 가지 요소로 이루어집니다.
 ### 정석 해법: At-least-once + 멱등성 (Idempotency)
 
 대부분의 실무 시스템은 **브로커는 At-least-once로 단순하게 두고, 소비자가 같은 이벤트를 여러 번 받아도 결과가 같도록(멱등성) 만드는 방식**으로 수렴합니다. 구현이 단순하면서도 사실상 Exactly-once와 같은 업무 결과를 얻습니다.
+
+![멱등성 체크, 지수 백오프 Retry, DLQ 격리 오류 처리 흐름](img/eda-reliability-flow.svg)
 
 - **처리 이력 테이블 방식**: 소비자 DB에 `processed_events(event_id PRIMARY KEY, processed_at)` 테이블을 두고, 비즈니스 변경과 `event_id` 삽입을 **같은 로컬 DB 트랜잭션**에 묶습니다. 이미 처리된 `event_id`가 다시 오면 UNIQUE 제약(또는 사전 조회)으로 즉시 무시하고 ACK를 반환합니다.
 - **상태 전이 조건 방식**: `UPDATE orders SET status = 'PAID' WHERE id = :id AND status = 'PENDING'`처럼 현재 상태가 기대값일 때만 갱신되도록 조건을 걸어 중복 실행을 무력화합니다.
@@ -360,6 +366,8 @@ EDA를 단순하게 운영하더라도 아래 두 가지는 처음부터 반드�
 ### 최종 판단: 지금 단순하게 시작하고, 언제 승격할 것인가
 
 시스템이 극단적으로 커지기 전까지는 **단순한 정석(상태 DB + Outbox Polling + Saga + 경량 CQRS + 멱등성/DLQ)**으로 출발하고, **명확한 병목 신호가 관측될 때만** 무거운 기술로 단계적 승격하는 것이 가장 비용 효율적입니다.
+
+![적정 기본값에서 실제 병목 신호에 따른 단계적 승격 흐름도](img/eda-escalation-flow.svg)
 
 | 현재 단계 (적정 단순화) | 다음 단계로 승격할 실제 신호 (이때 비로소 도입) | 승격 대상 기술 |
 |---|---|---|

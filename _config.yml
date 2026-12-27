@@ -6,3 +6,4 @@ exclude:
   - scripts
   - tests
   - README.md
+  - AGENTS.md

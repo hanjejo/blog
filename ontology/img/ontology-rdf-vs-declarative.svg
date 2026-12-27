@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="760" height="283" role="img" aria-label="전통 시맨틱 웹 표준(RDF 트리플·OWL)과 현대 실무 선언형(YAML·벡터/그래프) 구조 비교">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-purple { fill: #f6f8fa; stroke: #8250df; stroke-width: 1.4; }
+    .panel-blue { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.4; }
+    .node-purple { fill: #fbefff; stroke: #8250df; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 13.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-purple { fill: #151220; stroke: #a371f7; }
+      .panel-blue { fill: #101722; stroke: #4493f8; }
+      .node-purple { fill: #271052; stroke: #a371f7; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .h-purple { fill: #bc8cff; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="318" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left Panel: Semantic Web (RDF / OWL) -->
+    <rect class="panel-purple" x="24" y="20" width="394" height="256" rx="12"/>
+    <text class="h-purple" x="221" y="46">전통 시맨틱 웹 표준 (RDF · OWL)</text>
+
+    <!-- Triple nodes -->
+    <rect class="node-purple" x="42" y="70" width="110" height="52" rx="9"/>
+    <text class="title" x="97" y="90" dominant-baseline="central">주어 (Subject)</text>
+    <text class="sub" x="97" y="109" dominant-baseline="central">Customer_1</text>
+
+    <rect class="node-purple" x="290" y="70" width="110" height="52" rx="9"/>
+    <text class="title" x="345" y="90" dominant-baseline="central">목적어 (Object)</text>
+    <text class="sub" x="345" y="109" dominant-baseline="central">Order_1024</text>
+
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="152" y1="96" x2="288" y2="96"/>
+    </g>
+    <text class="sub" x="220" y="86">술어: placedOrder</text>
+
+    <rect class="node-purple" x="48" y="146" width="346" height="50" rx="9"/>
+    <text class="title" x="221" y="165" dominant-baseline="central">OWL 논리 공리 + Reasoner</text>
+    <text class="sub" x="221" y="184" dominant-baseline="central">계층·제약 규칙으로 새로운 사실 자동 연역 추론</text>
+
+    <rect class="node-purple" x="48" y="210" width="346" height="48" rx="9"/>
+    <text class="title" x="221" y="228" dominant-baseline="central">트리플 스토어 · SPARQL 질의</text>
+    <text class="sub" x="221" y="246" dominant-baseline="central">의료 · 금융 규제 · 공공 지식베이스에 강점</text>
+
+    <!-- Right Panel: Modern Declarative -->
+    <rect class="panel-blue" x="442" y="20" width="394" height="256" rx="12"/>
+    <text class="h-blue" x="639" y="46">현대 실무 선언형 (YAML · 그래프/벡터)</text>
+
+    <rect class="node-blue" x="466" y="70" width="346" height="52" rx="9"/>
+    <text class="title" x="639" y="90" dominant-baseline="central">선언형 YAML / JSON (Git 버전 관리)</text>
+    <text class="sub" x="639" y="109" dominant-baseline="central">엔티티 · 조인 키 · 지표 공식 (Metric Views, Ossie YAML)</text>
+
+    <rect class="node-blue" x="466" y="146" width="166" height="50" rx="9"/>
+    <text class="title" x="549" y="165" dominant-baseline="central">벡터 검색 (임베딩)</text>
+    <text class="sub" x="549" y="184" dominant-baseline="central">자연어 → 용어 매핑</text>
+
+    <rect class="node-blue" x="646" y="146" width="166" height="50" rx="9"/>
+    <text class="title" x="729" y="165" dominant-baseline="central">관계 · 메타데이터</text>
+    <text class="sub" x="729" y="184" dominant-baseline="central">조인 · 필터 규칙 조회</text>
+
+    <rect class="node-green" x="466" y="210" width="346" height="48" rx="9"/>
+    <text class="title" x="639" y="228" dominant-baseline="central">기존 DB / DW + MCP 에이전트 연동</text>
+    <text class="sub" x="639" y="246" dominant-baseline="central">BI · Text-to-SQL · 사내 AI 에이전트에 빠른 적용</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="300">엄격한 논리 추론이 필요하면 RDF·OWL, 기존 DB와 AI 에이전트를 빠르게 묶으려면 선언형 YAML 계열이 유리하다</text>
+  </g>
+</svg>

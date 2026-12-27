@@ -19,7 +19,22 @@ description: AI 에이전트, RAG, 온톨로지 등 기술 주제를 정리하�
   <p class="blog-subtitle">{{ site.description | escape }}</p>
 </header>
 
-<nav class="tag-filter-section" aria-label="주제 태그 필터">
+<nav class="tag-filter-section" aria-label="주제 태그 필터 및 검색">
+  <search class="post-search-wrap">
+    <form class="post-search-form" data-search-form>
+      <label for="post-search-input" class="visually-hidden">글 검색</label>
+      <input
+        id="post-search-input"
+        class="post-search-input"
+        type="search"
+        name="q"
+        placeholder="제목·설명·본문 키워드 검색 (단축키 /)"
+        autocomplete="off"
+        data-search-input
+      />
+      <button type="button" class="post-search-clear" data-search-clear aria-label="검색어 지우기" hidden>×</button>
+    </form>
+  </search>
   <ul class="tag-filter-list" role="list" data-tag-filter-list>
     <li>
       <button type="button" class="tag-chip is-active" data-tag-filter="all" aria-pressed="true">
@@ -46,7 +61,13 @@ description: AI 에이전트, RAG, 온톨로지 등 기술 주제를 정리하�
 <section class="post-list-section">
   <ul class="post-list" role="list" data-post-list>
     {% for post in post_pages %}
-    <li class="post-card" data-post-item data-tags="{{ post.tags | join: '|' | escape }}">
+    {% assign search_excerpt = post.content | strip_html | normalize_whitespace | truncate: 2000 %}
+    <li
+      class="post-card"
+      data-post-item
+      data-tags="{{ post.tags | join: '|' | escape }}"
+      data-search-text="{{ post.title | escape }} {{ post.description | escape }} {{ post.tags | join: ' ' | escape }} {{ search_excerpt | escape }}"
+    >
       <h2 class="post-card-title">
         <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
       </h2>

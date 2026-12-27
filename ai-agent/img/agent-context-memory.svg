@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="760" height="300" role="img" aria-label="AI 에이전트의 컨텍스트 윈도우(단기 작업 공간)와 외부 장기 메모리 경계 다이어그램">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .win-box { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .slot-sys { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .slot-turn { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.2; }
+    .slot-warn { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .mem-box { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13.5px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .win-box { fill: #101722; stroke: #4493f8; }
+      .slot-sys { fill: #0c2d6b; stroke: #4493f8; }
+      .slot-turn { fill: #151b23; stroke: #8b949e; }
+      .slot-warn { fill: #2b2108; stroke: #d29922; }
+      .mem-box { fill: #12261e; stroke: #3fb950; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-amber { fill: #d29922; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-blue { stroke: #58a6ff; }
+      #arrow path { fill: #9198a1; }
+      #arrow-blue path { fill: #58a6ff; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="338" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left: Context Window (Short-term, bounded) -->
+    <rect class="win-box" x="28" y="22" width="460" height="270" rx="12"/>
+    <text class="h-blue" x="258" y="46">컨텍스트 윈도우 (단기 작업 공간 · 토큰 상한 존재)</text>
+
+    <rect class="slot-sys" x="48" y="64" width="420" height="44" rx="8"/>
+    <text class="title" x="258" y="81" dominant-baseline="central">시스템 지시 + 도구 스키마 (고정 비용)</text>
+    <text class="sub" x="258" y="98" dominant-baseline="central">도구 이름 · 설명 · 입력 JSON 스키마</text>
+
+    <rect class="slot-turn" x="48" y="118" width="420" height="46" rx="8"/>
+    <text class="title" x="258" y="135" dominant-baseline="central">Turn 1 ~ 2: 사용자 목표 + 도구 호출 · 관찰 결과</text>
+    <text class="sub" x="258" y="153" dominant-baseline="central">매 턴 대화와 실행 로그가 계속 누적됨</text>
+
+    <rect class="slot-warn" x="48" y="174" width="420" height="54" rx="8"/>
+    <text class="h-amber" x="258" y="194" dominant-baseline="central">Turn N: 긴 파일·로그 누적으로 한계 근접 (노이즈 증가)</text>
+    <text class="sub" x="258" y="214" dominant-baseline="central">윈도우가 차면 오래된 맥락이 밀리거나 모델 집중력 저하</text>
+
+    <rect class="slot-sys" x="48" y="238" width="420" height="38" rx="8"/>
+    <text class="title" x="258" y="257" dominant-baseline="central">→ 핵심 요약(Compaction) 유지 + 상세 데이터는 외부로 위임</text>
+
+    <!-- Right: External Long-term Memory -->
+    <rect class="mem-box" x="584" y="42" width="248" height="232" rx="12"/>
+    <text class="h-green" x="708" y="72">외부 장기 메모리</text>
+    <text class="sub" x="708" y="92">(세션 밖 영속 저장소)</text>
+
+    <rect class="slot-turn" x="606" y="110" width="204" height="44" rx="8"/>
+    <text class="title" x="708" y="126" dominant-baseline="central">파일 · 노트 · 체크포인트</text>
+    <text class="sub" x="708" y="143" dominant-baseline="central">중간 산출물 · 진행 상태 기록</text>
+
+    <rect class="slot-turn" x="606" y="164" width="204" height="44" rx="8"/>
+    <text class="title" x="708" y="180" dominant-baseline="central">DB · 벡터 저장소</text>
+    <text class="sub" x="708" y="197" dominant-baseline="central">과거 이력 · 지식 검색</text>
+
+    <rect class="slot-turn" x="606" y="218" width="204" height="42" rx="8"/>
+    <text class="title" x="708" y="239" dominant-baseline="central">필요할 때만 도구로 재조회</text>
+
+    <!-- Arrows between Context Window and External Memory -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="488" y1="126" x2="582" y2="126"/>
+    </g>
+    <text class="sub" x="535" y="116">오프로딩 · 저장</text>
+
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="584" y1="210" x2="490" y2="210"/>
+    </g>
+    <text class="sub" x="537" y="200">필요 조각만 조회</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="320">컨텍스트 윈도우는 유한하므로, 진행 요약만 유지하고 큰 데이터와 장기 기억은 외부 저장소로 넘겼다 필요 시 꺼낸다</text>
+  </g>
+</svg>

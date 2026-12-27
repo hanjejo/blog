@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="일반 GraphRAG와 온톨로지 기반 RAG 구조 비교 다이어그램">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel { fill: #f6f8fa; stroke: #57606a; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .panel-blue { fill: #f6f8fa; stroke: #0969da; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .h-gray { fill: #1f2328; font-weight: 700; font-size: 14px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 14px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11.5px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #151b23; stroke: #8b949e; }
+      .panel-blue { fill: #101722; stroke: #4493f8; }
+      .node { fill: #0d1117; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .h-gray { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left panel: General GraphRAG -->
+    <rect class="panel" x="24" y="22" width="392" height="284" rx="12"/>
+    <text class="h-gray" x="220" y="48">일반 GraphRAG (Schema-less)</text>
+
+    <rect class="node" x="56" y="68" width="328" height="54" rx="9"/>
+    <text class="title" x="220" y="88" dominant-baseline="central">LLM 자유 개체·관계 추출</text>
+    <text class="sub" x="220" y="107" dominant-baseline="central">사전 스키마 없이 문서에서 노드·엣지 생성</text>
+
+    <rect class="node" x="56" y="144" width="328" height="54" rx="9"/>
+    <text class="title" x="220" y="164" dominant-baseline="central">지식 그래프 · 커뮤니티 요약</text>
+    <text class="sub" x="220" y="183" dominant-baseline="central">유사 개념 중복 가능 · 통계적 연결 중심</text>
+
+    <rect class="node" x="56" y="220" width="328" height="62" rx="9"/>
+    <text class="title" x="220" y="242" dominant-baseline="central">멀티홉 탐색 + 전역 요약 응답</text>
+    <text class="sub" x="220" y="262" dominant-baseline="central">유연하고 빠른 확장 · 규칙 추론은 LLM 의존</text>
+
+    <!-- Right panel: Ontology-based RAG -->
+    <rect class="panel-blue" x="444" y="22" width="392" height="284" rx="12"/>
+    <text class="h-blue" x="640" y="48">온톨로지 기반 RAG (Schema &amp; Rule)</text>
+
+    <rect class="node-blue" x="476" y="68" width="328" height="54" rx="9"/>
+    <text class="title" x="640" y="88" dominant-baseline="central">명시적 온톨로지 스키마 · 규칙</text>
+    <text class="sub" x="640" y="107" dominant-baseline="central">클래스 계층 · 동의어 정규화 · 제약 조건 정의</text>
+
+    <rect class="node-blue" x="476" y="144" width="328" height="54" rx="9"/>
+    <text class="title" x="640" y="164" dominant-baseline="central">정규화 KG + 논리 추론 (Reasoner)</text>
+    <text class="sub" x="640" y="183" dominant-baseline="central">SPARQL / Cypher 조회 · 상속·전이 규칙 추론</text>
+
+    <rect class="node-green" x="476" y="220" width="328" height="62" rx="9"/>
+    <text class="title" x="640" y="242" dominant-baseline="central">검증된 구조화 사실 (+ 벡터 보완)</text>
+    <text class="sub" x="640" y="262" dominant-baseline="central">결정론적 경로 추적 · 규제·도메인 일관성 확보</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="220" y1="122" x2="220" y2="142"/>
+      <line x1="220" y1="198" x2="220" y2="218"/>
+      <line x1="640" y1="122" x2="640" y2="142"/>
+      <line x1="640" y1="198" x2="640" y2="218"/>
+    </g>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="336">일반 GraphRAG는 관계 확장에, 온톨로지 기반 RAG는 공식 개념 체계와 규칙 기반 추론에 강점을 가진다</text>
+  </g>
+</svg>

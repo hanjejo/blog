@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="RAG 발전 단계: Naive RAG에서 Advanced RAG, 확장 아키텍처로의 진화">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .col { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .col-blue { fill: #f6f8fa; stroke: #0969da; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .col-green { fill: #f6f8fa; stroke: #1a7f37; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .h-gray { fill: #1f2328; font-weight: 700; font-size: 14px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 14px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 14px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11.5px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .col { fill: #151b23; stroke: #3d444d; }
+      .col-blue { fill: #101722; stroke: #4493f8; }
+      .col-green { fill: #0f1b14; stroke: #3fb950; }
+      .node { fill: #0d1117; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .h-gray { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Column 1: Naive RAG -->
+    <rect class="col" x="24" y="24" width="236" height="278" rx="12"/>
+    <text class="h-gray" x="142" y="50">1단계 · Naive RAG</text>
+    <text class="sub" x="142" y="68">단순 벡터 검색 기반</text>
+
+    <rect class="node" x="44" y="88" width="196" height="52" rx="9"/>
+    <text class="title" x="142" y="108" dominant-baseline="central">고정 길이 청킹</text>
+    <text class="sub" x="142" y="126" dominant-baseline="central">단일 벡터 인덱스 저장</text>
+
+    <rect class="node" x="44" y="156" width="196" height="52" rx="9"/>
+    <text class="title" x="142" y="176" dominant-baseline="central">Top-K 유사도 검색</text>
+    <text class="sub" x="142" y="194" dominant-baseline="central">질문 원문 그대로 조회</text>
+
+    <rect class="node" x="44" y="224" width="196" height="56" rx="9"/>
+    <text class="title" x="142" y="244" dominant-baseline="central">단일 LLM 생성</text>
+    <text class="sub" x="142" y="263" dominant-baseline="central">문맥 단절 · 노이즈 취약</text>
+
+    <!-- Column 2: Advanced / Hybrid RAG -->
+    <rect class="col-blue" x="304" y="24" width="248" height="278" rx="12"/>
+    <text class="h-blue" x="428" y="50">2단계 · Advanced / Hybrid</text>
+    <text class="sub" x="428" y="68">검색 전·후 처리 + 하이브리드 (실무 표준)</text>
+
+    <rect class="node-blue" x="324" y="88" width="208" height="52" rx="9"/>
+    <text class="title" x="428" y="108" dominant-baseline="central">Pre-Retrieval</text>
+    <text class="sub" x="428" y="126" dominant-baseline="central">질의 재작성 · HyDE · 필터링</text>
+
+    <rect class="node-blue" x="324" y="156" width="208" height="52" rx="9"/>
+    <text class="title" x="428" y="176" dominant-baseline="central">Hybrid Search</text>
+    <text class="sub" x="428" y="194" dominant-baseline="central">Vector(의미) + BM25(키워드)</text>
+
+    <rect class="node-blue" x="324" y="224" width="208" height="56" rx="9"/>
+    <text class="title" x="428" y="244" dominant-baseline="central">Post-Retrieval</text>
+    <text class="sub" x="428" y="263" dominant-baseline="central">Reranking · Parent-Child 확장</text>
+
+    <!-- Column 3: Modular / Structured / Agentic -->
+    <rect class="col-green" x="596" y="24" width="240" height="278" rx="12"/>
+    <text class="h-green" x="716" y="50">3단계 · 확장 아키텍처</text>
+    <text class="sub" x="716" y="68">구조화 지식 · 자율 검증 · 멀티모달</text>
+
+    <rect class="node-green" x="616" y="88" width="200" height="52" rx="9"/>
+    <text class="title" x="716" y="108" dominant-baseline="central">GraphRAG · Ontology RAG</text>
+    <text class="sub" x="716" y="126" dominant-baseline="central">관계 탐색 · 스키마·규칙 추론</text>
+
+    <rect class="node-green" x="616" y="156" width="200" height="52" rx="9"/>
+    <text class="title" x="716" y="176" dominant-baseline="central">Agentic · Self / CRAG</text>
+    <text class="sub" x="716" y="194" dominant-baseline="central">동적 라우팅 · 품질 자가 검증</text>
+
+    <rect class="node-green" x="616" y="224" width="200" height="56" rx="9"/>
+    <text class="title" x="716" y="244" dominant-baseline="central">Multimodal RAG</text>
+    <text class="sub" x="716" y="263" dominant-baseline="central">표 · 차트 · 이미지 통합 검색</text>
+
+    <!-- Arrows between columns -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="260" y1="164" x2="302" y2="164"/>
+      <line x1="552" y1="164" x2="594" y2="164"/>
+    </g>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="336">실무에서는 2단계(Hybrid + Reranker)를 베이스라인으로 삼고, 실패 유형에 맞춰 3단계 요소를 선택 도입한다</text>
+  </g>
+</svg>

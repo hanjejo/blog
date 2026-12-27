@@ -9,6 +9,7 @@ const {
   readReaderStateFromSearch,
   buildReaderUrl,
   formatStepProgress,
+  findActiveHeading,
   initPostReader
 } = require('../assets/js/post-reader.js');
 
@@ -156,11 +157,14 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
 
   const historyCalls = [];
   const scrollCalls = [];
+  const windowListeners = new Map();
   const fakeWindow = {
     location: {
       href: 'https://hanjejo.github.io/blog/ontology/basics.html' + initialSearch,
       search: initialSearch
     },
+    scrollY: 0,
+    innerHeight: 800,
     history: {
       replaceState(state, title, nextUrl) {
         historyCalls.push({ state, title, nextUrl });
@@ -171,8 +175,19 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
     },
     scrollTo(opts) {
       scrollCalls.push(opts);
+    },
+    addEventListener(type, handler) {
+      windowListeners.set(type, handler);
+    },
+    dispatchWindowEvent(type) {
+      const handler = windowListeners.get(type);
+      if (handler) {
+        handler();
+      }
     }
   };
+
+  fakeDocument.documentElement = { scrollHeight: 2400 };
 
   return {
     fakeDocument,
@@ -180,6 +195,10 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
     mainEl,
     tocH2,
     tocUl,
+    h2First,
+    h2Second,
+    h3SecondSub,
+    h2Third,
     pSecond,
     modeToggle,
     allBtn,
@@ -229,6 +248,19 @@ describe('post-reader 순수 함수', () => {
     assert.deepEqual(parsed, { mode: MODE_STEP, stepIndex: 1 });
     assert.equal(allUrl, '/blog/ontology/basics.html#sec-2');
     assert.equal(formatStepProgress(1, 3), '2 / 3 단계');
+  });
+
+  it('스크롤 기준선에 도달한 마지막 헤딩을 현재 활성 위치로 판별한다', () => {
+    // Arrange: 문서 순서대로 배치된 3개 헤딩의 뷰포트 기준 top 좌표를 준비한다.
+    const headings = [
+      { id: 'sec-1', top: -400 },
+      { id: 'sec-2', top: 60 },
+      { id: 'sec-3', top: 520 }
+    ];
+
+    // Act & Assert: 중간 스크롤과 페이지 최하단 도달 시 활성 헤딩을 검증한다.
+    assert.equal(findActiveHeading(headings, 140, false).id, 'sec-2');
+    assert.equal(findActiveHeading(headings, 140, true).id, 'sec-3');
   });
 });
 
@@ -281,6 +313,31 @@ describe('initPostReader DOM 컨트롤러', () => {
     assert.equal(subLink.textContent, '핵심 구성 요소');
     assert.equal(subLink.getAttribute('href'), '#sec-2-sub');
     assert.equal(controller.getStepIndex(), 1);
+  });
+
+  it('전체 보기에서 스크롤 시 현재 보이는 소단원(H3)과 소속 대단원(H2) 목차를 하이라이트한다', () => {
+    // Arrange: 전체 보기 상태로 초기화하고 각 헤딩의 뷰포트 위치를 모사한다.
+    const fixture = createFakeReaderFixture('', true);
+    const tops = { 'sec-1': -600, 'sec-2': -180, 'sec-2-sub': 90, 'sec-3': 620 };
+    [fixture.h2First, fixture.h2Second, fixture.h3SecondSub, fixture.h2Third].forEach((el) => {
+      el.getBoundingClientRect = () => ({ top: tops[el.id] });
+    });
+    const controller = initPostReader({
+      document: fixture.fakeDocument,
+      window: fixture.fakeWindow,
+      supportsUntilFound: true
+    });
+
+    // Act: 윈도우 scroll 이벤트를 발생시킨다.
+    fixture.fakeWindow.dispatchWindowEvent('scroll');
+
+    // Assert: 소단원(sec-2-sub)이 is-current, 부모 대단원(sec-2)이 is-current-parent로 동기화된다.
+    const secondGroup = fixture.tocListEl.children[1];
+    const h2Link = secondGroup.children[0];
+    const h3Link = secondGroup.children[1].children[0].children[0];
+    assert.equal(controller.getActiveTocId(), 'sec-2-sub');
+    assert.equal(h3Link.classList.contains('is-current'), true);
+    assert.equal(h2Link.classList.contains('is-current-parent'), true);
   });
 
   it('숨겨진 섹션에서 beforematch 이벤트가 발생하면 해당 단계로 자동 전환한다', () => {

@@ -63,6 +63,26 @@
     return (stepIndex + 1) + ' / ' + totalSteps + ' 단계';
   }
 
+  // 뷰포트 기준 각 헤딩의 top 좌표를 받아 현재 읽고 있는 헤딩 항목을 판별한다.
+  function findActiveHeading(headings, thresholdPx, isAtBottom) {
+    if (!headings || headings.length === 0) {
+      return null;
+    }
+    if (isAtBottom) {
+      return headings[headings.length - 1];
+    }
+    const threshold = typeof thresholdPx === 'number' ? thresholdPx : 140;
+    let active = headings[0];
+    for (let i = 0; i < headings.length; i += 1) {
+      if (headings[i].top <= threshold) {
+        active = headings[i];
+      } else {
+        break;
+      }
+    }
+    return active;
+  }
+
   // 본문 <main>의 H2 절("목차" 제외)을 기준으로 섹션 래퍼를 구성한다.
   function groupH2Sections(mainEl, doc) {
     const children = Array.prototype.slice.call(mainEl.children || []);
@@ -184,9 +204,10 @@
     const nextBtn = doc.querySelector('[data-step-next]');
     const tocListEl = doc.querySelector('[data-side-toc-list]');
 
-    // 단계 칩 버튼과 우측 Sticky 목차 링크를 동적으로 생성한다.
+    // 단계 칩 버튼과 우측 Sticky 목차 링크(대단원 H2 + 소단원 H3)를 동적으로 생성한다.
     const stepChips = [];
     const tocLinks = [];
+    const tocEntries = [];
     sections.forEach(function (sec) {
       if (stepListEl) {
         const li = doc.createElement('li');
@@ -211,6 +232,14 @@
         link.textContent = sec.title;
         li.appendChild(link);
         tocLinks.push(link);
+        tocEntries.push({
+          id: sec.id,
+          stepIndex: sec.index,
+          isSub: false,
+          heading: sec.heading,
+          link: link,
+          parentLink: link
+        });
 
         // 대단원(H2) 아래에 속한 소단원(H3)을 계층형 하위 목록으로 렌더링한다.
         if (sec.subHeadings.length > 0) {
@@ -228,6 +257,14 @@
             subLink.textContent = sub.title;
             subLi.appendChild(subLink);
             subList.appendChild(subLi);
+            tocEntries.push({
+              id: sub.id,
+              stepIndex: sec.index,
+              isSub: true,
+              heading: sub.heading,
+              link: subLink,
+              parentLink: link
+            });
           });
 
           li.appendChild(subList);
@@ -239,6 +276,68 @@
 
     let currentMode = MODE_ALL;
     let currentStep = 0;
+    let activeTocId = sections[0].id;
+
+    // 우측 Sticky 목차의 현재 활성 항목(H2 또는 H3)과 소속 대단원 하이라이트를 동기화한다.
+    function syncSideTocHighlight(targetId) {
+      activeTocId = targetId;
+      let activeEntry = null;
+      tocEntries.forEach(function (entry) {
+        if (entry.id === targetId) {
+          activeEntry = entry;
+        }
+      });
+
+      tocEntries.forEach(function (entry) {
+        const isCurrent = Boolean(activeEntry && entry.id === activeEntry.id);
+        const isParent = Boolean(
+          activeEntry && activeEntry.isSub && !entry.isSub && entry.link === activeEntry.parentLink
+        );
+        entry.link.classList.toggle('is-current', isCurrent);
+        entry.link.classList.toggle('is-current-parent', isParent);
+        if (isCurrent) {
+          entry.link.setAttribute('aria-current', 'location');
+        } else {
+          entry.link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    // 전체 보기 스크롤 위치를 읽어 현재 화면에 해당하는 대단원/소단원으로 목차를 갱신한다.
+    function updateScrollSpy() {
+      if (currentMode !== MODE_ALL || tocEntries.length === 0) {
+        return;
+      }
+      const measured = [];
+      tocEntries.forEach(function (entry) {
+        if (entry.heading && typeof entry.heading.getBoundingClientRect === 'function') {
+          measured.push({
+            id: entry.id,
+            stepIndex: entry.stepIndex,
+            top: entry.heading.getBoundingClientRect().top
+          });
+        }
+      });
+      if (measured.length === 0) {
+        return;
+      }
+
+      const docEl = doc.documentElement;
+      const isAtBottom = Boolean(
+        win &&
+        docEl &&
+        typeof win.scrollY === 'number' &&
+        typeof win.innerHeight === 'number' &&
+        typeof docEl.scrollHeight === 'number' &&
+        docEl.scrollHeight > win.innerHeight &&
+        win.scrollY + win.innerHeight >= docEl.scrollHeight - 24
+      );
+      const active = findActiveHeading(measured, 140, isAtBottom);
+      if (active) {
+        currentStep = active.stepIndex;
+        syncSideTocHighlight(active.id);
+      }
+    }
 
     // 현재 모드와 단계에 맞춰 섹션 표시, 버튼 상태, 진행 문구, URL을 동기화한다.
     function render(syncUrl) {
@@ -288,15 +387,7 @@
         chip.classList.toggle('is-active', active);
         chip.setAttribute('aria-current', active ? 'step' : 'false');
       });
-      tocLinks.forEach(function (link, idx) {
-        const active = idx === currentStep;
-        link.classList.toggle('is-current', active);
-        if (active) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
+      syncSideTocHighlight(sections[currentStep].id);
 
       // URL 쿼리 동기화
       if (syncUrl && win && win.history && typeof win.history.replaceState === 'function') {
@@ -376,6 +467,7 @@
           if (subId) {
             currentStep = idx;
             render(true);
+            syncSideTocHighlight(subId);
             const targetHeading = doc.getElementById ? doc.getElementById(subId) : null;
             if (targetHeading && typeof targetHeading.scrollIntoView === 'function') {
               targetHeading.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -384,8 +476,9 @@
             goToStep(idx, true);
           }
         } else {
+          const subId = link.getAttribute('data-toc-sub-id');
           currentStep = idx;
-          render(false);
+          syncSideTocHighlight(subId || sections[idx].id);
         }
       });
     }
@@ -405,6 +498,26 @@
       }
     });
 
+    // 전체 보기 스크롤 시 우측 Sticky 목차가 현재 섹션을 따라오도록 ScrollSpy를 연결한다.
+    if (win && typeof win.addEventListener === 'function') {
+      let ticking = false;
+      const onScroll = function () {
+        if (ticking) {
+          return;
+        }
+        ticking = true;
+        const schedule = typeof win.requestAnimationFrame === 'function'
+          ? win.requestAnimationFrame
+          : function (fn) { fn(); };
+        schedule(function () {
+          ticking = false;
+          updateScrollSpy();
+        });
+      };
+      win.addEventListener('scroll', onScroll, { passive: true });
+      win.addEventListener('resize', onScroll, { passive: true });
+    }
+
     // URL 쿼리에서 초기 상태를 복원해 최초 렌더링한다.
     const initial = readReaderStateFromSearch(
       win && win.location ? win.location.search : '',
@@ -413,16 +526,20 @@
     currentMode = initial.mode;
     currentStep = initial.stepIndex;
     render(false);
+    updateScrollSpy();
 
     return {
       getMode: function () { return currentMode; },
       getStepIndex: function () { return currentStep; },
+      getActiveTocId: function () { return activeTocId; },
       getTotalSteps: function () { return sections.length; },
       setMode: function (mode) {
         currentMode = normalizeMode(mode);
         render(true);
+        updateScrollSpy();
       },
-      goToStep: function (idx) { goToStep(idx, true); }
+      goToStep: function (idx) { goToStep(idx, true); },
+      updateScrollSpy: updateScrollSpy
     };
   }
 
@@ -445,6 +562,7 @@
     readReaderStateFromSearch: readReaderStateFromSearch,
     buildReaderUrl: buildReaderUrl,
     formatStepProgress: formatStepProgress,
+    findActiveHeading: findActiveHeading,
     initPostReader: initPostReader
   };
 }));

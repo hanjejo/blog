@@ -40,6 +40,15 @@ RAG로 문서를 붙여주는 방식만으로는 여러 테이블을 가로지�
 | **지식 그래프** | 개체들이 어떻게 연결되는가? | 노드·엣지 기반 관계 데이터 | 인스턴스 연결 표현, 온톨로지가 스키마 역할 |
 | **에이전트 온톨로지** | AI가 어떤 의미·권한으로 써야 하는가? | 용어·관계·지표·인증·권한·MCP | 위 세 가지를 에이전트 컨텍스트로 통합 |
 
+<details>
+<summary>이 절의 주요 용어</summary>
+<ul>
+  <li><strong>엔티티 (Entity)</strong>: 고객, 주문, 결제, 상품처럼 도메인 안에서 고유하게 식별되는 핵심 개체</li>
+  <li><strong>시맨틱 레이어 (Semantic Layer)</strong>: 물리 테이블·컬럼 위에 “순매출”, “활성 고객” 같은 비즈니스 지표와 조인 규칙을 정의해 두는 추상 계층</li>
+  <li><strong>지식 그래프 (Knowledge Graph)</strong>: 개체(노드)와 관계(엣지)의 망으로 데이터를 연결해 저장·탐색하는 구조</li>
+</ul>
+</details>
+
 ---
 
 ## 2. Databricks 유니티 온톨로지 (Unity Ontology)
@@ -53,12 +62,22 @@ RAG로 문서를 붙여주는 방식만으로는 여러 테이블을 가로지�
 - **Modeled + Learned Knowledge**: 도메인 전문가가 직접 정의한 지식(`Domains`, `Pages`, YAML 기반 **Metric Views**)과 시스템이 쿼리·문서에서 자동 추출한 지식 조각을 함께 관리합니다.
 - **OntoRank**: 자동 학습 지식과 사람 인증 지식이 충돌할 때 신뢰도와 권위를 평가해 **인증된 정의를 우선 적용**합니다.
 - **Ontology Manager**: 도메인 단위로 지식을 검토·승인하고, 컨텍스트가 빈약한 영역을 건강도(Health Metrics)로 진단하는 제어 플레인입니다.
-- **권한 상속 + MCP**: MCP와 API로 Genie뿐 아니라 외부 에이전트(Claude, ChatGPT, 사내 봇)에 컨텍스트를 노출합니다. 이때 **Unity Catalog의 테이블·행/열 권한이 그대로 적용**되어 권한 밖 정보는 응답에서 자동 차단됩니다.
+- **권한 상속 + MCP**: MCP(Model Context Protocol, 에이전트-도구 연동 표준)와 API로 Genie뿐 아니라 외부 에이전트(Claude, ChatGPT, 사내 봇)에 컨텍스트를 노출합니다. 이때 **Unity Catalog의 테이블·행/열 권한이 그대로 적용**되어 권한 밖 정보는 응답에서 자동 차단됩니다.
 
 ### 장단점
 
 - **장점**: 데이터 카탈로그, 행/열 보안, 지표 정의(Metric Views), 에이전트 컨텍스트가 한 플랫폼에서 일관되게 관리됩니다.
 - **한계**: Unity Catalog 생태계 중심이라 Databricks를 주 플랫폼으로 쓰지 않는 조직은 도입 부담이 큽니다.
+
+<details>
+<summary>이 절의 주요 용어</summary>
+<ul>
+  <li><strong>Metric Views</strong>: Databricks에서 지표 계산식·차원·집계 규칙을 YAML 기반으로 선언해 관리하는 시맨틱 뷰</li>
+  <li><strong>OntoRank</strong>: 자동 추출 지식과 사람 인증 지식이 충돌할 때 신뢰도와 권위를 평가해 인증 정의를 우선 적용하는 정렬 로직</li>
+  <li><strong>제어 플레인 (Control Plane)</strong>: 데이터 처리 자체보다 검토·승인·권한·건강도 진단 같은 운영 정책을 총괄하는 관리 계층</li>
+  <li><strong>MCP (Model Context Protocol)</strong>: 에이전트가 외부 도구·온톨로지 서버를 일관된 규격으로 조회·호출하도록 표준화한 프로토콜</li>
+</ul>
+</details>
 
 ---
 
@@ -71,7 +90,7 @@ RAG로 문서를 붙여주는 방식만으로는 여러 테이블을 가로지�
 ### 핵심 구조
 
 - **수집 · 자동 컴파일 (`FastAPI` + LLM)**: DB 스키마, 컬럼 타입, 샘플 값, 쿼리 로그를 분석해 비즈니스 용어·SQL 속성·관계 초안을 자동 생성합니다.
-- **시맨틱 그래프 저장소 (`PostgreSQL 17` + `pgvector`)**: 컴파일된 용어·속성·관계 맵을 저장해 의미 검색과 구조 조회를 함께 처리합니다.
+- **시맨틱 그래프 저장소 (`PostgreSQL 17` + `pgvector`)**: PostgreSQL용 벡터 검색 확장(`pgvector`)을 활용해 컴파일된 용어·속성·관계 맵을 저장하고, 의미 검색과 구조 조회를 함께 처리합니다.
 - **검증 UI (`Next.js`) & 포터블 포맷 (`Apache Ossie YAML`)**: 전문가가 웹 대시보드에서 초안을 검토·인증(Certify)하고, 정의를 YAML로 자유롭게 내보내거나 가져올 수 있습니다.
 - **MCP 서버 & ReAct 실행**: OAuth 보안이 적용된 **9개 도구 MCP 서버**(`search_terms`, `get_term_sql_attributes`, `describe_table`, `ask_question` 등)와 CLI(`uvx`)를 제공합니다. 경량 ReAct 루프로 자연어를 검증된 SQL로 매핑합니다.
 
@@ -91,6 +110,16 @@ MCP 클라이언트(Cursor, Claude Desktop 등)에서는 아래 설정만으로 
 
 - **장점**: 특정 데이터 플랫폼 종속 없이 기존 DB만으로 빠르게 PoC와 실무 적용을 시작할 수 있습니다. Agent Knowledge Foundation의 다른 모듈(Nemotron Retriever, NVIDIA Kumo, cuDF)과도 선택적으로 조합 가능합니다.
 - **한계**: 전사 데이터 카탈로그나 세밀한 행/열 보안 거버넌스 플레인까지 내장하지는 않으므로, 권한 통제는 연결 DB나 별도 게이트웨이와 함께 설계해야 합니다.
+
+<details>
+<summary>이 절의 주요 용어</summary>
+<ul>
+  <li><strong>Text-to-SQL</strong>: 사용자의 자연어 질문을 DB에서 실행 가능한 SQL 쿼리로 변환하는 기술</li>
+  <li><strong>pgvector</strong>: PostgreSQL에서 임베딩 벡터 저장과 유사도 검색을 수행할 수 있게 해주는 오픈소스 확장 모듈</li>
+  <li><strong>Apache Ossie YAML</strong>: NVIDIA Auto Ontology가 온톨로지 정의를 외부 도구와 주고받을 때 사용하는 포터블 YAML 포맷</li>
+  <li><strong>OAuth</strong>: 비밀번호를 직접 공유하지 않고 토큰으로 접근 권한을 위임·검증하는 표준 인증 프로토콜</li>
+</ul>
+</details>
 
 ---
 

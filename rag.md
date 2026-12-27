@@ -49,8 +49,17 @@ LLM은 학습 시점 이후의 최신 정보나 사내 비공개 문서를 알�
 ![RAG 발전 단계와 확장 아키텍처](img/rag-evolution.svg)
 
 - **Naive RAG**: 가장 단순한 기본형으로 구현은 빠르지만, 청크 경계에서 문맥이 끊기거나 무관한 문서가 섞이기 쉽습니다.
-- **Advanced RAG**: 검색 전(**Pre-Retrieval**: 질의 재작성, Multi-Query, HyDE, 메타데이터 필터링)과 검색 후(**Post-Retrieval**: Reranking, 컨텍스트 압축) 처리를 더해 정확도를 크게 끌어올립니다.
+- **Advanced RAG**: 검색 전(**Pre-Retrieval**: 질의 재작성, 질문을 여러 표현으로 넓히는 Multi-Query, 가상 답변으로 검색하는 HyDE, 메타데이터 필터링)과 검색 후(**Post-Retrieval**: 순위를 정밀 재평가하는 Reranking, 컨텍스트 압축) 처리를 더해 정확도를 크게 끌어올립니다.
 - **Modular RAG**: 검색·라우팅·메모리·재정렬·검증 같은 기능을 독립 모듈로 분리해 도메인과 질문 유형에 맞게 파이프라인을 동적으로 조합합니다.
+
+<details>
+<summary>이 절의 주요 용어</summary>
+<ul>
+  <li><strong>Multi-Query</strong>: 하나의 질문을 LLM이 여러 표현·관점의 질의로 확장해 각각 검색한 뒤 결과를 합치는 기법</li>
+  <li><strong>HyDE (Hypothetical Document Embeddings)</strong>: 질문으로 바로 검색하지 않고 LLM이 먼저 가상 답변을 만든 뒤, 그 답변과 비슷한 실제 문서를 찾는 기법</li>
+  <li><strong>Reranking</strong>: 1차 검색 후보를 더 정밀한 모델로 다시 채점해 관련도가 높은 순으로 재정렬하는 후처리 단계</li>
+</ul>
+</details>
 
 ---
 
@@ -62,7 +71,7 @@ LLM은 학습 시점 이후의 최신 정보나 사내 비공개 문서를 알�
 
 ![Hybrid RAG 검색 흐름](img/rag-hybrid.svg)
 
-- **방식**: **Dense 검색**(벡터 기반 의미 유사도)과 **Sparse 검색**(BM25 등 키워드 일치)을 함께 수행한 뒤, RRF(Reciprocal Rank Fusion) 등으로 순위를 통합하고 **Reranker(Cross-Encoder 등)**로 최종 재정렬합니다.
+- **방식**: **Dense 검색**(문장을 밀집 벡터로 변환해 의미 유사도로 탐색)과 **Sparse 검색**(문서 내 단어 빈도·희소성 기반의 키워드 검색 알고리즘인 **BM25** 등)을 함께 수행한 뒤, 두 결과의 순위 역수를 합산하는 **RRF(Reciprocal Rank Fusion)**로 통합하고 **Reranker(질문·문서 쌍을 직접 비교하는 Cross-Encoder 등)**로 최종 재정렬합니다.
 - **장점**: 의미적 유사성과 고유명사·에러 코드·모델명·약어 같은 정확한 키워드 매칭을 동시에 확보합니다.
 - **특징**: 현재 **실무에서 가장 널리 쓰이는 기본 표준**입니다.
 
@@ -101,6 +110,16 @@ LLM은 학습 시점 이후의 최신 정보나 사내 비공개 문서를 알�
 - **장점**: OCR이나 단순 텍스트 추출 과정에서 깨지는 도면·복잡한 표·슬라이드 정보를 그대로 활용할 수 있습니다.
 - **한계**: 인덱싱·저장 비용과 멀티모달 추론 비용이 텍스트 전용 RAG보다 높습니다.
 
+<details>
+<summary>이 절의 주요 용어</summary>
+<ul>
+  <li><strong>Dense 검색 (밀집 벡터 검색)</strong>: 문장을 연속된 숫자 벡터(임베딩)로 바꿔 <em>의미적 유사도</em>로 찾는 방식. 단어가 달라도 뜻이 비슷하면 검색됨</li>
+  <li><strong>Sparse 검색 / BM25</strong>: 문서 내 <em>단어 일치 빈도와 희소성</em>(TF-IDF 발전형)으로 점수를 매기는 키워드 검색 알고리즘. 에러 코드·고유명사·약어에 강함</li>
+  <li><strong>RRF (Reciprocal Rank Fusion)</strong>: 서로 다른 검색기(예: Dense + BM25)의 결과 순위 역수를 더해 하나의 통합 순위로 합치는 기법</li>
+  <li><strong>Reranker (Cross-Encoder)</strong>: 1차 검색 후보를 질문과 문서 쌍으로 함께 읽어 관련도 순위를 정밀하게 다시 매기는 모델</li>
+</ul>
+</details>
+
 ---
 
 ## 4. 온톨로지 기반 RAG (Ontology-based RAG)
@@ -121,9 +140,9 @@ LLM은 학습 시점 이후의 최신 정보나 사내 비공개 문서를 알�
 
 ### 핵심 동작 방식
 
-1. **온톨로지 설계 및 매핑(Indexing)**: 도메인의 핵심 개념(Class), 상하위 계층(`is-a`), 관계(Property), 규칙(Axiom)을 정의(OWL/RDF, Property Graph 스키마 등)하고, 비정형 문서와 DB 데이터를 이 스키마에 맞춰 적재합니다.
+1. **온톨로지 설계 및 매핑(Indexing)**: 도메인의 핵심 개념(Class), 상하위 계층(`is-a`), 관계(Property), 규칙(Axiom)을 정의(시맨틱 웹 표준인 OWL/RDF, Property Graph 스키마 등)하고, 비정형 문서와 DB 데이터를 이 스키마에 맞춰 적재합니다.
 2. **질의 정규화 및 확장(Query Understanding)**: 사용자의 자연어 표현을 온톨로지 표준 개념으로 매핑합니다. 예를 들어 *"혈압약 부작용"*을 물으면 온톨로지 계층을 통해 하위 약물군(`ACE 억제제`, `ARB` 등)과 동의어까지 자동 확장합니다.
-3. **구조화 검색 및 논리 추론(Retrieval & Reasoning)**: SPARQL·Cypher 등으로 정확한 서브그래프를 조회하고, 추론기(Reasoner)나 규칙 엔진으로 문서에 직접 적히지 않은 암묵적 사실까지 도출합니다.
+3. **구조화 검색 및 논리 추론(Retrieval & Reasoning)**: 그래프 전용 질의 언어인 SPARQL·Cypher 등으로 정확한 서브그래프를 조회하고, 추론기(Reasoner)나 규칙 엔진으로 문서에 직접 적히지 않은 암묵적 사실까지 도출합니다.
 4. **근거 결합 및 생성(Generation)**: 검증된 구조화 사실과 원문 근거 청크를 함께 LLM에 전달해 환각 없이 답변을 생성합니다.
 
 ```text
@@ -152,6 +171,15 @@ LLM은 학습 시점 이후의 최신 정보나 사내 비공개 문서를 알�
 
 의료·바이오(질병–증상–약물–금기사항 계층), 금융·법률·컴플라이언스(조항 계층·예외 규칙), 제조·공급망(설비–부품 BOM–장애 원인 계층)처럼 용어 정확성과 규칙 준수가 중요한 도메인에서 특히 효과가 큽니다.
 
+<details>
+<summary>이 절의 주요 용어</summary>
+<ul>
+  <li><strong>OWL / RDF</strong>: 온톨로지의 클래스·속성·관계·규칙을 표현하는 시맨틱 웹 표준 스키마·데이터 언어</li>
+  <li><strong>SPARQL / Cypher</strong>: 각각 RDF 시맨틱 그래프와 Property Graph(Neo4j 등)에서 관계 데이터를 조회하는 그래프 전용 질의 언어</li>
+  <li><strong>Axiom (공리 / 규칙)</strong>: 도메인 안에서 항상 성립해야 하는 논리적 제약·상속 조건(추론기가 암묵적 사실을 도출하는 근거)</li>
+</ul>
+</details>
+
 ---
 
 ## 5. 상황별 선택 기준과 실무 체크포인트
@@ -173,7 +201,16 @@ LLM은 학습 시점 이후의 최신 정보나 사내 비공개 문서를 알�
 - **베이스라인부터 구축**: 처음부터 GraphRAG나 온톨로지·에이전트까지 한 번에 도입하지 말고 **Hybrid RAG + Reranker + 깔끔한 청킹/메타데이터**로 시작합니다.
 - **실패 원인 분류 후 확장**: 검색 실패 로그를 분석해 키워드 누락인지, 문맥 단절인지, 멀티홉 추론 부족인지, 도메인 용어·규칙 충돌인지 파악한 뒤 필요한 아키텍처만 단계적으로 붙입니다.
 - **검색과 생성을 분리해 평가(Evals)**: 답변이 틀렸을 때 검색이 근거를 못 찾은 것인지(Recall/Precision), LLM이 근거를 잘못 해석한 것인지(Faithfulness)를 나눠 측정해야 개선 방향이 보입니다.
-- **권한 경계(ACL) 강제**: 색인·검색 단계에서 문서별 접근 권한 메타데이터를 함께 필터링해, 사용자가 볼 수 없는 문서가 컨텍스트에 섞여 들어가지 않도록 막아야 합니다.
+- **권한 경계(ACL, 접근 제어 목록) 강제**: 색인·검색 단계에서 문서별 접근 권한 메타데이터를 함께 필터링해, 사용자가 볼 수 없는 문서가 컨텍스트에 섞여 들어가지 않도록 막아야 합니다.
+
+<details>
+<summary>이 절의 주요 용어</summary>
+<ul>
+  <li><strong>Recall / Precision</strong>: 검색 평가 지표. Recall은 정답 문서를 빠뜨리지 않고 찾은 비율, Precision은 찾은 문서 중 실제 정답 비율</li>
+  <li><strong>Faithfulness (충실도)</strong>: LLM이 생성한 답변이 검색된 근거 문서의 내용에만 충실하고 환각을 섞지 않았는지 측정하는 지표</li>
+  <li><strong>ACL (Access Control List)</strong>: 문서나 데이터별로 어떤 사용자·그룹이 읽기/쓰기 권한을 가지는지 정의한 접근 제어 목록</li>
+</ul>
+</details>
 
 ---
 

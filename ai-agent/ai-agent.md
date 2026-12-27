@@ -66,37 +66,43 @@ tags:
 
 ![AI 에이전트의 관찰-판단-도구 실행-오류 피드백 순환 루프](img/agent-feedback-loop.svg)
 
-이 흐름을 의사코드로 표현하면 다음과 같습니다.
+이 흐름을 TypeScript 코드로 표현하면 다음과 같습니다.
 
-```text
-// 초기 컨텍스트와 실행 상태(스텝·시작 시각)를 준비한다.
-context = [system_prompt, tool_schemas, user_goal]
-steps = 0
-started_at = now()
+```typescript
+// 에이전트 실행 루프: 관찰 -> 판단 -> 도구 실행/오류 피드백 -> 종료 조건 검증을 반복한다.
+async function runAgentLoop(userGoal: string): Promise<string> {
+  // 초기 컨텍스트와 실행 상태(스텝 수, 시작 시각)를 준비한다.
+  const context: ContextEntry[] = [systemPrompt, toolSchemas, { role: 'user', content: userGoal }];
+  let steps = 0;
+  const startedAt = Date.now();
 
-while True:
-    // 현재 컨텍스트를 모델에 전달해 다음 행동을 결정한다.
-    action = model(context)
-    steps += 1
+  while (true) {
+    // 현재 컨텍스트를 모델에 전달해 다음 행동(도구 호출 또는 최종 답변)을 결정한다.
+    const action = await model.decide(context);
+    steps += 1;
 
     // 최종 답변이 나오면 종료 사유를 남기고 루프를 마친다.
-    if action.type == "final_answer":
-        log_stop("completed")
-        return action.content
+    if (action.type === 'final_answer') {
+      logStop('completed');
+      return action.content;
+    }
 
-    // 도구 호출이면 스키마·권한을 확인한 뒤 timeout 안에서 실행한다.
-    if action.type == "tool_call":
-        result = run_tool(action.name, action.args, timeout=TOOL_TIMEOUT)
-        // 성공 결과뿐 아니라 오류 메시지도 다음 판단의 관찰 값으로 누적한다.
-        context.append(action, result)
-    else:
-        // 도구 호출 없이 일반 텍스트만 반환된 경우 컨텍스트에 기록하고 이어간다.
-        context.append(action)
+    // 도구 호출이면 스키마·권한을 확인한 뒤 timeout 안에서 실행하고, 오류도 관찰 값으로 누적한다.
+    if (action.type === 'tool_call') {
+      const result = await runTool(action.name, action.args, { timeoutMs: TOOL_TIMEOUT_MS });
+      context.push({ role: 'tool', action, result });
+    } else {
+      context.push({ role: 'assistant', content: action.content });
+    }
 
     // 안전장치: 최대 스텝 수, 전체 timeout, 동일 호출 반복 중 하나에 걸리면 중단한다.
-    if steps >= MAX_STEPS or elapsed(started_at) >= MAX_TIMEOUT or is_stuck(context):
-        log_stop("limit_or_loop_reached")
-        return stop_with_partial_result(context)
+    const elapsedMs = Date.now() - startedAt;
+    if (steps >= MAX_STEPS || elapsedMs >= MAX_TIMEOUT_MS || isStuck(context)) {
+      logStop('limit_or_loop_reached');
+      return stopWithPartialResult(context);
+    }
+  }
+}
 ```
 
 여기서 중요한 점은 **오류도 정상적인 루프 입력**이라는 것입니다. 도구 호출 실패, 권한 거부, 빈 검색 결과 모두 모델이 다음 행동을 수정할 수 있게 해 주는 유효한 관찰 결과입니다.

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="이벤트 스토밍 스티키노트 색상 범례와 흐름(Actor, Command, Aggregate, Domain Event, Policy) 및 바운디드 컨텍스트 경계 도출">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .legend-box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.1; }
+    .bc-zone { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .sticky-actor { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .sticky-cmd { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .sticky-agg { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .sticky-evt { fill: #ffe0b2; stroke: #bc4c00; stroke-width: 1.3; }
+    .sticky-pol { fill: #fbefff; stroke: #8250df; stroke-width: 1.3; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .h-orange { fill: #bc4c00; font-weight: 700; font-size: 12px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 12px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .leg-title { fill: #1f2328; font-weight: 700; font-size: 11px; }
+    .leg-sub { fill: #57606a; font-size: 10.2px; }
+    .sub { fill: #57606a; font-size: 10.8px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .legend-box { fill: #151b23; stroke: #3d444d; }
+      .bc-zone { fill: #101722; stroke: #4493f8; }
+      .sticky-actor { fill: #2b2108; stroke: #d29922; }
+      .sticky-cmd { fill: #0c2d6b; stroke: #4493f8; }
+      .sticky-agg { fill: #12261e; stroke: #3fb950; }
+      .sticky-evt { fill: #3b1d07; stroke: #f0883e; }
+      .sticky-pol { fill: #271052; stroke: #a371f7; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-orange { fill: #f0883e; }
+      .h-purple { fill: #bc8cff; }
+      .h-amber { fill: #e3b341; }
+      .title { fill: #e6edf3; }
+      .leg-title { fill: #e6edf3; }
+      .leg-sub { fill: #9198a1; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif">
+    <!-- Top Legend Bar (5 Sticky Note Color Meanings) -->
+    <rect class="legend-box" x="22" y="16" width="816" height="58" rx="10"/>
+    <text class="leg-title" x="38" y="34">카드 색상 범례 (스티키노트 역할)</text>
+
+    <!-- 1. Actor -->
+    <rect class="sticky-actor" x="38" y="44" width="14" height="14" rx="3"/>
+    <text class="leg-title" x="58" y="55">Actor</text>
+    <text class="leg-sub" x="92" y="55">행동 주체</text>
+
+    <!-- 2. Command -->
+    <rect class="sticky-cmd" x="164" y="44" width="14" height="14" rx="3"/>
+    <text class="leg-title" x="184" y="55">Command</text>
+    <text class="leg-sub" x="244" y="55">변경 의도(명령)</text>
+
+    <!-- 3. Aggregate -->
+    <rect class="sticky-agg" x="342" y="44" width="14" height="14" rx="3"/>
+    <text class="leg-title" x="362" y="55">Aggregate</text>
+    <text class="leg-sub" x="424" y="55">규칙·불변식 검증</text>
+
+    <!-- 4. Domain Event -->
+    <rect class="sticky-evt" x="526" y="44" width="14" height="14" rx="3"/>
+    <text class="leg-title" x="546" y="55">Event</text>
+    <text class="leg-sub" x="582" y="55">일어난 사실(과거형)</text>
+
+    <!-- 5. Policy -->
+    <rect class="sticky-pol" x="698" y="44" width="14" height="14" rx="3"/>
+    <text class="leg-title" x="718" y="55">Policy</text>
+    <text class="leg-sub" x="756" y="55">후속 자동 규칙</text>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left BC zone: Order Context -->
+    <rect class="bc-zone" x="22" y="90" width="538" height="236" rx="12"/>
+    <text class="h-blue" x="291" y="112">바운디드 컨텍스트 경계 후보 1 · 주문 (Order BC)</text>
+
+    <!-- Actor -->
+    <rect class="sticky-actor" x="38" y="156" width="96" height="86" rx="8"/>
+    <text class="h-amber" x="86" y="178">Actor</text>
+    <text class="title" x="86" y="202" dominant-baseline="central">구매자</text>
+    <text class="sub" x="86" y="224" dominant-baseline="central">행동 주체</text>
+
+    <!-- Command -->
+    <rect class="sticky-cmd" x="156" y="156" width="116" height="86" rx="8"/>
+    <text class="h-blue" x="214" y="178">Command</text>
+    <text class="title" x="214" y="202" dominant-baseline="central">주문 취소 요청</text>
+    <text class="sub" x="214" y="224" dominant-baseline="central">의도 (명령형)</text>
+
+    <!-- Aggregate -->
+    <rect class="sticky-agg" x="294" y="140" width="116" height="118" rx="8"/>
+    <text class="h-green" x="352" y="164">Aggregate</text>
+    <text class="title" x="352" y="190" dominant-baseline="central">Order</text>
+    <text class="sub" x="352" y="214" dominant-baseline="central">“배송 전인가?”</text>
+    <text class="sub" x="352" y="232" dominant-baseline="central">불변식 검증</text>
+
+    <!-- Domain Event -->
+    <rect class="sticky-evt" x="432" y="156" width="114" height="86" rx="8"/>
+    <text class="h-orange" x="489" y="178">Domain Event</text>
+    <text class="title" x="489" y="202" dominant-baseline="central">주문 취소됨</text>
+    <text class="sub" x="489" y="224" dominant-baseline="central">사실 (과거형)</text>
+
+    <!-- Right BC zone: Payment/Inventory Reaction -->
+    <rect class="bc-zone" x="580" y="90" width="258" height="236" rx="12"/>
+    <text class="h-blue" x="709" y="112">경계 후보 2 · 결제/재고 BC</text>
+
+    <!-- Policy -->
+    <rect class="sticky-pol" x="598" y="138" width="222" height="68" rx="8"/>
+    <text class="h-purple" x="709" y="160">Policy (자동 정책)</text>
+    <text class="title" x="709" y="182" dominant-baseline="central">“주문 취소됨 → 환불 실행”</text>
+
+    <!-- Next Command/Event -->
+    <rect class="sticky-evt" x="598" y="230" width="222" height="72" rx="8"/>
+    <text class="h-orange" x="709" y="252">후속 이벤트</text>
+    <text class="title" x="709" y="274" dominant-baseline="central">결제 환불됨 · 재고 복구됨</text>
+    <text class="sub" x="709" y="290" dominant-baseline="central">다른 컨텍스트가 비동기 반응</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="134" y1="199" x2="154" y2="199"/>
+      <line x1="272" y1="199" x2="292" y2="199"/>
+      <line x1="410" y1="199" x2="430" y2="199"/>
+      <line x1="546" y1="172" x2="596" y2="172"/>
+      <line x1="709" y1="206" x2="709" y2="228"/>
+    </g>
+
+    <!-- Timeline label -->
+    <text class="sub" x="291" y="300">시간 흐름 → (먼저 주황색 이벤트를 벽에 붙인 뒤, 앞의 명령·애그리거트와 뒤의 정책을 역추적한다)</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="362">이벤트 스토밍은 색상별 카드로 사건(Event)을 시간순 배치해 자연스럽게 애그리거트와 컨텍스트 경계를 찾아낸다</text>
+  </g>
+</svg>

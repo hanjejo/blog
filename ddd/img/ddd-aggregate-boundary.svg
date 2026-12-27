@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="거대 애그리거트 락 경합(Bad)과 ID 참조로 분리된 애그리거트 경계(Good) 비교 다이어그램">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-bad { fill: #fff8f8; stroke: #cf222e; stroke-width: 1.4; }
+    .panel-good { fill: #f4fbf6; stroke: #1a7f37; stroke-width: 1.4; }
+    .agg-bad { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .agg-good { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .root { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 10.8px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-dash { stroke: #0969da; stroke-width: 1.5; stroke-dasharray: 5 3; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-bad { fill: #201214; stroke: #f85149; }
+      .panel-good { fill: #0f1d16; stroke: #3fb950; }
+      .agg-bad { fill: #321214; stroke: #f85149; }
+      .agg-good { fill: #0c2d6b; stroke: #4493f8; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .root { fill: #12261e; stroke: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .h-green { fill: #3fb950; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-dash { stroke: #58a6ff; }
+      #arrow path { fill: #9198a1; }
+      #arrow-blue path { fill: #58a6ff; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left: Bad (Giant Aggregate) -->
+    <rect class="panel-bad" x="24" y="18" width="386" height="296" rx="12"/>
+    <text class="h-red" x="217" y="42">Bad · 거대 애그리거트 (객체 직접 참조)</text>
+
+    <rect class="agg-bad" x="44" y="56" width="346" height="172" rx="10"/>
+    <text class="sub" x="217" y="75">하나의 트랜잭션 · 락 경계에 전부 묶임</text>
+
+    <rect class="node" x="148" y="86" width="138" height="40" rx="8"/>
+    <text class="title" x="217" y="106" dominant-baseline="central">Customer (Root)</text>
+
+    <rect class="node" x="58" y="158" width="96" height="52" rx="8"/>
+    <text class="title" x="106" y="177" dominant-baseline="central">Orders[]</text>
+    <text class="sub" x="106" y="196" dominant-baseline="central">수천 건 로딩</text>
+
+    <rect class="node" x="169" y="158" width="96" height="52" rx="8"/>
+    <text class="title" x="217" y="177" dominant-baseline="central">Coupons[]</text>
+    <text class="sub" x="217" y="196" dominant-baseline="central">동시 수정 충돌</text>
+
+    <rect class="node" x="280" y="158" width="96" height="52" rx="8"/>
+    <text class="title" x="328" y="177" dominant-baseline="central">Points</text>
+    <text class="sub" x="328" y="196" dominant-baseline="central">락 경합 발생</text>
+
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="175" y1="126" x2="118" y2="156"/>
+      <line x1="217" y1="126" x2="217" y2="156"/>
+      <line x1="259" y1="126" x2="316" y2="156"/>
+    </g>
+
+    <text class="sub" x="217" y="254">· 주문 1건 수정 시 고객 전체 + 쿠폰 + 포인트까지 락</text>
+    <text class="sub" x="217" y="274">· 메모리 과다 로딩 &amp; 동시 요청 시 Optimistic Lock 실패 폭증</text>
+    <text class="sub" x="217" y="294">· 진짜 함께 지켜야 할 불변식이 무엇인지 흐려짐</text>
+
+    <!-- Right: Good (Small Aggregates + ID Reference) -->
+    <rect class="panel-good" x="428" y="18" width="408" height="296" rx="12"/>
+    <text class="h-green" x="632" y="42">Good · 불변식 단위 분리 + ID 참조</text>
+
+    <!-- Aggregate 1: Order -->
+    <rect class="agg-good" x="448" y="56" width="212" height="172" rx="10"/>
+    <text class="h-blue" x="554" y="75">Order 애그리거트 (Tx #1)</text>
+
+    <rect class="root" x="468" y="88" width="172" height="44" rx="8"/>
+    <text class="title" x="554" y="104" dominant-baseline="central">Order (Root · 유일 진입점)</text>
+    <text class="sub" x="554" y="121" dominant-baseline="central">customerId · totalAmount</text>
+
+    <rect class="node" x="468" y="158" width="172" height="54" rx="8"/>
+    <text class="title" x="554" y="177" dominant-baseline="central">OrderLine[] (내부 엔티티)</text>
+    <text class="sub" x="554" y="196" dominant-baseline="central">불변식: 합계 == totalAmount</text>
+
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="554" y1="132" x2="554" y2="156"/>
+    </g>
+
+    <!-- Aggregate 2 & 3: Customer & Coupon -->
+    <rect class="agg-good" x="688" y="56" width="130" height="78" rx="10"/>
+    <text class="h-blue" x="753" y="76">Customer (Tx #2)</text>
+    <rect class="root" x="702" y="86" width="102" height="36" rx="7"/>
+    <text class="title" x="753" y="104" dominant-baseline="central">Customer</text>
+
+    <rect class="agg-good" x="688" y="150" width="130" height="78" rx="10"/>
+    <text class="h-blue" x="753" y="170">Coupon (Tx #3)</text>
+    <rect class="root" x="702" y="180" width="102" height="36" rx="7"/>
+    <text class="title" x="753" y="198" dominant-baseline="central">Coupon</text>
+
+    <!-- ID Reference dashed arrows -->
+    <g class="line-dash" marker-end="url(#arrow-blue)">
+      <line x1="640" y1="104" x2="700" y2="104"/>
+      <line x1="640" y1="120" x2="700" y2="192"/>
+    </g>
+    <text class="h-blue" x="670" y="96">ID</text>
+
+    <text class="sub" x="632" y="254">· 외부에서는 반드시 Root(Order) 메서드로만 OrderLine 수정</text>
+    <text class="sub" x="632" y="274">· 다른 애그리거트는 객체 참조 대신 ID(customerId)로 느슨히 연결</text>
+    <text class="sub" x="632" y="294">· 원칙: 1 트랜잭션 = 1 애그리거트 수정, 나머지는 이벤트로 전파</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="340">애그리거트는 “같이 원자적으로 지켜야 할 불변식”만 작게 묶고, 그 밖은 ID 참조와 이벤트로 경계를 나눈다</text>
+  </g>
+</svg>

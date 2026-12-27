@@ -266,6 +266,8 @@ describe('블로그 포스트 Front Matter 메타데이터', () => {
     const repoRoot = path.resolve(__dirname, '..');
     const postFiles = [
       'ai-agent/ai-agent.md',
+      'ddd/basics.md',
+      'ddd/tactical.md',
       'ontology/basics.md',
       'ontology/comparison.md',
       'rag/basics.md',

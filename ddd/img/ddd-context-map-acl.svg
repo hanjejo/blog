@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="760" height="300" role="img" aria-label="컨텍스트 맵의 Upstream-Downstream 관계와 부패 방지 계층(ACL)이 외부 레거시 모델 오염을 차단하는 흐름도">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .bc-ext { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.4; }
+    .bc-acl { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.5; }
+    .bc-core { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .bc-down { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 13px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 13px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .badge { fill: #57606a; font-weight: 700; font-size: 11px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .bc-ext { fill: #321214; stroke: #f85149; }
+      .bc-acl { fill: #2b2108; stroke: #d29922; }
+      .bc-core { fill: #0c2d6b; stroke: #4493f8; }
+      .bc-down { fill: #12261e; stroke: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .h-amber { fill: #d29922; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .badge { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-blue { stroke: #58a6ff; }
+      #arrow path { fill: #9198a1; }
+      #arrow-blue path { fill: #58a6ff; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="338" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top flow: External PG -> ACL -> Order BC -> OHS/PL -> Shipping BC -->
+    <!-- Upstream External PG -->
+    <rect class="bc-ext" x="24" y="46" width="176" height="148" rx="11"/>
+    <text class="badge" x="112" y="68">Upstream (외부)</text>
+    <text class="h-red" x="112" y="92">외부 결제 PG</text>
+    <text class="sub" x="112" y="118">res_cd: "0000"</text>
+    <text class="sub" x="112" y="138">amt_str: "50000"</text>
+    <text class="sub" x="112" y="158">tid: "PG_9912"</text>
+    <text class="sub" x="112" y="178">외부 벤더 고유 스펙</text>
+
+    <!-- ACL Shield -->
+    <rect class="bc-acl" x="234" y="46" width="160" height="148" rx="11"/>
+    <text class="badge" x="314" y="68">번역 · 방어막</text>
+    <text class="h-amber" x="314" y="92">ACL</text>
+    <text class="sub" x="314" y="112">(부패 방지 계층)</text>
+    <text class="title" x="314" y="138">외부 응답 → 도메인</text>
+    <text class="sub" x="314" y="158">PaymentResult로 변환</text>
+    <text class="sub" x="314" y="178">벤더 교체 시 여기만 수정</text>
+
+    <!-- Core Order BC -->
+    <rect class="bc-core" x="428" y="46" width="196" height="148" rx="11"/>
+    <text class="badge" x="526" y="68">Core BC (Upstream)</text>
+    <text class="h-blue" x="526" y="92">주문 컨텍스트</text>
+    <text class="sub" x="526" y="118">깨끗한 내부 모델 유지</text>
+    <text class="sub" x="526" y="138">Order · Money · Paid</text>
+    <text class="sub" x="526" y="160">OHS / Published Language</text>
+    <text class="sub" x="526" y="178">표준 이벤트 스키마 발행</text>
+
+    <!-- Downstream Shipping BC -->
+    <rect class="bc-down" x="658" y="46" width="178" height="148" rx="11"/>
+    <text class="badge" x="747" y="68">Downstream</text>
+    <text class="h-green" x="747" y="92">배송 컨텍스트</text>
+    <text class="sub" x="747" y="118">OrderPaid 이벤트 구독</text>
+    <text class="sub" x="747" y="138">Customer-Supplier</text>
+    <text class="sub" x="747" y="158">또는 Conformist 관계</text>
+    <text class="sub" x="747" y="178">자체 Parcel 모델 생성</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="200" y1="120" x2="232" y2="120"/>
+    </g>
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="394" y1="120" x2="426" y2="120"/>
+      <line x1="624" y1="120" x2="656" y2="120"/>
+    </g>
+
+    <!-- Bottom summary strip of Context Map patterns -->
+    <rect x="24" y="220" width="812" height="78" rx="10" fill="none" stroke="#d0d7de" stroke-dasharray="4 4"/>
+    <text class="title" x="158" y="246">ACL (부패 방지 계층)</text>
+    <text class="sub" x="158" y="268">레거시·외부 API 모델이</text>
+    <text class="sub" x="158" y="284">우리 핵심 도메인에 침투 차단</text>
+
+    <text class="title" x="430" y="246">OHS · Published Language</text>
+    <text class="sub" x="430" y="268">여러 소비자를 위해 공개 API와</text>
+    <text class="sub" x="430" y="284">표준 이벤트 스키마로 계약 고정</text>
+
+    <text class="title" x="702" y="246">Shared Kernel / Conformist</text>
+    <text class="sub" x="702" y="268">공유 모듈은 최소화하고,</text>
+    <text class="sub" x="702" y="284">영향력 없는 쪽은 순응하거나 ACL 배치</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="322">컨텍스트 맵은 시스템 간 의존 방향과 번역 지점(ACL)을 명시해 한 팀의 변경이 전사로 번지는 것을 막는다</text>
+  </g>
+</svg>

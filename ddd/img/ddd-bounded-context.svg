@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="같은 상품 개념이 카탈로그, 주문, 배송, 정산 바운디드 컨텍스트마다 서로 다른 모델과 속성으로 분리되는 경계도">
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .bc-blue { fill: #f0f7ff; stroke: #0969da; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .bc-green { fill: #f2fbf4; stroke: #1a7f37; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .bc-purple { fill: #faf5ff; stroke: #8250df; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .bc-amber { fill: #fffdf0; stroke: #9a6700; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.1; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 13px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .badge { fill: #1f2328; font-weight: 700; font-size: 12px; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .bc-blue { fill: #0d1829; stroke: #4493f8; }
+      .bc-green { fill: #0e1d16; stroke: #3fb950; }
+      .bc-purple { fill: #19102b; stroke: #a371f7; }
+      .bc-amber { fill: #221b09; stroke: #d29922; }
+      .card { fill: #151b23; stroke: #3d444d; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-purple { fill: #bc8cff; }
+      .h-amber { fill: #d29922; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .badge { fill: #e6edf3; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="badge" x="430" y="32">현실의 같은 “상품 (Product #42)”도 바운디드 컨텍스트마다 의미·속성·규칙이 완전히 다르다</text>
+
+    <!-- 2x2 Grid of Bounded Contexts -->
+    <!-- Top-Left: Catalog BC -->
+    <rect class="bc-blue" x="28" y="48" width="390" height="124" rx="12"/>
+    <text class="h-blue" x="223" y="70">카탈로그 컨텍스트 (Catalog BC)</text>
+    <rect class="card" x="48" y="84" width="350" height="74" rx="8"/>
+    <text class="title" x="223" y="106" dominant-baseline="central">모델명: CatalogItem (전시 상품)</text>
+    <text class="sub" x="223" y="127" dominant-baseline="central">속성: 상품명, 설명, 이미지, 카테고리, 검색 태그</text>
+    <text class="sub" x="223" y="145" dominant-baseline="central">관심사: 고객이 검색·탐색하고 구매 결정을 내리게 함</text>
+
+    <!-- Top-Right: Order BC -->
+    <rect class="bc-green" x="442" y="48" width="390" height="124" rx="12"/>
+    <text class="h-green" x="637" y="70">주문 컨텍스트 (Order BC)</text>
+    <rect class="card" x="462" y="84" width="350" height="74" rx="8"/>
+    <text class="title" x="637" y="106" dominant-baseline="central">모델명: OrderLine (주문 항목)</text>
+    <text class="sub" x="637" y="127" dominant-baseline="central">속성: productId, 주문 시점 단가, 수량, 쿠폰 할인</text>
+    <text class="sub" x="637" y="145" dominant-baseline="central">관심사: 주문 당시 가격 스냅샷 보존 · 총액 계산</text>
+
+    <!-- Bottom-Left: Shipping BC -->
+    <rect class="bc-purple" x="28" y="190" width="390" height="124" rx="12"/>
+    <text class="h-purple" x="223" y="212">배송 컨텍스트 (Shipping BC)</text>
+    <rect class="card" x="48" y="226" width="350" height="74" rx="8"/>
+    <text class="title" x="223" y="248" dominant-baseline="central">모델명: ParcelItem (화물 품목)</text>
+    <text class="sub" x="223" y="269" dominant-baseline="central">속성: SKU, 무게(g), 부피, 냉장 여부, 출고 창고</text>
+    <text class="sub" x="223" y="287" dominant-baseline="central">관심사: 합포장 가능 여부 · 택배 송장 · 배송 추적</text>
+
+    <!-- Bottom-Right: Settlement BC -->
+    <rect class="bc-amber" x="442" y="190" width="390" height="124" rx="12"/>
+    <text class="h-amber" x="637" y="212">정산 컨텍스트 (Settlement BC)</text>
+    <rect class="card" x="462" y="226" width="350" height="74" rx="8"/>
+    <text class="title" x="637" y="248" dominant-baseline="central">모델명: LedgerEntry (정산 항목)</text>
+    <text class="sub" x="637" y="269" dominant-baseline="central">속성: 판매자 ID, 수수료율, 부가세, 공급가액</text>
+    <text class="sub" x="637" y="287" dominant-baseline="central">관심사: 판매자 지급액 산출 · 세금계산서 발행</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="340">거대한 단일 Product 클래스 하나에 모든 속성을 몰아넣지 않고, 컨텍스트 경계마다 독립된 모델로 분리한다</text>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="760" height="283" role="img" aria-label="부서와 코드 간 용어 번역 손실(Before)과 유비쿼터스 언어 통일(After) 대조 다이어그램">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-bad { fill: #fff8f8; stroke: #cf222e; stroke-width: 1.3; }
+    .panel-good { fill: #f4fbf6; stroke: #1a7f37; stroke-width: 1.3; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.2; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-bad { fill: #201214; stroke: #f85149; }
+      .panel-good { fill: #0f1d16; stroke: #3fb950; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-red { fill: #321214; stroke: #f85149; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-green { stroke: #3fb950; }
+      #arrow path { fill: #9198a1; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="318" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top: Before (Translation Loss) -->
+    <rect class="panel-bad" x="24" y="18" width="812" height="122" rx="12"/>
+    <text class="h-red" x="48" y="42" text-anchor="start">Before · 번역 비용이 쌓이는 소통 (말과 코드가 따로 놂)</text>
+
+    <rect class="node" x="48" y="58" width="196" height="64" rx="9"/>
+    <text class="title" x="146" y="81" dominant-baseline="central">현업 · 기획자</text>
+    <text class="sub" x="146" y="103" dominant-baseline="central">“청약 철회 시 위약금 차감”</text>
+
+    <rect class="node-red" x="328" y="58" width="204" height="64" rx="9"/>
+    <text class="title" x="430" y="81" dominant-baseline="central">머릿속 임의 번역 (왜곡)</text>
+    <text class="sub" x="430" y="103" dominant-baseline="central">status='C2', flag_x=1로 대충 매핑</text>
+
+    <rect class="node" x="616" y="58" width="196" height="64" rx="9"/>
+    <text class="title" x="714" y="81" dominant-baseline="central">개발 코드 · DB</text>
+    <text class="sub" x="714" y="103" dominant-baseline="central">updateOrderStatus(id, "C2")</text>
+
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="244" y1="90" x2="326" y2="90"/>
+      <line x1="532" y1="90" x2="614" y2="90"/>
+    </g>
+    <text class="sub" x="285" y="80">구두 전달</text>
+    <text class="sub" x="573" y="80">의미 유실</text>
+
+    <!-- Bottom: After (Ubiquitous Language) -->
+    <rect class="panel-good" x="24" y="156" width="812" height="122" rx="12"/>
+    <text class="h-green" x="48" y="180" text-anchor="start">After · 유비쿼터스 언어 (회의 · 문서 · API · 코드가 같은 용어를 사용)</text>
+
+    <rect class="node-green" x="48" y="196" width="224" height="64" rx="9"/>
+    <text class="title" x="160" y="219" dominant-baseline="central">현업 · 기획 · QA</text>
+    <text class="sub" x="160" y="241" dominant-baseline="central">“주문 철회(WithdrawOrder)”</text>
+
+    <rect class="node-green" x="318" y="196" width="224" height="64" rx="9"/>
+    <text class="title" x="430" y="219" dominant-baseline="central">공통 도메인 모델 · 용어집</text>
+    <text class="sub" x="430" y="241" dominant-baseline="central">WithdrawPolicy · CancellationFee</text>
+
+    <rect class="node-green" x="588" y="196" width="224" height="64" rx="9"/>
+    <text class="title" x="700" y="219" dominant-baseline="central">코드 · 테스트 · 이벤트</text>
+    <text class="sub" x="700" y="241" dominant-baseline="central">order.withdraw(feePolicy)</text>
+
+    <g class="line-green" marker-end="url(#arrow-green)">
+      <line x1="272" y1="228" x2="316" y2="228"/>
+      <line x1="542" y1="228" x2="586" y2="228"/>
+    </g>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="302">유비쿼터스 언어는 단순한 용어집이 아니라, 대화의 단어가 클래스·메서드·이벤트 이름에 그대로 반영되는 살아 있는 계약이다</text>
+  </g>
+</svg>

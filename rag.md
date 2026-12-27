@@ -11,6 +11,8 @@
 **RAG(Retrieval-Augmented Generation, 검색 증강 생성)**는 LLM이 답변을 생성하기 전에 외부 지식 저장소(사내 문서, DB, 위키, 웹 등)에서 관련 정보를 **검색(Retrieval)**해 컨텍스트로 주입하고, 이를 근거로 답변을 **생성(Generation)**하는 아키텍처입니다.
 
 > **RAG = 외부 지식 색인 + 관련 근거 검색 + 근거 기반 답변 생성**
+>
+> 파싱·청킹·임베딩·검색·리랭킹 각 단계의 원리를 먼저 보고 싶다면 [RAG 기본기 정리](rag-basics.md)를 참고하세요.
 
 ![RAG 기본 파이프라인](img/rag-pipeline.svg)
 

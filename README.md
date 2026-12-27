@@ -6,7 +6,8 @@
 - **AI 에이전트**
   - [AI 에이전트 정리](ai-agent/ai-agent.md)
 - **온톨로지**
-  - [온톨로지 정리: 유니티 온톨로지 vs 엔비디아 오토 온톨로지](ontology/ontology.md)
+  - [온톨로지 기초 정리: 개념·구성·표현·동작·운영](ontology/basics.md)
+  - [온톨로지 서비스 비교: Databricks 유니티 온톨로지 vs NVIDIA 오토 온톨로지](ontology/comparison.md)
 - **RAG**
   - [RAG 기본기 정리: 파싱·청킹·임베딩·검색·리랭킹·생성](rag/basics.md)
   - [RAG 응용 계층 정리: Hybrid부터 온톨로지 기반 RAG까지](rag/applied.md)

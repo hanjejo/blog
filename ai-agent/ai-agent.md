@@ -34,11 +34,17 @@ tags:
 
 ## 2. 에이전트를 이루는 요소
 
+에이전트는 LLM 혼자 동작하지 않고, 아래 다섯 가지 요소가 하네스 안에서 하나로 맞물려 돌아갑니다.
+
+![AI 에이전트 5가지 핵심 요소 전체 조립도](img/agent-overview-map.svg)
+
 - **모델**: 현재 컨텍스트를 읽고 다음 행동(도구 호출 또는 최종 답변)을 결정합니다.
 - **도구**: 검색, 파일 읽기/쓰기, API 호출, 코드 실행, DB 조회 등 외부 세계에 작용하는 수단입니다. 모델에는 이름·설명·입력 스키마 형태로 노출되며, 스키마가 명확할수록 호출 정확도가 올라갑니다.
 - **컨텍스트**: 시스템 지시, 대화 기록, 도구 호출과 결과가 모두 쌓이는 작업 공간입니다. 에이전트 품질의 상당 부분은 컨텍스트에 무엇을 얼마나 깔끔하게 담느냐로 결정됩니다.
 - **메모리**: 현재 세션 안에서 유지하는 단기 작업 상태와, 세션 밖의 장기 저장소(파일, DB)로 나뉩니다. 컨텍스트 윈도우를 넘는 정보는 요약하거나 외부 저장소로 넘깁니다.
 - **종료 조건**: 목표 달성, 최종 답변 생성, 최대 스텝 수 도달, 타임아웃, 반복 루프 감지 등 실행을 멈추는 기준입니다.
+
+![컨텍스트 윈도우와 외부 장기 메모리의 경계](img/agent-context-memory.svg)
 
 <details>
 <summary>이 절의 주요 용어</summary>
@@ -58,37 +64,45 @@ tags:
 4. **검증**: 도구 결과가 기대와 맞는지 확인합니다. 실패나 오류도 버리지 않고 다음 판단의 입력으로 넘깁니다.
 5. **종료**: 목표를 달성했거나 종료 조건에 걸리면 멈추고, 아니면 1단계로 돌아갑니다.
 
-이 흐름을 의사코드로 표현하면 다음과 같습니다.
+![AI 에이전트의 관찰-판단-도구 실행-오류 피드백 순환 루프](img/agent-feedback-loop.svg)
 
-```text
-// 초기 컨텍스트와 실행 상태(스텝·시작 시각)를 준비한다.
-context = [system_prompt, tool_schemas, user_goal]
-steps = 0
-started_at = now()
+이 흐름을 TypeScript 코드로 표현하면 다음과 같습니다.
 
-while True:
-    // 현재 컨텍스트를 모델에 전달해 다음 행동을 결정한다.
-    action = model(context)
-    steps += 1
+```typescript
+// 에이전트 실행 루프: 관찰 -> 판단 -> 도구 실행/오류 피드백 -> 종료 조건 검증을 반복한다.
+async function runAgentLoop(userGoal: string): Promise<string> {
+  // 초기 컨텍스트와 실행 상태(스텝 수, 시작 시각)를 준비한다.
+  const context: ContextEntry[] = [systemPrompt, toolSchemas, { role: 'user', content: userGoal }];
+  let steps = 0;
+  const startedAt = Date.now();
+
+  while (true) {
+    // 현재 컨텍스트를 모델에 전달해 다음 행동(도구 호출 또는 최종 답변)을 결정한다.
+    const action = await model.decide(context);
+    steps += 1;
 
     // 최종 답변이 나오면 종료 사유를 남기고 루프를 마친다.
-    if action.type == "final_answer":
-        log_stop("completed")
-        return action.content
+    if (action.type === 'final_answer') {
+      logStop('completed');
+      return action.content;
+    }
 
-    // 도구 호출이면 스키마·권한을 확인한 뒤 timeout 안에서 실행한다.
-    if action.type == "tool_call":
-        result = run_tool(action.name, action.args, timeout=TOOL_TIMEOUT)
-        // 성공 결과뿐 아니라 오류 메시지도 다음 판단의 관찰 값으로 누적한다.
-        context.append(action, result)
-    else:
-        // 도구 호출 없이 일반 텍스트만 반환된 경우 컨텍스트에 기록하고 이어간다.
-        context.append(action)
+    // 도구 호출이면 스키마·권한을 확인한 뒤 timeout 안에서 실행하고, 오류도 관찰 값으로 누적한다.
+    if (action.type === 'tool_call') {
+      const result = await runTool(action.name, action.args, { timeoutMs: TOOL_TIMEOUT_MS });
+      context.push({ role: 'tool', action, result });
+    } else {
+      context.push({ role: 'assistant', content: action.content });
+    }
 
     // 안전장치: 최대 스텝 수, 전체 timeout, 동일 호출 반복 중 하나에 걸리면 중단한다.
-    if steps >= MAX_STEPS or elapsed(started_at) >= MAX_TIMEOUT or is_stuck(context):
-        log_stop("limit_or_loop_reached")
-        return stop_with_partial_result(context)
+    const elapsedMs = Date.now() - startedAt;
+    if (steps >= MAX_STEPS || elapsedMs >= MAX_TIMEOUT_MS || isStuck(context)) {
+      logStop('limit_or_loop_reached');
+      return stopWithPartialResult(context);
+    }
+  }
+}
 ```
 
 여기서 중요한 점은 **오류도 정상적인 루프 입력**이라는 것입니다. 도구 호출 실패, 권한 거부, 빈 검색 결과 모두 모델이 다음 행동을 수정할 수 있게 해 주는 유효한 관찰 결과입니다.
@@ -195,6 +209,8 @@ Action: final_answer
 </details>
 
 ## 5. 실무 설계 포인트
+
+![AI 에이전트 실무 실패 패턴과 가드레일 진단표](img/agent-guardrails-matrix.svg)
 
 - **권한 경계와 보안**: 도구 권한은 최소한으로 줍니다. 읽기 도구와 쓰기/삭제 도구를 분리하고, 파괴적인 작업은 사람 승인(Human-in-the-loop)을 거칩니다. 또한 웹페이지·파일·외부 API 결과에는 모델의 지시를 가로채는 **간접 프롬프트 인젝션**이 섞일 수 있으므로, 도구 출력은 항상 신뢰할 수 없는 데이터로 취급합니다.
 - **검증과 루프 차단**: 도구 결과나 모델 응답을 그대로 믿지 않고 테스트, 스키마 검증, 교차 확인을 거칩니다. 동일한 도구 호출이 반복되면 막힌 루프로 판단하고 끊습니다.

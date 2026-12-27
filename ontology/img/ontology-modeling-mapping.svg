@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="760" height="292" role="img" aria-label="물리 DB 테이블(usr_tbl, orders)과 온톨로지 엔티티·관계·지표 매핑 다이어그램">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .node-raw { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.3; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .h-raw { fill: #57606a; font-weight: 700; font-size: 12.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .node-raw { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .h-raw { fill: #9198a1; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-blue { stroke: #58a6ff; }
+      #arrow path { fill: #9198a1; }
+      #arrow-blue path { fill: #58a6ff; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="328" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Column headers -->
+    <text class="h-raw" x="136" y="34">물리 테이블 (DB)</text>
+    <text class="h-blue" x="424" y="34">온톨로지 엔티티 · 관계</text>
+    <text class="h-green" x="716" y="34">인증 비즈니스 지표</text>
+
+    <!-- Left: Raw Tables -->
+    <rect class="node-raw" x="32" y="52" width="208" height="96" rx="10"/>
+    <text class="title" x="136" y="76" dominant-baseline="central">usr_tbl</text>
+    <text class="sub" x="136" y="100" dominant-baseline="central">PK: id</text>
+    <text class="sub" x="136" y="120" dominant-baseline="central">cols: is_test, created_at</text>
+
+    <rect class="node-raw" x="32" y="182" width="208" height="102" rx="10"/>
+    <text class="title" x="136" y="206" dominant-baseline="central">orders</text>
+    <text class="sub" x="136" y="230" dominant-baseline="central">PK: order_id / FK: user_id</text>
+    <text class="sub" x="136" y="250" dominant-baseline="central">cols: amt_net, status, paid_at</text>
+
+    <!-- Center: Entities & Relation -->
+    <rect class="node-blue" x="314" y="52" width="220" height="96" rx="10"/>
+    <text class="title" x="424" y="76" dominant-baseline="central">Entity: Customer</text>
+    <text class="sub" x="424" y="100" dominant-baseline="central">동의어: 고객, 회원, 유저</text>
+    <text class="sub" x="424" y="120" dominant-baseline="central">기본 필터: is_test = false</text>
+
+    <rect class="node-blue" x="314" y="182" width="220" height="102" rx="10"/>
+    <text class="title" x="424" y="206" dominant-baseline="central">Entity: Order</text>
+    <text class="sub" x="424" y="230" dominant-baseline="central">속성: net_amount, status, paid_at</text>
+    <text class="sub" x="424" y="252" dominant-baseline="central">관계 키: usr_tbl.id = orders.user_id</text>
+
+    <!-- Relation arrow between Customer and Order -->
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="424" y1="148" x2="424" y2="180"/>
+    </g>
+    <text class="sub" x="488" y="168">customer_orders (1:N)</text>
+
+    <!-- Right: Metrics -->
+    <rect class="node-green" x="606" y="52" width="220" height="96" rx="10"/>
+    <text class="title" x="716" y="76" dominant-baseline="central">active_customer</text>
+    <text class="sub" x="716" y="100" dominant-baseline="central">최근 90일 내 결제 이력</text>
+    <text class="sub" x="716" y="120" dominant-baseline="central">status = 'paid' &amp; 비테스트</text>
+
+    <rect class="node-green" x="606" y="182" width="220" height="102" rx="10"/>
+    <text class="title" x="716" y="206" dominant-baseline="central">net_revenue (순매출)</text>
+    <text class="sub" x="716" y="230" dominant-baseline="central">SUM(orders.amt_net)</text>
+    <text class="sub" x="716" y="252" dominant-baseline="central">cancelled · refunded 제외</text>
+
+    <!-- Horizontal Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="240" y1="100" x2="312" y2="100"/>
+      <line x1="240" y1="233" x2="312" y2="233"/>
+      <line x1="534" y1="100" x2="604" y2="100"/>
+      <line x1="534" y1="233" x2="604" y2="233"/>
+    </g>
+    <text class="sub" x="276" y="90">매핑</text>
+    <text class="sub" x="276" y="223">매핑</text>
+    <text class="sub" x="569" y="90">규칙</text>
+    <text class="sub" x="569" y="223">집계</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="310">물리 컬럼을 그대로 노출하지 않고 엔티티·조인·기본 필터를 거쳐 인증된 지표로 매핑한다</text>
+  </g>
+</svg>

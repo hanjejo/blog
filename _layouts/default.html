@@ -14,25 +14,58 @@
     {% include head-custom.html %}
   </head>
   <body>
-    <div class="container-lg px-3 my-5 markdown-body">
+    <div class="blog-shell{% if page.tags and page.tags.size > 0 %} is-post-page{% endif %} markdown-body">
       {% if page.tags and page.tags.size > 0 %}
       <header class="post-topbar">
         <nav class="post-nav" aria-label="글 탐색">
-          <a class="post-back-link" href="{{ '/' | relative_url }}">← 전체 글 목록</a>
-          <ul class="post-meta-tags" role="list">
-            {% for tag in page.tags %}
-            <li>
-              <a class="post-tag-link" href="{{ '/' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag | escape }}</a>
-            </li>
-            {% endfor %}
-          </ul>
+          <div class="post-nav-left">
+            <a class="post-back-link" href="{{ '/' | relative_url }}">← 전체 글 목록</a>
+            <ul class="post-meta-tags" role="list">
+              {% for tag in page.tags %}
+              <li>
+                <a class="post-tag-link" href="{{ '/' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag | escape }}</a>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="reader-mode-toggle" role="group" aria-label="읽기 방식 전환" data-reader-mode-toggle>
+            <button type="button" class="reader-mode-btn is-active" data-reader-mode="all" aria-pressed="true">전체 보기</button>
+            <button type="button" class="reader-mode-btn" data-reader-mode="step" aria-pressed="false">단계별 보기</button>
+          </div>
         </nav>
       </header>
-      {% endif %}
 
+      <nav class="step-bar" aria-label="단계별 이동" data-step-bar hidden>
+        <div class="step-bar-header">
+          <span class="step-progress" data-step-progress aria-live="polite"></span>
+          <div class="step-progress-track" aria-hidden="true">
+            <div class="step-progress-fill" data-step-progress-fill></div>
+          </div>
+        </div>
+        <ol class="step-chip-list" role="list" data-step-list></ol>
+      </nav>
+
+      <div class="post-layout-grid">
+        <main class="post-main" data-post-main>
+          {{ content }}
+          <nav class="step-footer" aria-label="이전 및 다음 단계" data-step-footer hidden>
+            <button type="button" class="step-nav-btn" data-step-prev>← 이전 단계</button>
+            <button type="button" class="step-nav-btn is-primary" data-step-next>다음 단계 →</button>
+          </nav>
+        </main>
+        <aside class="post-side-toc" aria-label="문서 목차">
+          <div class="side-toc-card">
+            <p class="side-toc-title">목차</p>
+            <ol class="side-toc-list" role="list" data-side-toc-list></ol>
+          </div>
+        </aside>
+      </div>
+      <script src="{{ '/assets/js/post-reader.js' | relative_url }}" defer></script>
+      {% else %}
       <main>
         {{ content }}
       </main>
+      {% endif %}
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
     <script>anchors.add();</script>

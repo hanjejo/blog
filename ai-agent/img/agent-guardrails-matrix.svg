@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="760" height="265" role="img" aria-label="AI 에이전트 실무 운영 시 대표 실패 패턴과 가드레일 대응 진단표">
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .step { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .fail { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .fix { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .step { fill: #0c2d6b; stroke: #4493f8; }
+      .fail { fill: #2b2108; stroke: #d29922; }
+      .fix { fill: #12261e; stroke: #3fb950; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="298" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- 4 Columns: x = 28, 232, 436, 640 (width 192, gap 12) -->
+    <!-- Row 1: Area -->
+    <rect class="step" x="28" y="24" width="192" height="44" rx="9"/>
+    <text class="h-blue" x="124" y="46" dominant-baseline="central">1. 실행 루프 · 비용</text>
+
+    <rect class="step" x="232" y="24" width="192" height="44" rx="9"/>
+    <text class="h-blue" x="328" y="46" dominant-baseline="central">2. 도구 권한 · 안전</text>
+
+    <rect class="step" x="436" y="24" width="192" height="44" rx="9"/>
+    <text class="h-blue" x="532" y="46" dominant-baseline="central">3. 컨텍스트 품질</text>
+
+    <rect class="step" x="640" y="24" width="192" height="44" rx="9"/>
+    <text class="h-blue" x="736" y="46" dominant-baseline="central">4. 관측 · 회귀 평가</text>
+
+    <!-- Row 2: Failure -->
+    <rect class="fail" x="28" y="84" width="192" height="76" rx="9"/>
+    <text class="title" x="124" y="110" dominant-baseline="central">무한 루프 · 토큰 폭주</text>
+    <text class="sub" x="124" y="136" dominant-baseline="central">동일 오류 반복 · 예산 초과</text>
+
+    <rect class="fail" x="232" y="84" width="192" height="76" rx="9"/>
+    <text class="title" x="328" y="110" dominant-baseline="central">권한 과다 · 사고 실행</text>
+    <text class="sub" x="328" y="136" dominant-baseline="central">삭제·결제 등 비가역 작업 오실행</text>
+
+    <rect class="fail" x="436" y="84" width="192" height="76" rx="9"/>
+    <text class="title" x="532" y="110" dominant-baseline="central">컨텍스트 폭발 · 노이즈</text>
+    <text class="sub" x="532" y="136" dominant-baseline="central">대용량 로그 누적으로 판단 저하</text>
+
+    <rect class="fail" x="640" y="84" width="192" height="76" rx="9"/>
+    <text class="title" x="736" y="110" dominant-baseline="central">원인 불명 · 조용한 퇴행</text>
+    <text class="sub" x="736" y="136" dominant-baseline="central">모델·프롬프트 변경 후 품질 하락</text>
+
+    <!-- Row 3: Guardrail -->
+    <rect class="fix" x="28" y="176" width="192" height="76" rx="9"/>
+    <text class="title" x="124" y="202" dominant-baseline="central">상한선 · 중단 조건</text>
+    <text class="sub" x="124" y="228" dominant-baseline="central">Max Steps · Timeout · 비용 한도</text>
+
+    <rect class="fix" x="232" y="176" width="192" height="76" rx="9"/>
+    <text class="title" x="328" y="202" dominant-baseline="central">최소 권한 · 승인 게이트</text>
+    <text class="sub" x="328" y="228" dominant-baseline="central">쓰기·외부 전송은 사람 승인 필수</text>
+
+    <rect class="fix" x="436" y="176" width="192" height="76" rx="9"/>
+    <text class="title" x="532" y="202" dominant-baseline="central">요약 · 도구 출력 제한</text>
+    <text class="sub" x="532" y="228" dominant-baseline="central">핵심만 유지, 큰 결과는 파일 위임</text>
+
+    <rect class="fix" x="640" y="176" width="192" height="76" rx="9"/>
+    <text class="title" x="736" y="202" dominant-baseline="central">트레이싱 · Evals 유지</text>
+    <text class="sub" x="736" y="228" dominant-baseline="central">스텝 로그 기록 · 대표 과제 회귀 검증</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="280">실무 에이전트 안정성은 모델 성능보다 하네스 가드레일(상한 · 권한 · 컨텍스트 · 평가) 설계에서 결정된다</text>
+  </g>
+</svg>

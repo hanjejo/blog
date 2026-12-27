@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 350" width="760" height="309" role="img" aria-label="AI 에이전트의 5가지 핵심 요소(모델, 도구, 컨텍스트, 메모리, 종료 조건)가 하나의 시스템으로 맞물리는 전체 조립도">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .harness { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.6; stroke-dasharray: 7 4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.3; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.4; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .node-purple { fill: #fbefff; stroke: #8250df; stroke-width: 1.3; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 13px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .harness { fill: #101722; stroke: #4493f8; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-purple { fill: #271052; stroke: #a371f7; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-purple { fill: #bc8cff; }
+      .h-amber { fill: #d29922; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-blue { stroke: #58a6ff; }
+      #arrow path { fill: #9198a1; }
+      #arrow-blue path { fill: #58a6ff; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="348" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left: User Goal -->
+    <rect class="node" x="22" y="114" width="128" height="84" rx="10"/>
+    <text class="title" x="86" y="144" dominant-baseline="central">사용자 목표</text>
+    <text class="sub" x="86" y="168" dominant-baseline="central">자연어 요청</text>
+
+    <!-- Center: Agent Runtime / Harness -->
+    <rect class="harness" x="182" y="20" width="496" height="284" rx="14"/>
+    <text class="h-blue" x="430" y="44">에이전트 실행 환경 (하네스 · 루프 제어)</text>
+
+    <!-- 1. Model -->
+    <rect class="node-blue" x="330" y="64" width="200" height="72" rx="10"/>
+    <text class="h-blue" x="430" y="88" dominant-baseline="central">① 모델 (LLM · 두뇌)</text>
+    <text class="sub" x="430" y="112" dominant-baseline="central">컨텍스트 읽고 다음 행동 결정</text>
+
+    <!-- 2. Context & Memory -->
+    <rect class="node-purple" x="204" y="172" width="208" height="76" rx="10"/>
+    <text class="h-purple" x="308" y="195" dominant-baseline="central">② 컨텍스트 · ③ 메모리</text>
+    <text class="sub" x="308" y="216" dominant-baseline="central">대화·도구 결과 누적 (단기)</text>
+    <text class="sub" x="308" y="233" dominant-baseline="central">요약 · 파일/DB 저장 (장기)</text>
+
+    <!-- 3. Tools -->
+    <rect class="node-green" x="448" y="172" width="208" height="76" rx="10"/>
+    <text class="h-green" x="552" y="195" dominant-baseline="central">④ 도구 (Tools · 손과 발)</text>
+    <text class="sub" x="552" y="216" dominant-baseline="central">검색 · 파일 · API · 코드 · DB</text>
+    <text class="sub" x="552" y="233" dominant-baseline="central">명확한 스키마로 호출</text>
+
+    <!-- 5. Stop conditions bar -->
+    <rect class="node-amber" x="204" y="260" width="452" height="32" rx="8"/>
+    <text class="h-amber" x="430" y="276" dominant-baseline="central">⑤ 종료 조건 · 가드레일: 목표 달성 / Max Steps / Timeout / 반복 감지</text>
+
+    <!-- Right: Result -->
+    <rect class="node-green" x="710" y="114" width="128" height="84" rx="10"/>
+    <text class="h-green" x="774" y="144" dominant-baseline="central">최종 결과</text>
+    <text class="sub" x="774" y="168" dominant-baseline="central">검증된 답변·변경</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="150" y1="156" x2="180" y2="156"/>
+      <line x1="678" y1="156" x2="708" y2="156"/>
+    </g>
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <path d="M 358 136 L 316 170"/>
+      <path d="M 502 136 L 544 170"/>
+      <path d="M 448 210 L 414 210"/>
+    </g>
+    <text class="sub" x="312" y="152">읽기</text>
+    <text class="sub" x="550" y="152">호출</text>
+    <text class="sub" x="430" y="202">결과 누적</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="330">에이전트는 LLM 단독이 아니라, 모델·컨텍스트·메모리·도구·종료 조건이 하나의 하네스 안에서 순환하는 시스템이다</text>
+  </g>
+</svg>

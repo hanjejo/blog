@@ -1,90 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="760" height="283" role="img" aria-label="Parent-Child 계층형 RAG 구조: 작은 Child 청크로 정밀 검색하고 상위 Parent 문맥을 LLM에 주입">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="760" height="292" role="img" aria-label="Parent-Child 계층형 RAG 구조: 큰 Parent 문서 블록 안에 포함된 작은 Child 청크로 정밀 검색한 뒤 Parent 전체를 LLM에 전달">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
     </marker>
+    <marker id="arrow-hit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9a6700"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
   </defs>
   <style>
     .bg { fill: #ffffff; stroke: #d0d7de; }
-    .group { fill: #f6f8fa; stroke: #0969da; stroke-dasharray: 6 4; stroke-width: 1.4; }
-    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
-    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
-    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
-    .node-hit { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.6; }
-    .group-title { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .parent-box { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.8; }
+    .node { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.2; }
+    .child-box { fill: #ffffff; stroke: #8b949e; stroke-dasharray: 4 3; stroke-width: 1.2; }
+    .child-hit { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.8; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .parent-title { fill: #0969da; font-weight: 700; font-size: 13px; }
     .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
     .sub { fill: #57606a; font-size: 11.5px; }
     .label { fill: #57606a; font-size: 12px; }
-    .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    .tag-hit { fill: #9a6700; font-weight: 600; font-size: 11px; }
+    .tag-blue { fill: #0969da; font-weight: 600; font-size: 11px; }
+    .line-hit { stroke: #9a6700; stroke-width: 1.8; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.8; fill: none; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #0d1117; stroke: #3d444d; }
-      .group { fill: #101722; stroke: #4493f8; }
+      .parent-box { fill: #0c2d6b; stroke: #4493f8; }
       .node { fill: #151b23; stroke: #8b949e; }
-      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .child-box { fill: #101722; stroke: #6e7681; }
+      .child-hit { fill: #2b2108; stroke: #d29922; }
       .node-green { fill: #12261e; stroke: #3fb950; }
-      .node-hit { fill: #2b2108; stroke: #d29922; }
-      .group-title { fill: #58a6ff; }
+      .parent-title { fill: #58a6ff; }
       .title { fill: #e6edf3; }
       .sub { fill: #9198a1; }
       .label { fill: #9198a1; }
-      .line { stroke: #9198a1; }
-      #arrow path { fill: #9198a1; }
+      .tag-hit { fill: #d29922; }
+      .tag-blue { fill: #58a6ff; }
+      .line-hit { stroke: #d29922; }
+      .line-blue { stroke: #4493f8; }
+      #arrow-hit path { fill: #d29922; }
+      #arrow-blue path { fill: #4493f8; }
     }
   </style>
 
-  <rect class="bg" x="1" y="1" width="858" height="318" rx="14"/>
+  <rect class="bg" x="1" y="1" width="858" height="328" rx="14"/>
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
-    <!-- Left: Document Hierarchy -->
-    <rect class="group" x="28" y="24" width="334" height="236" rx="12"/>
-    <text class="group-title" x="195" y="46">계층형 색인 구조 (Parent → Child)</text>
+    <!-- Left: User Query -->
+    <rect class="node" x="24" y="122" width="120" height="72" rx="10"/>
+    <text class="title" x="84" y="147" dominant-baseline="central">사용자 질문</text>
+    <text class="sub" x="84" y="169" dominant-baseline="central">“영수증 누락 시?”</text>
 
-    <rect class="node-blue" x="48" y="62" width="294" height="62" rx="10"/>
-    <text class="title" x="195" y="84" dominant-baseline="central">Parent 블록 (원본 섹션 / 문단 전체)</text>
-    <text class="sub" x="195" y="104" dominant-baseline="central">문맥 보존 단위 · Doc Store에 저장</text>
+    <!-- Center: Nested Containment (Parent contains Children) -->
+    <rect class="parent-box" x="232" y="28" width="332" height="240" rx="14"/>
+    <text class="parent-title" x="398" y="52">Parent 블록 (원본 섹션 전체 · 문맥 보존)</text>
 
-    <rect class="node" x="48" y="166" width="88" height="72" rx="9"/>
-    <text class="title" x="92" y="192" dominant-baseline="central">Child 1</text>
-    <text class="sub" x="92" y="214" dominant-baseline="central">작은 청크</text>
+    <rect class="child-box" x="252" y="68" width="292" height="50" rx="8"/>
+    <text class="title" x="398" y="86" dominant-baseline="central">Child 1 (앞 문단)</text>
+    <text class="sub" x="398" y="104" dominant-baseline="central">경비 정산 대상 및 기본 제출 기한...</text>
 
-    <rect class="node-hit" x="151" y="166" width="88" height="72" rx="9"/>
-    <text class="title" x="195" y="192" dominant-baseline="central">Child 2</text>
-    <text class="sub" x="195" y="214" dominant-baseline="central">검색 적중!</text>
+    <rect class="child-hit" x="252" y="130" width="292" height="56" rx="8"/>
+    <text class="title" x="398" y="149" dominant-baseline="central">Child 2 · 벡터 검색 적중 (Top-1)</text>
+    <text class="sub" x="398" y="169" dominant-baseline="central">“영수증 누락 시 사유서와 카드 승인 내역 첨부”</text>
 
-    <rect class="node" x="254" y="166" width="88" height="72" rx="9"/>
-    <text class="title" x="298" y="192" dominant-baseline="central">Child 3</text>
-    <text class="sub" x="298" y="214" dominant-baseline="central">작은 청크</text>
+    <rect class="child-box" x="252" y="198" width="292" height="50" rx="8"/>
+    <text class="title" x="398" y="216" dominant-baseline="central">Child 3 (뒤 문단)</text>
+    <text class="sub" x="398" y="234" dominant-baseline="central">팀장 승인 후 익월 5영업일 내 정산...</text>
 
-    <!-- Right: Retrieval & Context Injection -->
-    <rect class="node" x="412" y="166" width="168" height="72" rx="10"/>
-    <text class="title" x="496" y="190" dominant-baseline="central">1. Child 벡터 검색</text>
-    <text class="sub" x="496" y="212" dominant-baseline="central">정밀한 문장 단위 매칭</text>
+    <!-- Right: LLM Context -->
+    <rect class="node-green" x="656" y="88" width="180" height="140" rx="12"/>
+    <text class="title" x="746" y="118" dominant-baseline="central">LLM 컨텍스트 주입</text>
+    <text class="sub" x="746" y="146" dominant-baseline="central">Child 2만 주면 절차 단절</text>
+    <text class="sub" x="746" y="166" dominant-baseline="central">→ 감싸는 Parent 전체 전달</text>
+    <text class="sub" x="746" y="194" dominant-baseline="central">앞뒤 문맥까지 정확히 답변</text>
 
-    <rect class="node-green" x="412" y="62" width="168" height="62" rx="10"/>
-    <text class="title" x="496" y="84" dominant-baseline="central">2. Parent ID 역조회</text>
-    <text class="sub" x="496" y="104" dominant-baseline="central">전체 섹션 문맥 복원</text>
+    <!-- Left-to-right flow arrows -->
+    <line class="line-hit" marker-end="url(#arrow-hit)" x1="144" y1="158" x2="250" y2="158"/>
+    <text class="tag-hit" x="188" y="144">1. Child 정밀 검색</text>
 
-    <rect class="node" x="628" y="62" width="204" height="176" rx="10"/>
-    <text class="title" x="730" y="114" dominant-baseline="central">3. LLM 컨텍스트 주입</text>
-    <text class="sub" x="730" y="142" dominant-baseline="central">Child 2만 주면 문맥 단절</text>
-    <text class="sub" x="730" y="162" dominant-baseline="central">→ Parent 전체를 넘겨</text>
-    <text class="sub" x="730" y="182" dominant-baseline="central">정확하고 풍부한 답변 생성</text>
-
-    <!-- Arrows -->
-    <g class="line" marker-end="url(#arrow)">
-      <line x1="92" y1="124" x2="92" y2="164"/>
-      <line x1="195" y1="124" x2="195" y2="164"/>
-      <line x1="298" y1="124" x2="298" y2="164"/>
-      <!-- Search hits Child 2 -->
-      <line x1="412" y1="202" x2="364" y2="202"/>
-      <!-- Child -> Parent lookup -->
-      <line x1="496" y1="166" x2="496" y2="126"/>
-      <line x1="342" y1="93" x2="410" y2="93"/>
-      <!-- Parent -> LLM -->
-      <line x1="580" y1="93" x2="626" y2="93"/>
-    </g>
+    <line class="line-blue" marker-end="url(#arrow-blue)" x1="564" y1="158" x2="654" y2="158"/>
+    <text class="tag-blue" x="610" y="144">2. Parent 전체 추출</text>
 
     <!-- Footer caption -->
-    <text class="label" x="430" y="294">검색은 작은 청크(Child)로 정밀하게, 생성은 상위 블록(Parent)으로 문맥을 살려 두 마리 토끼를 잡는다</text>
+    <text class="label" x="430" y="302">검색은 작은 조각(Child)으로 정확하게 찾고, LLM에는 이를 감싸는 큰 블록(Parent) 전체를 넘겨 문맥 단절을 막는다</text>
   </g>
 </svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 350" width="760" height="309" role="img" aria-label="AI 에이전트와 원천 데이터 사이의 온톨로지 컨텍스트 계층 다이어그램">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .group { fill: #f6f8fa; stroke: #0969da; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .group-title { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 14px; }
+    .sub { fill: #57606a; font-size: 12px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .group { fill: #101722; stroke: #4493f8; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .group-title { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="348" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left column: Raw Sources -->
+    <text class="label" x="128" y="34" font-weight="600">원천 데이터 (Raw Layer)</text>
+
+    <rect class="node" x="28" y="50" width="200" height="66" rx="10"/>
+    <text class="title" x="128" y="74" dominant-baseline="central">DB 테이블 · 스키마</text>
+    <text class="sub" x="128" y="96" dominant-baseline="central">orders, usr_tbl, amt_net</text>
+
+    <rect class="node" x="28" y="132" width="200" height="66" rx="10"/>
+    <text class="title" x="128" y="156" dominant-baseline="central">쿼리 이력 · BI</text>
+    <text class="sub" x="128" y="178" dominant-baseline="central">부서별 제각각인 SQL</text>
+
+    <rect class="node" x="28" y="214" width="200" height="66" rx="10"/>
+    <text class="title" x="128" y="238" dominant-baseline="central">문서 · 업무 정책</text>
+    <text class="sub" x="128" y="260" dominant-baseline="central">위키, 지표 정의서</text>
+
+    <!-- Center column: Ontology Context Layer -->
+    <rect class="group" x="286" y="20" width="288" height="276" rx="12"/>
+    <text class="group-title" x="430" y="42">온톨로지 (Context Layer)</text>
+
+    <rect class="node-blue" x="306" y="56" width="248" height="64" rx="10"/>
+    <text class="title" x="430" y="79" dominant-baseline="central">엔티티 · 관계</text>
+    <text class="sub" x="430" y="100" dominant-baseline="central">고객 ↔ 주문 ↔ 결제 조인 규칙</text>
+
+    <rect class="node-blue" x="306" y="134" width="248" height="64" rx="10"/>
+    <text class="title" x="430" y="157" dominant-baseline="central">비즈니스 지표 (Metrics)</text>
+    <text class="sub" x="430" y="178" dominant-baseline="central">“활성 고객”, “순매출” 공식 정의</text>
+
+    <rect class="node-blue" x="306" y="212" width="248" height="64" rx="10"/>
+    <text class="title" x="430" y="235" dominant-baseline="central">전문가 인증 · 거버넌스</text>
+    <text class="sub" x="430" y="256" dominant-baseline="central">신뢰도 승인 + 접근 권한 제어</text>
+
+    <!-- Right column: Agents -->
+    <text class="label" x="732" y="34" font-weight="600">소비 계층 (Agents)</text>
+
+    <rect class="node-green" x="632" y="72" width="200" height="72" rx="10"/>
+    <text class="title" x="732" y="98" dominant-baseline="central">MCP / API</text>
+    <text class="sub" x="732" y="120" dominant-baseline="central">표준화된 컨텍스트 조회</text>
+
+    <rect class="node" x="632" y="186" width="200" height="84" rx="10"/>
+    <text class="title" x="732" y="212" dominant-baseline="central">AI 에이전트</text>
+    <text class="sub" x="732" y="234" dominant-baseline="central">정확한 SQL · 일관된 답변</text>
+    <text class="sub" x="732" y="252" dominant-baseline="central">“이번 달 활성 고객 순매출은?”</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="228" y1="83" x2="284" y2="83"/>
+      <line x1="228" y1="165" x2="284" y2="165"/>
+      <line x1="228" y1="247" x2="284" y2="247"/>
+      <line x1="574" y1="108" x2="630" y2="108"/>
+      <line x1="732" y1="144" x2="732" y2="184"/>
+    </g>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="324">물리적 스키마와 비즈니스 의미 사이의 간극을 온톨로지가 메워 에이전트의 환각과 SQL 오류를 줄인다</text>
+  </g>
+</svg>

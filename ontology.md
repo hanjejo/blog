@@ -53,7 +53,7 @@ RAG로 문서를 붙여주는 방식만으로는 여러 테이블을 가로지�
 - **Modeled + Learned Knowledge**: 도메인 전문가가 직접 정의한 지식(`Domains`, `Pages`, YAML 기반 **Metric Views**)과 시스템이 쿼리·문서에서 자동 추출한 지식 조각을 함께 관리합니다.
 - **OntoRank**: 자동 학습 지식과 사람 인증 지식이 충돌할 때 신뢰도와 권위를 평가해 **인증된 정의를 우선 적용**합니다.
 - **Ontology Manager**: 도메인 단위로 지식을 검토·승인하고, 컨텍스트가 빈약한 영역을 건강도(Health Metrics)로 진단하는 제어 플레인입니다.
-- **권한 상속 + MCP**: MCP와 API로 Genie뿐 아니라 외부 에이전트(Claude, ChatGPT, 사내 봇)에 컨텍스트를 노출합니다. 이때 **Unity Catalog의 테이블·행/열 권한이 그대로 적용**되어 권한 밖 정보는 응답에서 자동 차단됩니다.
+- **권한 상속 + MCP**: MCP(Model Context Protocol, 에이전트-도구 연동 표준)와 API로 Genie뿐 아니라 외부 에이전트(Claude, ChatGPT, 사내 봇)에 컨텍스트를 노출합니다. 이때 **Unity Catalog의 테이블·행/열 권한이 그대로 적용**되어 권한 밖 정보는 응답에서 자동 차단됩니다.
 
 ### 장단점
 
@@ -71,7 +71,7 @@ RAG로 문서를 붙여주는 방식만으로는 여러 테이블을 가로지�
 ### 핵심 구조
 
 - **수집 · 자동 컴파일 (`FastAPI` + LLM)**: DB 스키마, 컬럼 타입, 샘플 값, 쿼리 로그를 분석해 비즈니스 용어·SQL 속성·관계 초안을 자동 생성합니다.
-- **시맨틱 그래프 저장소 (`PostgreSQL 17` + `pgvector`)**: 컴파일된 용어·속성·관계 맵을 저장해 의미 검색과 구조 조회를 함께 처리합니다.
+- **시맨틱 그래프 저장소 (`PostgreSQL 17` + `pgvector`)**: PostgreSQL용 벡터 검색 확장(`pgvector`)을 활용해 컴파일된 용어·속성·관계 맵을 저장하고, 의미 검색과 구조 조회를 함께 처리합니다.
 - **검증 UI (`Next.js`) & 포터블 포맷 (`Apache Ossie YAML`)**: 전문가가 웹 대시보드에서 초안을 검토·인증(Certify)하고, 정의를 YAML로 자유롭게 내보내거나 가져올 수 있습니다.
 - **MCP 서버 & ReAct 실행**: OAuth 보안이 적용된 **9개 도구 MCP 서버**(`search_terms`, `get_term_sql_attributes`, `describe_table`, `ask_question` 등)와 CLI(`uvx`)를 제공합니다. 경량 ReAct 루프로 자연어를 검증된 SQL로 매핑합니다.
 

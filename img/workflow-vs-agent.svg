@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="워크플로(고정 파이프라인)와 AI 에이전트(동적 판단 루프)의 구조 비교 다이어그램">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .band-gray { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .band-blue { fill: #f6f8fa; stroke: #0969da; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .h-gray { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11.5px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .tag-blue { fill: #0969da; font-weight: 600; font-size: 11.5px; }
+    .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .band-gray { fill: #151b23; stroke: #3d444d; }
+      .band-blue { fill: #101722; stroke: #4493f8; }
+      .node { fill: #0d1117; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .h-gray { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .tag-blue { fill: #58a6ff; }
+      .line { stroke: #9198a1; }
+      .line-blue { stroke: #4493f8; }
+      #arrow path { fill: #9198a1; }
+      #arrow-blue path { fill: #4493f8; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Band: Workflow -->
+    <rect class="band-gray" x="24" y="20" width="812" height="114" rx="12"/>
+    <text class="h-gray" x="176" y="42">워크플로 (Workflow · 고정 파이프라인)</text>
+
+    <rect class="node" x="44" y="58" width="112" height="58" rx="9"/>
+    <text class="title" x="100" y="79" dominant-baseline="central">입력</text>
+    <text class="sub" x="100" y="98" dominant-baseline="central">정해진 요청</text>
+
+    <rect class="node" x="196" y="58" width="144" height="58" rx="9"/>
+    <text class="title" x="268" y="79" dominant-baseline="central">1단계 (고정)</text>
+    <text class="sub" x="268" y="98" dominant-baseline="central">예: 문서 요약</text>
+
+    <rect class="node" x="380" y="58" width="144" height="58" rx="9"/>
+    <text class="title" x="452" y="79" dominant-baseline="central">2단계 (고정)</text>
+    <text class="sub" x="452" y="98" dominant-baseline="central">예: 분류 · 포맷팅</text>
+
+    <rect class="node" x="564" y="58" width="116" height="58" rx="9"/>
+    <text class="title" x="622" y="79" dominant-baseline="central">3단계 (고정)</text>
+    <text class="sub" x="622" y="98" dominant-baseline="central">저장 · 전송</text>
+
+    <rect class="node" x="720" y="58" width="96" height="58" rx="9"/>
+    <text class="title" x="768" y="87" dominant-baseline="central">출력</text>
+
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="156" y1="87" x2="194" y2="87"/>
+      <line x1="340" y1="87" x2="378" y2="87"/>
+      <line x1="524" y1="87" x2="562" y2="87"/>
+      <line x1="680" y1="87" x2="718" y2="87"/>
+    </g>
+
+    <!-- Bottom Band: Agent -->
+    <rect class="band-blue" x="24" y="154" width="812" height="162" rx="12"/>
+    <text class="h-blue" x="174" y="176">AI 에이전트 (Agent · 동적 판단 루프)</text>
+
+    <rect class="node" x="44" y="200" width="112" height="62" rx="9"/>
+    <text class="title" x="100" y="222" dominant-baseline="central">사용자 목표</text>
+    <text class="sub" x="100" y="242" dominant-baseline="central">경로 미확정</text>
+
+    <rect class="node-blue" x="196" y="196" width="164" height="70" rx="10"/>
+    <text class="title" x="278" y="220" dominant-baseline="central">모델 (다음 행동 결정)</text>
+    <text class="sub" x="278" y="242" dominant-baseline="central">도구 호출 vs 종료 판단</text>
+
+    <rect class="node-amber" x="404" y="196" width="144" height="70" rx="10"/>
+    <text class="title" x="476" y="220" dominant-baseline="central">도구 실행 · 관찰</text>
+    <text class="sub" x="476" y="242" dominant-baseline="central">성공·오류 모두 수집</text>
+
+    <rect class="node-green" x="684" y="200" width="132" height="62" rx="10"/>
+    <text class="title" x="750" y="222" dominant-baseline="central">최종 답변</text>
+    <text class="sub" x="750" y="242" dominant-baseline="central">목표 달성 · 종료</text>
+
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="156" y1="231" x2="194" y2="231"/>
+      <line x1="360" y1="231" x2="402" y2="231"/>
+      <!-- Feedback loop back to model -->
+      <path d="M476,266 L476,298 L278,298 L278,268"/>
+      <!-- Exit branch -->
+      <line x1="548" y1="231" x2="682" y2="231"/>
+    </g>
+
+    <text class="tag-blue" x="377" y="290">결과를 컨텍스트에 누적해 다음 행동 재판단</text>
+    <text class="tag-blue" x="616" y="220">종료 조건 충족</text>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="340">순서가 고정되어 있으면 워크플로가 단순하고, 실행 결과를 보며 경로를 바꿔야 할 때 에이전트가 필요하다</text>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="760" height="283" role="img" aria-label="Hybrid RAG 검색 흐름: Dense 벡터 검색과 Sparse BM25 검색을 RRF로 결합 후 Reranker로 재정렬">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .node { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13.5px; }
+    .sub { fill: #57606a; font-size: 11.5px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="318" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- User Query -->
+    <rect class="node" x="28" y="114" width="128" height="68" rx="10"/>
+    <text class="title" x="92" y="138" dominant-baseline="central">사용자 질문</text>
+    <text class="sub" x="92" y="159" dominant-baseline="central">“ERR-4012 원인”</text>
+
+    <!-- Parallel Retrievers -->
+    <rect class="node-blue" x="200" y="54" width="184" height="72" rx="10"/>
+    <text class="title" x="292" y="79" dominant-baseline="central">Dense 검색 (Vector)</text>
+    <text class="sub" x="292" y="102" dominant-baseline="central">문맥·의미 유사도 매칭</text>
+
+    <rect class="node-blue" x="200" y="170" width="184" height="72" rx="10"/>
+    <text class="title" x="292" y="195" dominant-baseline="central">Sparse 검색 (BM25)</text>
+    <text class="sub" x="292" y="218" dominant-baseline="central">에러 코드·고유명사 일치</text>
+
+    <!-- RRF Fusion -->
+    <rect class="node-amber" x="428" y="110" width="128" height="76" rx="10"/>
+    <text class="title" x="492" y="136" dominant-baseline="central">RRF 결합</text>
+    <text class="sub" x="492" y="158" dominant-baseline="central">두 순위 통합</text>
+    <text class="sub" x="492" y="174" dominant-baseline="central">(후보 Top-50)</text>
+
+    <!-- Reranker -->
+    <rect class="node-green" x="592" y="110" width="128" height="76" rx="10"/>
+    <text class="title" x="656" y="136" dominant-baseline="central">Reranker</text>
+    <text class="sub" x="656" y="158" dominant-baseline="central">Cross-Encoder</text>
+    <text class="sub" x="656" y="174" dominant-baseline="central">정밀 재정렬(Top-5)</text>
+
+    <!-- LLM -->
+    <rect class="node" x="752" y="114" width="84" height="68" rx="10"/>
+    <text class="title" x="794" y="138" dominant-baseline="central">LLM</text>
+    <text class="sub" x="794" y="159" dominant-baseline="central">답변 생성</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <path d="M156,138 L178,138 L178,90 L198,90"/>
+      <path d="M156,158 L178,158 L178,206 L198,206"/>
+      <path d="M384,90 L406,90 L406,138 L426,138"/>
+      <path d="M384,206 L406,206 L406,158 L426,158"/>
+      <line x1="556" y1="148" x2="590" y2="148"/>
+      <line x1="720" y1="148" x2="750" y2="148"/>
+    </g>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="294">의미 검색(Vector)과 키워드 검색(BM25)을 병렬 수행한 뒤 RRF와 Reranker로 상위 근거만 압축한다</text>
+  </g>
+</svg>

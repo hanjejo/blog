@@ -105,7 +105,8 @@
           id: node.id || ('step-' + (sections.length + 1)),
           title: text,
           heading: node,
-          wrapper: wrapper
+          wrapper: wrapper,
+          subHeadings: []
         };
         if (!node.id) {
           node.id = current.id;
@@ -116,6 +117,17 @@
 
       // H2 이전의 도입부 요소(H1, 목차 등)는 그대로 두고, H2 이후 요소만 해당 섹션으로 묶는다.
       if (current) {
+        if (tag === 'H3') {
+          const subId = node.id || (current.id + '-sub-' + (current.subHeadings.length + 1));
+          if (!node.id) {
+            node.id = subId;
+          }
+          current.subHeadings.push({
+            id: subId,
+            title: text,
+            heading: node
+          });
+        }
         current.wrapper.appendChild(node);
       }
     });
@@ -190,14 +202,38 @@
 
       if (tocListEl) {
         const li = doc.createElement('li');
+        li.className = 'side-toc-group';
+
         const link = doc.createElement('a');
-        link.className = 'side-toc-link';
+        link.className = 'side-toc-link side-toc-h2';
         link.setAttribute('href', '#' + sec.id);
         link.setAttribute('data-toc-step', String(sec.index));
         link.textContent = sec.title;
         li.appendChild(link);
-        tocListEl.appendChild(li);
         tocLinks.push(link);
+
+        // 대단원(H2) 아래에 속한 소단원(H3)을 계층형 하위 목록으로 렌더링한다.
+        if (sec.subHeadings.length > 0) {
+          const subList = doc.createElement('ul');
+          subList.className = 'side-toc-sublist';
+          subList.setAttribute('role', 'list');
+
+          sec.subHeadings.forEach(function (sub) {
+            const subLi = doc.createElement('li');
+            const subLink = doc.createElement('a');
+            subLink.className = 'side-toc-link side-toc-h3';
+            subLink.setAttribute('href', '#' + sub.id);
+            subLink.setAttribute('data-toc-step', String(sec.index));
+            subLink.setAttribute('data-toc-sub-id', sub.id);
+            subLink.textContent = sub.title;
+            subLi.appendChild(subLink);
+            subList.appendChild(subLi);
+          });
+
+          li.appendChild(subList);
+        }
+
+        tocListEl.appendChild(li);
       }
     });
 
@@ -336,7 +372,17 @@
           if (typeof event.preventDefault === 'function') {
             event.preventDefault();
           }
-          goToStep(idx, true);
+          const subId = link.getAttribute('data-toc-sub-id');
+          if (subId) {
+            currentStep = idx;
+            render(true);
+            const targetHeading = doc.getElementById ? doc.getElementById(subId) : null;
+            if (targetHeading && typeof targetHeading.scrollIntoView === 'function') {
+              targetHeading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          } else {
+            goToStep(idx, true);
+          }
         } else {
           currentStep = idx;
           render(false);

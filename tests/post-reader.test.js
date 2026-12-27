@@ -111,12 +111,13 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
   const h2First = createFakeElement('h2', { id: 'sec-1' }, '1. 개념');
   const pFirst = createFakeElement('p', {}, '첫 번째 본문');
   const h2Second = createFakeElement('h2', { id: 'sec-2' }, '2. 구조');
+  const h3SecondSub = createFakeElement('h3', { id: 'sec-2-sub' }, '핵심 구성 요소');
   const pSecond = createFakeElement('p', {}, '두 번째 본문');
   const h2Third = createFakeElement('h2', { id: 'sec-3' }, '3. 운영');
   const pThird = createFakeElement('p', {}, '세 번째 본문');
   const stepFooter = createFakeElement('nav', { 'data-step-footer': '' });
 
-  [h1, tocH2, tocUl, h2First, pFirst, h2Second, pSecond, h2Third, pThird, stepFooter].forEach((el) => {
+  [h1, tocH2, tocUl, h2First, pFirst, h2Second, h3SecondSub, pSecond, h2Third, pThird, stepFooter].forEach((el) => {
     mainEl.appendChild(el);
   });
 
@@ -259,6 +260,27 @@ describe('initPostReader DOM 컨트롤러', () => {
     assert.equal(fixture.tocUl.getAttribute('data-inline-toc'), '');
     assert.equal(fixture.mainEl.classList.contains('is-step-mode'), true);
     assert.equal(fixture.historyCalls.at(-1).nextUrl, '/blog/ontology/basics.html?mode=step&step=2');
+  });
+
+  it('우측 목차에 대단원(H2) 아래 소단원(H3)을 계층 구조로 생성하고 클릭 시 소속 단계로 이동한다', () => {
+    // Arrange: 단계별 보기 1단계 상태로 컨트롤러를 초기화한다.
+    const fixture = createFakeReaderFixture('?mode=step&step=1', true);
+    const controller = initPostReader({
+      document: fixture.fakeDocument,
+      window: fixture.fakeWindow,
+      supportsUntilFound: true
+    });
+
+    // Act: 2번째 대단원 항목 내부에 생성된 소단원(H3) 링크를 클릭한다.
+    const secondGroup = fixture.tocListEl.children[1];
+    const subList = secondGroup.children[1];
+    const subLink = subList.children[0].children[0];
+    fixture.tocListEl.dispatchEvent('click', { target: subLink, preventDefault() {} });
+
+    // Assert: 소단원 링크가 올바른 href·텍스트를 가지며 소속 대단원(2단계)으로 전환된다.
+    assert.equal(subLink.textContent, '핵심 구성 요소');
+    assert.equal(subLink.getAttribute('href'), '#sec-2-sub');
+    assert.equal(controller.getStepIndex(), 1);
   });
 
   it('숨겨진 섹션에서 beforematch 이벤트가 발생하면 해당 단계로 자동 전환한다', () => {

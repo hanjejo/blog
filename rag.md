@@ -48,11 +48,9 @@ LLM은 학습 시점 이후의 최신 정보나 사내 비공개 문서를 알�
 
 ![RAG 발전 단계와 확장 아키텍처](img/rag-evolution.svg)
 
-| 단계 | 핵심 구조 | 특징 및 한계 |
-|---|---|---|
-| **Naive RAG** | `질문 → 벡터 검색 → 생성` | 가장 단순한 기본형. 구현은 빠르지만 검색 정확도가 떨어지고 청크 경계에서 문맥이 끊기거나 무관한 문서가 섞이기 쉬움 |
-| **Advanced RAG** | Naive RAG + **검색 전/후 처리** | **Pre-Retrieval**(질의 재작성, Multi-Query, HyDE, 메타데이터 필터링)과 **Post-Retrieval**(Reranking, 컨텍스트 압축)을 추가해 정확도를 대폭 개선 |
-| **Modular RAG** | 기능별 **독립 모듈 조합** | Search, Routing, Memory, Fusion, Rerank, Evaluator 등을 분리해 질문 유형과 도메인에 맞게 파이프라인을 동적으로 구성 |
+- **Naive RAG**: 가장 단순한 기본형으로 구현은 빠르지만, 청크 경계에서 문맥이 끊기거나 무관한 문서가 섞이기 쉽습니다.
+- **Advanced RAG**: 검색 전(**Pre-Retrieval**: 질의 재작성, Multi-Query, HyDE, 메타데이터 필터링)과 검색 후(**Post-Retrieval**: Reranking, 컨텍스트 압축) 처리를 더해 정확도를 크게 끌어올립니다.
+- **Modular RAG**: 검색·라우팅·메모리·재정렬·검증 같은 기능을 독립 모듈로 분리해 도메인과 질문 유형에 맞게 파이프라인을 동적으로 조합합니다.
 
 ---
 
@@ -92,6 +90,8 @@ LLM은 학습 시점 이후의 최신 정보나 사내 비공개 문서를 알�
 - **Self-RAG**: 모델이 스스로 *"검색이 필요한가?"*, *"검색 문서가 질문과 관련 있는가?"*, *"생성한 답변이 근거에 충실한가?"*를 평가(Reflection)하며 응답을 보정합니다.
 - **CRAG**: 별도 평가기(Evaluator)가 검색 결과의 신뢰도를 판별해, 품질이 낮으면 질의를 재작성하거나 웹 검색 등 **외부 소스로 폴백(Fallback)**합니다.
 - **장점**: 잘못된 검색 결과가 답변을 오염시키는 문제를 강하게 억제합니다.
+
+실무에서는 에이전트의 동적 소스 라우팅(Agentic RAG)과 근거 품질 검증(CRAG / Self-RAG)을 하나의 닫힌 루프로 결합해 운영하는 경우가 많습니다.
 
 ![Agentic RAG와 CRAG/Self-RAG 검증 루프](img/rag-agentic-crag.svg)
 

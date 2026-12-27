@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="도메인 예시로 보는 온톨로지 핵심 구성 요소: 택소노미 상속, 속성, 1:N 카디널리티와 중복 집계 방지, 지표 규칙, 권한 통제">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8250df"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .gov { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .ent { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .sub-ent { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.2; stroke-dasharray: 5 3; }
+    .rule { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .warn { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.2; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 11.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12.5px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 11.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .line-purple { stroke: #8250df; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .gov { fill: #2b2108; stroke: #d29922; }
+      .ent { fill: #0c2d6b; stroke: #4493f8; }
+      .sub-ent { fill: #151b23; stroke: #4493f8; }
+      .rule { fill: #12261e; stroke: #3fb950; }
+      .warn { fill: #321214; stroke: #f85149; }
+      .h-amber { fill: #d29922; }
+      .h-blue { fill: #58a6ff; }
+      .h-purple { fill: #bc8cff; }
+      .h-green { fill: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      .line-purple { stroke: #bc8cff; }
+      #arrow path { fill: #9198a1; }
+      #arrow-purple path { fill: #bc8cff; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top bar: 5. Governance -->
+    <rect class="gov" x="28" y="18" width="804" height="44" rx="10"/>
+    <text class="h-amber" x="430" y="40" dominant-baseline="central">⑤ 거버넌스 · 권한: 도메인 오너 인증(Certify) + 요청자 행/열 권한 상속 (예: 본인 담당 지역만 조회)</text>
+
+    <!-- Left: 1. Taxonomy (is-a) + 2. Attributes -->
+    <rect class="ent" x="28" y="82" width="236" height="92" rx="10"/>
+    <text class="h-blue" x="146" y="104">① 엔티티: 고객 (Customer)</text>
+    <text class="sub" x="146" y="126">② 속성: id (PK), region, created_at</text>
+    <text class="sub" x="146" y="146">② 기본 제약: is_test = false</text>
+
+    <rect class="sub-ent" x="28" y="210" width="110" height="58" rx="9"/>
+    <text class="title" x="83" y="232" dominant-baseline="central">기업 고객</text>
+    <text class="sub" x="83" y="252" dominant-baseline="central">biz_no 추가</text>
+
+    <rect class="sub-ent" x="154" y="210" width="110" height="58" rx="9"/>
+    <text class="title" x="209" y="232" dominant-baseline="central">개인 고객</text>
+    <text class="sub" x="209" y="252" dominant-baseline="central">grade 추가</text>
+
+    <!-- is-a arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <path d="M 83 210 L 83 192 L 122 192 L 122 176"/>
+      <path d="M 209 210 L 209 192 L 170 192 L 170 176"/>
+    </g>
+    <text class="sub" x="146" y="198">is-a (상속)</text>
+    <text class="sub" x="146" y="286">택소노미: 하위 개체가 고객 속성을 상속</text>
+
+    <!-- Center: 3. Relation + Cardinality (1:N) -->
+    <rect class="ent" x="356" y="82" width="218" height="92" rx="10"/>
+    <text class="h-blue" x="465" y="104">① 엔티티: 주문 (Order)</text>
+    <text class="sub" x="465" y="126">② 속성: order_id, user_id (FK)</text>
+    <text class="sub" x="465" y="146">② 속성: amt_net, status, paid_at</text>
+
+    <g class="line-purple" marker-end="url(#arrow-purple)">
+      <line x1="264" y1="128" x2="354" y2="128"/>
+    </g>
+    <text class="h-purple" x="309" y="114">③ 관계 (1 : N)</text>
+    <text class="sub" x="309" y="144">id = user_id</text>
+
+    <!-- Cardinality Fan-out warning box -->
+    <rect class="warn" x="306" y="206" width="290" height="86" rx="10"/>
+    <text class="h-red" x="451" y="228">왜 ③ 카디널리티(1:N)가 중요한가?</text>
+    <text class="sub" x="451" y="249">고객(1) × 주문(N) × 항목(M) 무작정 조인 시</text>
+    <text class="sub" x="451" y="267">주문 금액이 항목 수만큼 중복 합산(Fan-out)됨</text>
+    <text class="sub" x="451" y="283">→ 조인 방향·단위를 명시해 오집계 차단</text>
+
+    <!-- Right: 4. Business Rules & Metrics -->
+    <rect class="rule" x="620" y="82" width="212" height="92" rx="10"/>
+    <text class="h-green" x="726" y="104">④ 지표: 순매출</text>
+    <text class="sub" x="726" y="126">SUM(orders.amt_net)</text>
+    <text class="sub" x="726" y="146">cancelled · refunded 제외</text>
+
+    <rect class="rule" x="620" y="206" width="212" height="86" rx="10"/>
+    <text class="h-green" x="726" y="228">④ 규칙: 활성 고객</text>
+    <text class="sub" x="726" y="250">최근 90일 내 paid 주문 존재</text>
+    <text class="sub" x="726" y="270">+ 고객 기본 제약 자동 적용</text>
+
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="574" y1="128" x2="618" y2="128"/>
+      <path d="M 574 150 L 598 150 L 598 248 L 618 248"/>
+    </g>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="346">택소노미 상속(is-a)과 카디널리티(1:N)가 정의되어야 지표 계산과 조인 오집계 방지가 동시에 성립한다</text>
+  </g>
+</svg>

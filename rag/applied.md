@@ -104,7 +104,7 @@ tags:
 
 ## 4. 온톨로지 기반 RAG (Ontology-based RAG)
 
-**온톨로지 기반 RAG(Ontology-Augmented RAG)**는 GraphRAG를 한 단계 더 정형화한 형태로, 단순한 개체-관계 그래프를 넘어 **명시적인 도메인 스키마와 규칙([온톨로지](../ontology/ontology.md))**을 검색과 추론에 결합하는 방식입니다.
+**온톨로지 기반 RAG(Ontology-Augmented RAG)**는 GraphRAG를 한 단계 더 정형화한 형태로, 단순한 개체-관계 그래프를 넘어 **명시적인 도메인 스키마와 규칙([온톨로지](../ontology/basics.md))**을 검색과 추론에 결합하는 방식입니다.
 
 ![일반 GraphRAG와 온톨로지 기반 RAG 비교](img/graph-vs-ontology-rag.svg)
 

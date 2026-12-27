@@ -16,6 +16,26 @@ H2_NUMBER_RE = re.compile(r"^(\d+)\.\s+(.*)$")
 STAGE_NUMBER_RE = re.compile(r"^(\d+)단계\b")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 DETAILS_RE = re.compile(r"<details>.*?</details>", re.DOTALL)
+TABLE_SEP_CELL_RE = re.compile(r"^:?-{3,}:?$")
+MERMAID_BLOCK_RE = re.compile(r"^```mermaid[ \t]*\n(.*?)^```[ \t]*$", re.MULTILINE | re.DOTALL)
+MERMAID_VALID_HEADERS = (
+    "flowchart",
+    "graph",
+    "sequenceDiagram",
+    "stateDiagram",
+    "stateDiagram-v2",
+    "classDiagram",
+    "erDiagram",
+    "gantt",
+    "pie",
+    "mindmap",
+    "timeline",
+    "xychart-beta",
+    "gitGraph",
+    "journey",
+    "quadrantChart",
+)
+UNQUOTED_PAREN_IN_BRACKET_RE = re.compile(r"\[[^\]\"\n]*\([^)\n]*\)[^\]\"\n]*\]")
 
 
 def collect_markdown_files(base: Path) -> list[Path]:
@@ -129,6 +149,109 @@ def lint_links_and_blocks(path: Path, text: str) -> list[str]:
     return errors
 
 
+def split_table_cells(row: str) -> list[str]:
+    # 이스케이프된 파이프(\|)를 보호하면서 마크다운 표 한 행의 셀 목록을 분리한다.
+    trimmed = row.strip()
+    if trimmed.startswith("|"):
+        trimmed = trimmed[1:]
+    if trimmed.endswith("|"):
+        trimmed = trimmed[:-1]
+    return [cell.strip() for cell in re.split(r"(?<!\\)\|", trimmed)]
+
+
+def lint_tables(path: Path, text: str) -> list[str]:
+    # 마크다운 표의 빈 줄 경계, 구분선 형식, 모든 행의 컬럼 수 일치를 검증한다.
+    errors: list[str] = []
+    rel = path.relative_to(ROOT)
+    lines = strip_fenced_code(text)
+    raw_lines = text.splitlines()
+
+    i = 0
+    while i < len(lines):
+        ln, line = lines[i]
+        if not line.strip().startswith("|"):
+            i += 1
+            continue
+
+        # 연속된 표 블록을 한 번에 수집한다.
+        block: list[tuple[int, str]] = []
+        while i < len(lines) and lines[i][1].strip().startswith("|"):
+            block.append(lines[i])
+            i += 1
+
+        start_ln = block[0][0]
+        if start_ln > 1 and raw_lines[start_ln - 2].strip() != "":
+            errors.append(f"{rel}:{start_ln}: 마크다운 표 앞에는 빈 줄이 있어야 kramdown 렌더링이 깨지지 않습니다.")
+
+        if len(block) < 2:
+            errors.append(f"{rel}:{start_ln}: 마크다운 표에 헤더 구분선(|---|)이 누락되었습니다.")
+            continue
+
+        header_cells = split_table_cells(block[0][1])
+        sep_cells = split_table_cells(block[1][1])
+        expected_cols = len(header_cells)
+
+        if len(sep_cells) != expected_cols or not all(TABLE_SEP_CELL_RE.match(c) for c in sep_cells):
+            errors.append(
+                f"{rel}:{block[1][0]}: 표 구분선 형식이 올바르지 않거나 컬럼 수가 헤더({expected_cols})와 다릅니다."
+            )
+
+        for row_ln, row_text in block:
+            stripped = row_text.strip()
+            if not stripped.endswith("|"):
+                errors.append(f"{rel}:{row_ln}: 표 행이 '|'로 닫히지 않았습니다.")
+            cols = len(split_table_cells(stripped))
+            if cols != expected_cols:
+                errors.append(f"{rel}:{row_ln}: 표 컬럼 수 불일치 (기대: {expected_cols}, 실제: {cols}).")
+
+    return errors
+
+
+def lint_mermaid(path: Path, text: str) -> list[str]:
+    # Mermaid 코드 블록의 다이어그램 선언, subgraph/end 짝, 괄호·따옴표 균형을 검증한다.
+    errors: list[str] = []
+    rel = path.relative_to(ROOT)
+
+    for idx, match in enumerate(MERMAID_BLOCK_RE.finditer(text), start=1):
+        body = match.group(1)
+        start_ln = text[: match.start()].count("\n") + 1
+        content_lines = [l.strip() for l in body.splitlines() if l.strip() and not l.strip().startswith("%%")]
+
+        if not content_lines:
+            errors.append(f"{rel}:{start_ln}: Mermaid 블록 #{idx}가 비어 있습니다.")
+            continue
+
+        first_token = content_lines[0].split()[0]
+        if first_token not in MERMAID_VALID_HEADERS:
+            errors.append(
+                f"{rel}:{start_ln}: Mermaid 블록 #{idx}의 시작 선언('{first_token}')이 지원 다이어그램 형식이 아닙니다."
+            )
+
+        # subgraph / end 블록 짝과 줄별 따옴표·괄호 깨짐을 점검한다.
+        block_depth = 0
+        for offset, line in enumerate(body.splitlines(), start=1):
+            stripped = line.strip()
+            if not stripped or stripped.startswith("%%"):
+                continue
+            if re.match(r"^(subgraph|loop|alt|opt|par|critical|break|rect)\b", stripped):
+                block_depth += 1
+            elif stripped == "end":
+                block_depth -= 1
+                if block_depth < 0:
+                    errors.append(f"{rel}:{start_ln + offset}: Mermaid 블록 #{idx}에 짝 없는 'end'가 있습니다.")
+            if stripped.count('"') % 2 != 0:
+                errors.append(f"{rel}:{start_ln + offset}: Mermaid 블록 #{idx}에 닫히지 않은 큰따옴표가 있습니다.")
+            if first_token in ("flowchart", "graph") and UNQUOTED_PAREN_IN_BRACKET_RE.search(stripped):
+                errors.append(
+                    f"{rel}:{start_ln + offset}: Mermaid 노드 라벨 안의 괄호는 큰따옴표로 감싸야 합니다 ('{stripped}')."
+                )
+
+        if block_depth > 0:
+            errors.append(f"{rel}:{start_ln}: Mermaid 블록 #{idx}에 닫히지 않은 subgraph/블록({block_depth}개)이 있습니다.")
+
+    return errors
+
+
 def main() -> int:
     # 모든 마크다운 파일을 순회해 오류를 수집하고, 하나라도 있으면 비정상 종료한다.
     md_files = collect_markdown_files(ROOT)
@@ -139,6 +262,8 @@ def main() -> int:
         if md_path.name != "README.md":
             all_errors.extend(lint_post_structure(md_path, text))
         all_errors.extend(lint_links_and_blocks(md_path, text))
+        all_errors.extend(lint_tables(md_path, text))
+        all_errors.extend(lint_mermaid(md_path, text))
 
     if all_errors:
         print("Markdown lint failed:", file=sys.stderr)

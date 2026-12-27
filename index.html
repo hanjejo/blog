@@ -4,7 +4,8 @@ title: blog
 description: AI 에이전트, RAG, 온톨로지 등 기술 주제를 정리하는 블로그
 ---
 
-{% assign post_pages = site.pages | where_exp: "item", "item.tags and item.tags.size > 0" | sort: "title" %}
+{% assign tagged_pages = site.pages | where_exp: "item", "item.tags != nil" %}
+{% assign post_pages = tagged_pages | where_exp: "item", "item.tags.size > 0" | sort: "title" %}
 {% assign all_tags = "" | split: "" %}
 {% for post in post_pages %}
   {% for tag in post.tags %}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="클린 아키텍처의 동심원 4계층 구조와 헥사고날 아키텍처 비교 다이어그램">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .ring-1 { fill: #f6f8fa; stroke: #8b949e; stroke-width: 1.4; }
+    .ring-2 { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.4; }
+    .ring-3 { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .ring-4 { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.5; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.1; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .h-gray { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .tag-blue { fill: #0969da; font-weight: 700; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.8; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .ring-1 { fill: #151b23; stroke: #8b949e; }
+      .ring-2 { fill: #0c2d6b; stroke: #4493f8; }
+      .ring-3 { fill: #12261e; stroke: #3fb950; }
+      .ring-4 { fill: #2b2108; stroke: #d29922; }
+      .panel { fill: #151b23; stroke: #3d444d; }
+      .card { fill: #0d1117; stroke: #3d444d; }
+      .h-blue { fill: #58a6ff; }
+      .h-gray { fill: #e6edf3; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .tag-blue { fill: #58a6ff; }
+      .label { fill: #9198a1; }
+      .line-blue { stroke: #4493f8; }
+      #arrow-blue path { fill: #4493f8; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left: Clean Architecture Concentric Layers -->
+    <text class="h-blue" x="218" y="34">클린 아키텍처 (동심원 4계층 · 의존성 규칙)</text>
+
+    <rect class="ring-1" x="28" y="48" width="380" height="270" rx="22"/>
+    <text class="sub" x="218" y="68">4. Frameworks &amp; Drivers (Web · DB · 외부 SDK)</text>
+
+    <rect class="ring-2" x="56" y="80" width="324" height="218" rx="18"/>
+    <text class="title" x="218" y="100">3. Interface Adapters (Controller · Gateway · DTO)</text>
+
+    <rect class="ring-3" x="88" y="114" width="260" height="162" rx="14"/>
+    <text class="title" x="218" y="136">2. Use Cases (애플리케이션 흐름)</text>
+
+    <rect class="ring-4" x="128" y="156" width="180" height="96" rx="12"/>
+    <text class="title" x="218" y="194" dominant-baseline="central">1. Entities</text>
+    <text class="sub" x="218" y="216" dominant-baseline="central">전사 핵심 비즈니스 규칙</text>
+
+    <!-- Inward dependency arrow -->
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="36" y1="204" x2="124" y2="204"/>
+    </g>
+    <text class="tag-blue" x="78" y="194">안쪽만 참조</text>
+
+    <!-- Right: Comparison Panel (Hexagonal vs Clean) -->
+    <rect class="panel" x="434" y="48" width="402" height="270" rx="12"/>
+    <text class="h-gray" x="635" y="74">헥사고날 vs 클린 아키텍처 핵심 비교</text>
+
+    <rect class="card" x="452" y="90" width="366" height="62" rx="8"/>
+    <text class="title" x="635" y="110" dominant-baseline="central">공통점: 의존성 역전으로 도메인 보호</text>
+    <text class="sub" x="635" y="132" dominant-baseline="central">외부 기술(DB·HTTP)이 내부 비즈니스 규칙에 의존하도록 고정</text>
+
+    <rect class="card" x="452" y="164" width="366" height="62" rx="8"/>
+    <text class="title" x="635" y="184" dominant-baseline="central">차이점: 내부 구조를 얼마나 세분화하는가</text>
+    <text class="sub" x="635" y="206" dominant-baseline="central">헥사고날은 내부 자율 · 클린은 Entity / UseCase 계층 명시</text>
+
+    <rect class="card" x="452" y="238" width="366" height="64" rx="8"/>
+    <text class="title" x="635" y="258" dominant-baseline="central">실무 주의점: DTO 매핑 보일러플레이트</text>
+    <text class="sub" x="635" y="280" dominant-baseline="central">모든 계층 경계마다 기계적 변환을 강제하면 오버엔지니어링</text>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="342">클린 아키텍처는 헥사고날의 포트·어댑터 철학에 내부 UseCase·Entity 계층 규칙을 더 촘촘히 얹은 형태다</text>
+  </g>
+</svg>

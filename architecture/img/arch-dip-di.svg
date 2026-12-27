@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="직접 의존성(Before)과 DIP·DI 적용 후 의존성 역전(After) 비교 다이어그램">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .band-red { fill: #fff5f5; stroke: #cf222e; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .band-blue { fill: #f6f8fa; stroke: #0969da; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .node-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.3; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 13.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .tag-red { fill: #cf222e; font-weight: 600; font-size: 11px; }
+    .tag-blue { fill: #0969da; font-weight: 600; font-size: 11px; }
+    .tag-green { fill: #1a7f37; font-weight: 600; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line-red { stroke: #cf222e; stroke-width: 1.6; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.6; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .band-red { fill: #251316; stroke: #f85149; }
+      .band-blue { fill: #101722; stroke: #4493f8; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-red { fill: #3c1618; stroke: #f85149; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .h-red { fill: #ff7b72; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .tag-red { fill: #ff7b72; }
+      .tag-blue { fill: #58a6ff; }
+      .tag-green { fill: #3fb950; }
+      .label { fill: #9198a1; }
+      .line-red { stroke: #f85149; }
+      .line-blue { stroke: #4493f8; }
+      .line-green { stroke: #3fb950; }
+      #arrow-red path { fill: #f85149; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Band: Before (Direct Coupling) -->
+    <rect class="band-red" x="24" y="18" width="812" height="114" rx="12"/>
+    <text class="h-red" x="220" y="40">Before: 직접 생성 · 강결합 (DIP · DI 미적용)</text>
+
+    <rect class="node" x="48" y="54" width="212" height="58" rx="9"/>
+    <text class="title" x="154" y="75" dominant-baseline="central">OrderService (고수준 정책)</text>
+    <text class="sub" x="154" y="94" dominant-baseline="central">new StripeClient() 직접 생성</text>
+
+    <rect class="node-red" x="366" y="54" width="206" height="58" rx="9"/>
+    <text class="title" x="469" y="75" dominant-baseline="central">StripeClient (저수준 구현)</text>
+    <text class="sub" x="469" y="94" dominant-baseline="central">외부 HTTP · API 키 필요</text>
+
+    <rect class="node-red" x="614" y="54" width="200" height="58" rx="9"/>
+    <text class="title" x="714" y="75" dominant-baseline="central">문제 발생</text>
+    <text class="sub" x="714" y="94" dominant-baseline="central">PG 교체 · 단위 테스트 불가</text>
+
+    <g class="line-red" marker-end="url(#arrow-red)">
+      <line x1="260" y1="83" x2="364" y2="83"/>
+      <line x1="572" y1="83" x2="612" y2="83"/>
+    </g>
+    <text class="tag-red" x="312" y="72">직접 의존</text>
+
+    <!-- Bottom Band: After (DIP + DI) -->
+    <rect class="band-blue" x="24" y="150" width="812" height="172" rx="12"/>
+    <text class="h-blue" x="234" y="172">After: DIP(추상화 의존) + DI(생성자 주입으로 조립)</text>
+
+    <rect class="node-blue" x="48" y="218" width="188" height="64" rx="9"/>
+    <text class="title" x="142" y="240" dominant-baseline="central">OrderService</text>
+    <text class="sub" x="142" y="260" dominant-baseline="central">constructor(gateway, clock)</text>
+
+    <rect class="node-green" x="314" y="218" width="194" height="64" rx="9"/>
+    <text class="title" x="411" y="240" dominant-baseline="central">PaymentGateway (포트)</text>
+    <text class="sub" x="411" y="260" dominant-baseline="central">고수준이 정의한 인터페이스</text>
+
+    <rect class="node" x="596" y="190" width="218" height="48" rx="8"/>
+    <text class="title" x="705" y="208" dominant-baseline="central">StripePaymentAdapter (운영)</text>
+    <text class="sub" x="705" y="224" dominant-baseline="central">실제 외부 PG HTTP 호출</text>
+
+    <rect class="node-amber" x="596" y="254" width="218" height="48" rx="8"/>
+    <text class="title" x="705" y="272" dominant-baseline="central">FakePaymentGateway (테스트)</text>
+    <text class="sub" x="705" y="288" dominant-baseline="central">네트워크 없이 밀리초 단위 검증</text>
+
+    <!-- OrderService -> Port -->
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="236" y1="250" x2="312" y2="250"/>
+    </g>
+    <text class="tag-blue" x="274" y="238">인터페이스 의존</text>
+
+    <!-- Implementations -> Port (Inverted!) -->
+    <g class="line-green" marker-end="url(#arrow-green)">
+      <path d="M596,214 L552,214 L552,242 L510,242"/>
+      <path d="M596,278 L552,278 L552,258 L510,258"/>
+    </g>
+    <text class="tag-green" x="552" y="198">구현 (의존 역전)</text>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="344">DIP로 소스코드 의존 방향을 역전시키고, DI로 실행 시점에 운영 구현체 또는 테스트 Fake를 갈아 끼운다</text>
+  </g>
+</svg>

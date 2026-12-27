@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="전통적 레이어드 아키텍처의 하향 의존성과 헥사고날 아키텍처의 내부 지향 의존성 대조 다이어그램">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .col-gray { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.3; }
+    .col-blue { fill: #f6f8fa; stroke: #0969da; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .node-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.3; }
+    .h-gray { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .tag-red { fill: #cf222e; font-weight: 600; font-size: 11px; }
+    .tag-green { fill: #1a7f37; font-weight: 600; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line-red { stroke: #cf222e; stroke-width: 1.6; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.6; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .col-gray { fill: #151b23; stroke: #3d444d; }
+      .col-blue { fill: #101722; stroke: #4493f8; }
+      .node { fill: #0d1117; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-red { fill: #3c1618; stroke: #f85149; }
+      .h-gray { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .tag-red { fill: #ff7b72; }
+      .tag-green { fill: #3fb950; }
+      .label { fill: #9198a1; }
+      .line-red { stroke: #f85149; }
+      .line-blue { stroke: #4493f8; }
+      .line-green { stroke: #3fb950; }
+      #arrow-red path { fill: #f85149; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left Column: Layered Architecture -->
+    <rect class="col-gray" x="24" y="18" width="388" height="304" rx="12"/>
+    <text class="h-gray" x="218" y="42">전통적 레이어드 (하향 의존성)</text>
+
+    <rect class="node" x="88" y="60" width="260" height="52" rx="9"/>
+    <text class="title" x="218" y="80" dominant-baseline="central">Controller (HTTP · UI)</text>
+    <text class="sub" x="218" y="98" dominant-baseline="central">요청 파싱 · 응답 직렬화</text>
+
+    <rect class="node-blue" x="88" y="144" width="260" height="52" rx="9"/>
+    <text class="title" x="218" y="164" dominant-baseline="central">Service (비즈니스 로직)</text>
+    <text class="sub" x="218" y="182" dominant-baseline="central">ORM 모델 · 외부 SDK 직접 참조</text>
+
+    <rect class="node-red" x="88" y="228" width="260" height="52" rx="9"/>
+    <text class="title" x="218" y="248" dominant-baseline="central">Repository / DB / 외부 API</text>
+    <text class="sub" x="218" y="266" dominant-baseline="central">스키마 · SDK 변경 시 위 계층까지 흔들림</text>
+
+    <g class="line-red" marker-end="url(#arrow-red)">
+      <line x1="218" y1="112" x2="218" y2="142"/>
+      <line x1="218" y1="196" x2="218" y2="226"/>
+    </g>
+    <text class="tag-red" x="218" y="304">단순 CRUD엔 빠르지만, 도메인이 DB에 종속됨</text>
+
+    <!-- Right Column: Hexagonal Architecture -->
+    <rect class="col-blue" x="448" y="18" width="388" height="304" rx="12"/>
+    <text class="h-blue" x="642" y="42">헥사고날 (모든 의존성이 코어를 향함)</text>
+
+    <rect class="node" x="512" y="60" width="260" height="52" rx="9"/>
+    <text class="title" x="642" y="80" dominant-baseline="central">Inbound Adapter (HTTP · CLI · MQ)</text>
+    <text class="sub" x="642" y="98" dominant-baseline="central">외부 요청을 유스케이스 호출로 변환</text>
+
+    <rect class="node-green" x="512" y="144" width="260" height="52" rx="9"/>
+    <text class="title" x="642" y="164" dominant-baseline="central">Domain Core + Ports (순수 로직)</text>
+    <text class="sub" x="642" y="182" dominant-baseline="central">DB · HTTP · 프레임워크를 전혀 모름</text>
+
+    <rect class="node" x="512" y="228" width="260" height="52" rx="9"/>
+    <text class="title" x="642" y="248" dominant-baseline="central">Outbound Adapter (DB · PG · Fake)</text>
+    <text class="sub" x="642" y="266" dominant-baseline="central">코어가 정의한 Outbound Port를 구현</text>
+
+    <!-- Top points DOWN to Core -->
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="642" y1="112" x2="642" y2="142"/>
+    </g>
+    <!-- Bottom points UP to Core! -->
+    <g class="line-green" marker-end="url(#arrow-green)">
+      <line x1="642" y1="228" x2="642" y2="198"/>
+    </g>
+    <text class="tag-green" x="642" y="304">의존성이 안쪽(Core)으로 모여 도메인이 보호됨</text>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="344">레이어드는 아래(DB)로 의존이 흐르고, 헥사고날은 위·아래 어댑터 모두 가운데 도메인 코어에 의존하도록 방향을 바꾼다</text>
+  </g>
+</svg>

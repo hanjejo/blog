@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="서비스 규모와 도메인 복잡도에 따른 레이어드+DI에서 헥사고날, 클린 아키텍처로의 단계적 승격 흐름도">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9a6700"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .stage-1 { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .stage-2 { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.6; }
+    .stage-3 { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.4; }
+    .trigger { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13.5px; }
+    .h-gray { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.8; fill: none; }
+    .line-amber { stroke: #9a6700; stroke-width: 1.8; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .stage-1 { fill: #0c2d6b; stroke: #4493f8; }
+      .stage-2 { fill: #12261e; stroke: #3fb950; }
+      .stage-3 { fill: #151b23; stroke: #8b949e; }
+      .trigger { fill: #2b2108; stroke: #d29922; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-gray { fill: #e6edf3; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line-blue { stroke: #4493f8; }
+      .line-amber { stroke: #d29922; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-amber path { fill: #d29922; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Stage 1 -->
+    <rect class="stage-1" x="24" y="28" width="234" height="196" rx="12"/>
+    <text class="h-blue" x="141" y="54">1단계: 레이어드 + DI</text>
+    <text class="sub" x="141" y="76">단순 CRUD · 초기 서비스 기본값</text>
+    <text class="title" x="141" y="114">• Controller → Service → Repo</text>
+    <text class="title" x="141" y="142">• 외부 API · Clock만 생성자 주입</text>
+    <text class="title" x="141" y="170">• 불필요한 DTO 복제 생략</text>
+    <text class="sub" x="141" y="204">가장 빠른 개발 속도</text>
+
+    <!-- Stage 2 -->
+    <rect class="stage-2" x="313" y="28" width="234" height="196" rx="12"/>
+    <text class="h-green" x="430" y="54">2단계: 핵심 모듈 헥사고날</text>
+    <text class="sub" x="430" y="76">결제·정산·주문 등 핵심 도메인</text>
+    <text class="title" x="430" y="114">• 핵심 로직을 도메인 코어로 분리</text>
+    <text class="title" x="430" y="142">• DB · PG · 브로커 Outbound Port</text>
+    <text class="title" x="430" y="170">• In-Memory Fake 단위 테스트</text>
+    <text class="sub" x="430" y="204">대부분의 성장기 팀 최적점</text>
+
+    <!-- Stage 3 -->
+    <rect class="stage-3" x="602" y="28" width="234" height="196" rx="12"/>
+    <text class="h-gray" x="719" y="54">3단계: 클린 · DDD 확장</text>
+    <text class="sub" x="719" y="76">다수 팀 · 복잡한 장기 수명 제품</text>
+    <text class="title" x="719" y="114">• Entity · UseCase 엄격 분리</text>
+    <text class="title" x="719" y="142">• 바운디드 컨텍스트별 독립 경계</text>
+    <text class="title" x="719" y="170">• 아키텍처 테스트로 의존 강제</text>
+    <text class="sub" x="719" y="204">대규모 조직에서 비용 정당화</text>
+
+    <!-- Trigger boxes below arrows -->
+    <rect class="trigger" x="166" y="250" width="244" height="62" rx="9"/>
+    <text class="title" x="288" y="271" dominant-baseline="central">승격 신호 ①</text>
+    <text class="sub" x="288" y="292" dominant-baseline="central">비즈니스 규칙 복잡화 · DB/PG 테스트 병목</text>
+
+    <rect class="trigger" x="454" y="250" width="244" height="62" rx="9"/>
+    <text class="title" x="576" y="271" dominant-baseline="central">승격 신호 ②</text>
+    <text class="sub" x="576" y="292" dominant-baseline="central">다수 팀 협업 · 진입 채널 다변화 · 장기 유지</text>
+
+    <!-- Horizontal progression arrows -->
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="258" y1="126" x2="311" y2="126"/>
+    </g>
+    <g class="line-amber" marker-end="url(#arrow-amber)">
+      <line x1="547" y1="126" x2="600" y2="126"/>
+    </g>
+
+    <!-- Footer caption -->
+    <text class="label" x="430" y="340">모든 모듈에 같은 아키텍처를 강제하지 말고, 단순 CRUD는 1단계에 두고 복잡한 핵심 도메인만 2~3단계로 승격한다</text>
+  </g>
+</svg>

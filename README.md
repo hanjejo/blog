@@ -16,3 +16,5 @@
   - [DDD 전술 설계와 실무 적용: Entity·VO·Aggregate·Outbox·헥사고날](ddd/tactical.md)
 - **EDA**
   - [실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기](eda/eda.md)
+- **아키텍처**
+  - [의존성과 경계 설계: DI·헥사고날·클린 아키텍처](architecture/di-hexagonal-clean.md)

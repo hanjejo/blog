@@ -21,6 +21,8 @@ tags:
 
 이 글에서는 각 진영을 대표하는 **Databricks 유니티 온톨로지(Unity Ontology)**와 **NVIDIA 오토 온톨로지(Auto Ontology)**의 아키텍처, 장단점, 도입 기준을 비교합니다.
 
+![온톨로지 서비스 2축 포지셔닝 맵](img/ontology-positioning-map.svg)
+
 ---
 
 ## 2. Databricks 유니티 온톨로지 (Unity Ontology)

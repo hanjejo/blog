@@ -168,10 +168,47 @@
     font-size: 0.85em;
     opacity: 0.8;
   }
+  .filter-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    margin-top: 12px;
+  }
   .filter-status {
-    margin: 12px 0 0;
+    margin: 0;
     font-size: 0.88em;
     color: var(--blog-text-muted);
+  }
+  .sort-toggle {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--blog-border);
+    border-radius: 999px;
+    background-color: var(--blog-bg);
+    gap: 2px;
+  }
+  .sort-btn {
+    min-block-size: 28px;
+    padding: 3px 11px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--blog-text-muted);
+    font: inherit;
+    font-size: 0.82em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .sort-btn:hover {
+    color: var(--blog-text);
+  }
+  .sort-btn.is-active,
+  .sort-btn[aria-pressed="true"] {
+    background-color: var(--blog-chip-active-bg);
+    color: var(--blog-chip-active-text);
   }
 
   /* 글 목록 카드 */
@@ -204,6 +241,20 @@
     margin: 0 0 12px;
     color: var(--blog-text-muted);
     font-size: 0.94em;
+  }
+  .post-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .post-card-updated,
+  .post-meta-updated {
+    font-size: 0.82em;
+    color: var(--blog-text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
   .markdown-body .post-card-tags,
   .markdown-body .post-meta-tags {
@@ -660,6 +711,10 @@
     .tag-chip {
       min-block-size: 40px;
       padding: 6px 14px;
+    }
+    .sort-btn {
+      min-block-size: 36px;
+      padding: 5px 13px;
     }
     .post-tag-badge,
     .markdown-body .post-tag-link {

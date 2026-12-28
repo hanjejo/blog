@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="동시 요청 수 증가에 따른 시스템 총 처리량과 p95 지연 시간 변화 및 SLO 기반 Goodput 경계 곡선">
+  <defs>
+    <marker id="arrow-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .zone-under { fill: #f6f8fa; }
+    .zone-good { fill: #dafbe1; opacity: 0.45; }
+    .zone-over { fill: #ffebe9; opacity: 0.55; }
+    .axis { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    .grid { stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+    .slo-line { stroke: #cf222e; stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+    .goodput-line { stroke: #1a7f37; stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+    .curve-tput { stroke: #0969da; stroke-width: 2.8; fill: none; }
+    .curve-lat { stroke: #d97706; stroke-width: 2.8; fill: none; }
+    .dot-blue { fill: #0969da; stroke: #ffffff; stroke-width: 2; }
+    .dot-amber { fill: #d97706; stroke: #ffffff; stroke-width: 2; }
+    .callout { fill: #ffffff; stroke: #1a7f37; stroke-width: 1.3; }
+    .callout-red { fill: #ffffff; stroke: #cf222e; stroke-width: 1.2; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 14px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .lbl-blue { fill: #0969da; font-weight: 700; font-size: 12px; }
+    .lbl-amber { fill: #9a6700; font-weight: 700; font-size: 12px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .lbl-red { fill: #cf222e; font-weight: 700; font-size: 11.5px; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .zone-under { fill: #151b23; }
+      .zone-good { fill: #12261e; opacity: 0.7; }
+      .zone-over { fill: #2d1417; opacity: 0.7; }
+      .axis { stroke: #8b949e; }
+      .grid { stroke: #30363d; }
+      .slo-line { stroke: #f85149; }
+      .goodput-line { stroke: #3fb950; }
+      .curve-tput { stroke: #4493f8; }
+      .curve-lat { stroke: #e3b341; }
+      .dot-blue { fill: #4493f8; stroke: #0d1117; }
+      .dot-amber { fill: #e3b341; stroke: #0d1117; }
+      .callout { fill: #0d1117; stroke: #3fb950; }
+      .callout-red { fill: #0d1117; stroke: #f85149; }
+      .h-title { fill: #e6edf3; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .lbl-blue { fill: #58a6ff; }
+      .lbl-amber { fill: #e3b341; }
+      .lbl-green { fill: #3fb950; }
+      .lbl-red { fill: #ff7b72; }
+      #arrow-axis path { fill: #8b949e; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif">
+    <text class="h-title" x="430" y="32" text-anchor="middle">동시성(Concurrency) 증가에 따른 처리량–지연 트레이드오프와 Goodput 경계</text>
+
+    <!-- Chart Zones: plot area x=100..750, y=68..304 -->
+    <rect class="zone-under" x="100" y="68" width="160" height="236"/>
+    <rect class="zone-good" x="260" y="68" width="230" height="236"/>
+    <rect class="zone-over" x="490" y="68" width="260" height="236"/>
+
+    <!-- Zone Headers -->
+    <text class="sub" x="180" y="86" text-anchor="middle">저동시성 구간</text>
+    <text class="lbl-green" x="375" y="86" text-anchor="middle">SLO 충족 · 배칭 효율 구간</text>
+    <text class="lbl-red" x="620" y="86" text-anchor="middle">포화 · 과부하 구간 (큐 적체)</text>
+
+    <!-- Horizontal Grid Lines -->
+    <line class="grid" x1="100" y1="128" x2="750" y2="128"/>
+    <line class="grid" x1="100" y1="186" x2="750" y2="186"/>
+    <line class="grid" x1="100" y1="244" x2="750" y2="244"/>
+
+    <!-- SLO Threshold Line -->
+    <line class="slo-line" x1="100" y1="196" x2="750" y2="196"/>
+    <text class="lbl-red" x="112" y="190">지연 SLO 상한 (예: TTFT p95 ≤ 1.5s, TPOT ≤ 50ms)</text>
+
+    <!-- Goodput Boundary Vertical Line -->
+    <line class="goodput-line" x1="490" y1="68" x2="490" y2="304"/>
+
+    <!-- Axes -->
+    <line class="axis" x1="100" y1="304" x2="100" y2="62" marker-end="url(#arrow-axis)"/>
+    <line class="axis" x1="750" y1="304" x2="750" y2="62" marker-end="url(#arrow-axis)"/>
+    <line class="axis" x1="100" y1="304" x2="760" y2="304"/>
+
+    <!-- Axis Labels -->
+    <text class="lbl-blue" x="48" y="182" text-anchor="middle" transform="rotate(-90 48 182)">시스템 총 처리량 (System tok/s)</text>
+    <text class="lbl-amber" x="812" y="182" text-anchor="middle" transform="rotate(90 812 182)">요청당 p95 지연 (TTFT · TPOT)</text>
+    <text class="title" x="425" y="340" text-anchor="middle">동시 요청 수 (Concurrency)</text>
+
+    <!-- X-axis Ticks -->
+    <text class="sub" x="120" y="321" text-anchor="middle">1</text>
+    <text class="sub" x="260" y="321" text-anchor="middle">4</text>
+    <text class="sub" x="380" y="321" text-anchor="middle">8</text>
+    <text class="lbl-green" x="490" y="321" text-anchor="middle">12 (최적 한계)</text>
+    <text class="sub" x="620" y="321" text-anchor="middle">24</text>
+    <text class="sub" x="730" y="321" text-anchor="middle">32+</text>
+
+    <!-- System Throughput Curve (Blue) -->
+    <path class="curve-tput" d="M120,278 C200,224 310,152 430,126 C495,113 565,108 635,112 C680,115 715,124 736,134"/>
+
+    <!-- Latency Curve (Amber) -->
+    <path class="curve-lat" d="M120,286 C210,280 320,264 410,236 C455,221 478,207 490,196 C545,148 615,106 736,78"/>
+
+    <!-- Intersection / Key Dots -->
+    <circle class="dot-blue" cx="490" cy="114" r="5.5"/>
+    <circle class="dot-amber" cx="490" cy="196" r="5.5"/>
+
+    <!-- Callout: Goodput Max -->
+    <rect class="callout" x="274" y="102" width="198" height="52" rx="8"/>
+    <text class="lbl-green" x="373" y="122" text-anchor="middle">최대 Goodput 지점</text>
+    <text class="sub" x="373" y="140" text-anchor="middle">SLO를 지키는 최대 유효 처리량</text>
+
+    <!-- Callout: Overload -->
+    <rect class="callout-red" x="520" y="218" width="214" height="58" rx="8"/>
+    <text class="lbl-red" x="627" y="238" text-anchor="middle">총 tok/s는 높지만 사용 불가</text>
+    <text class="sub" x="627" y="255" text-anchor="middle">KV 부족·큐 대기로 p95 TTFT 폭발</text>
+    <text class="sub" x="627" y="269" text-anchor="middle">→ 실제 Goodput은 급락</text>
+
+    <!-- Legend / Footer -->
+    <line class="curve-tput" x1="175" y1="366" x2="205" y2="366"/>
+    <text class="sub" x="213" y="370">시스템 총 처리량 (tok/s)</text>
+    <line class="curve-lat" x1="378" y1="366" x2="408" y2="366"/>
+    <text class="sub" x="416" y="370">요청당 p95 지연 시간</text>
+    <line class="slo-line" x1="566" y1="366" x2="596" y2="366"/>
+    <text class="sub" x="604" y="370">SLO 기준선</text>
+  </g>
+</svg>

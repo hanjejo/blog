@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="구현 결합 테스트와 행위 검증 테스트의 리팩토링 전후 대조: 내부 메서드명 변경 시 구현 결합 테스트는 깨지고 행위 검증 테스트는 통과한다">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .band-red { fill: #fff5f5; stroke: #cf222e; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .band-green { fill: #f0fdf4; stroke: #1a7f37; stroke-width: 1.5; }
+    .box-white { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .box-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .box-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.3; }
+    .box-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .h-main { fill: #1f2328; font-weight: 700; font-size: 13px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 12px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 11.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11.5px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .code { fill: #1f2328; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+    .label { fill: #57606a; font-size: 11.5px; }
+    .line-red { stroke: #cf222e; stroke-width: 1.6; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .band-red { fill: #251316; stroke: #f85149; }
+      .band-green { fill: #0f2218; stroke: #3fb950; }
+      .box-white { fill: #151b23; stroke: #8b949e; }
+      .box-amber { fill: #2b2108; stroke: #d29922; }
+      .box-red { fill: #3c1618; stroke: #f85149; }
+      .box-green { fill: #12261e; stroke: #3fb950; }
+      .h-main { fill: #e6edf3; }
+      .h-red { fill: #ff7b72; }
+      .h-green { fill: #3fb950; }
+      .h-amber { fill: #e3b341; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .code { fill: #e6edf3; }
+      .label { fill: #9198a1; }
+      .line-red { stroke: #f85149; }
+      .line-green { stroke: #3fb950; }
+      #arrow-red path { fill: #f85149; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-main" x="430" y="26">내부 리팩토링 시 반응 대조: 구현 결합 테스트 vs 행위 검증 테스트</text>
+
+    <!-- Top Band: Implementation-coupled -->
+    <rect class="band-red" x="24" y="42" width="812" height="148" rx="12"/>
+    <text class="h-red" x="276" y="64">Bad: 구현 결합 테스트 (내부 호출 순서를 단언)</text>
+
+    <rect class="box-white" x="42" y="78" width="248" height="96" rx="9"/>
+    <text class="title" x="166" y="98">내부 헬퍼 호출을 감시</text>
+    <text class="code" x="166" y="122">expect(spy.calcDiscount)</text>
+    <text class="code" x="166" y="140">  .toHaveBeenCalledTimes(1);</text>
+    <text class="sub" x="166" y="160">(결과 금액 대신 내부 함수명 고정)</text>
+
+    <rect class="box-amber" x="328" y="78" width="212" height="96" rx="9"/>
+    <text class="h-amber" x="434" y="98">동작은 동일한 리팩토링</text>
+    <text class="code" x="434" y="122">calcDiscount()</text>
+    <text class="code" x="434" y="140">→ computeDiscountAmount()</text>
+    <text class="sub" x="434" y="160">(결제 금액 9,000원은 그대로)</text>
+
+    <rect class="box-red" x="578" y="78" width="240" height="96" rx="9"/>
+    <text class="h-red" x="698" y="102">✗ 거짓 실패 (False Positive)</text>
+    <text class="title" x="698" y="126">버그가 없는데 테스트가 깨짐</text>
+    <text class="sub" x="698" y="148">리팩토링할 때마다 테스트 수정 피로</text>
+    <text class="sub" x="698" y="164">→ 결국 팀이 테스트를 .skip 처리</text>
+
+    <line class="line-red" x1="290" y1="126" x2="326" y2="126" marker-end="url(#arrow-red)"/>
+    <line class="line-red" x1="540" y1="126" x2="576" y2="126" marker-end="url(#arrow-red)"/>
+
+    <!-- Bottom Band: Behavior-focused -->
+    <rect class="band-green" x="24" y="204" width="812" height="148" rx="12"/>
+    <text class="h-green" x="276" y="226">Good: 행위 검증 테스트 (입력과 관찰 가능한 출력만 단언)</text>
+
+    <rect class="box-white" x="42" y="240" width="248" height="96" rx="9"/>
+    <text class="title" x="166" y="260">외부 공개 계약(결과)만 검증</text>
+    <text class="code" x="166" y="284">const res = applyCoupon(order);</text>
+    <text class="code" x="166" y="302">expect(res.finalPrice).toBe(9000);</text>
+    <text class="sub" x="166" y="322">(내부가 어떻게 계산하든 무관)</text>
+
+    <rect class="box-amber" x="328" y="240" width="212" height="96" rx="9"/>
+    <text class="h-amber" x="434" y="260">동일한 내부 리팩토링 수행</text>
+    <text class="code" x="434" y="284">헬퍼 분리 · 이름 변경</text>
+    <text class="code" x="434" y="302">알고리즘 단순화</text>
+    <text class="sub" x="434" y="322">(출력 계약이 유지되는 한 안전)</text>
+
+    <rect class="box-green" x="578" y="240" width="240" height="96" rx="9"/>
+    <text class="h-green" x="698" y="264">✔ 그대로 초록불 통과</text>
+    <text class="title" x="698" y="288">리팩토링 안전망 역할 완수</text>
+    <text class="sub" x="698" y="310">진짜로 최종 금액이 틀어졌을 때만</text>
+    <text class="sub" x="698" y="326">정확하게 실패를 알린다</text>
+
+    <line class="line-green" x1="290" y1="288" x2="326" y2="288" marker-end="url(#arrow-green)"/>
+    <line class="line-green" x1="540" y1="288" x2="576" y2="288" marker-end="url(#arrow-green)"/>
+
+    <text class="label" x="430" y="374">좋은 테스트는 ‘어떻게 구현했는가(How)’가 아니라 ‘외부에서 무엇이 관찰되는가(What)’를 단언한다</text>
+  </g>
+</svg>

@@ -461,6 +461,7 @@ describe('블로그 포스트 Front Matter 메타데이터', () => {
       'ontology/comparison.md',
       'rag/basics.md',
       'rag/applied.md',
+      'testing/basics.md',
       'testing/overview.md'
     ];
 

@@ -113,6 +113,8 @@ E2E Latency = TTFT + (전체 출력 토큰 수 / tg tok/s)
 
 특히 최근 로컬에서 많이 쓰는 **추론 모델(Thinking / Reasoning Model)**을 평가할 때 가장 흔한 함정이 여기서 발생합니다.
 
+![일반 모델과 추론 모델의 동일 시간축 응답 완료 대조](img/thinking-model-latency-trap.svg)
+
 - 예를 들어 `TTFT = 0.5초`, `tg = 60 tok/s`로 벤치마크 숫자가 아주 훌륭해 보이는 모델이 있다고 합시다.
 - 그런데 실제 질문을 던졌더니 본답을 쓰기 전에 `<think>...</think>` 사고 토큰을 **3,000개** 먼저 생성한다면, 사용자가 **실제 답변 첫 줄을 보기까지(Time to First Answer)** `0.5 + (3,000 / 60) = 50.5초`를 기다려야 합니다.
 - 반대로 `tg = 35 tok/s`로 조금 느려 보여도 사고 토큰을 400개만 쓰고 바로 핵심을 답하는 모델이라면 **12초** 만에 끝납니다.
@@ -180,6 +182,8 @@ E2E Latency = TTFT + (전체 출력 토큰 수 / tg tok/s)
 
 KV Cache는 모델 구조(레이어 수 `L`, KV 헤드 수 `H_kv`, 헤드 차원 `D_head`)와 정밀도(FP16=2B, Q8=1B)에 따라 달라집니다. 최근 GQA(Grouped Query Attention)가 적용된 대표적인 모델(예: 14B~32B급, 32K 컨텍스트 기준 요청 1건당 KV Cache 약 `1.5 ~ 4 GB` 수준)을 기준으로 실제 로컬 장비에 대입해 보면 감각이 바로 잡힙니다.
 
+![24GB VRAM과 64GB 통합 메모리의 컨텍스트×동시성 실전 메모리 예산 비교](img/memory-budget-comparison.svg)
+
 | 로컬 장비 예시 | 모델 (Q4 양자화) | 컨텍스트 × 동시성 | 가중치 + KV Cache + 버퍼 (추정) | 판정 및 주의점 |
 |---|---|---|---|---|
 | **RTX 4090 (24GB VRAM)** | 14B Q4 (~9 GB) | `8K × 동시 1` | `9 + 1.0 + 1.5 = ~11.5 GB` | **여유** (배치 확장 가능) |
@@ -195,6 +199,8 @@ KV Cache는 모델 구조(레이어 수 `L`, KV 헤드 수 `H_kv`, 헤드 차원
 ### 3.4 프롬프트 캐시(Prefix Cache): 멀티턴·에이전트 속도를 가르는 핵심
 
 로컬 코딩 에이전트나 채팅에서는 매 턴마다 긴 시스템 프롬프트, 도구 정의(Tool Schema), 이전 대화 내역이 반복해서 들어갑니다. 이때 서빙 엔진의 **프롬프트 캐시(Prefix Caching / KV Reuse)**가 켜져 있고 제대로 적중하는지가 체감 속도를 완전히 바꿉니다.
+
+![프롬프트 캐시 정상 적중과 앞부분 동적 값 삽입으로 인한 캐시 무효화 비교](img/prefix-cache-hit-vs-miss.svg)
 
 - **Cold TTFT vs Warm TTFT**: 첫 턴(캐시 미스)의 TTFT와 2턴 이후(캐시 히트)의 TTFT를 반드시 따로 재야 합니다.
 - **캐시 적중률(Hit Rate)**: 20K 컨텍스트에서 앞쪽 18K가 캐시에 적중하면 새로 프리필할 토큰은 2K뿐이므로 TTFT가 10분의 1 가까이 줄어듭니다.
@@ -275,151 +281,7 @@ KV Cache는 모델 구조(레이어 수 `L`, KV 헤드 수 `H_kv`, 헤드 차원
 - **샘플링 조건 고정**: 속도 비교 시 `temperature: 0`과 비슷한 출력 길이 조건을 맞춰 비교 공정성을 유지합니다.
 - **환경 메타데이터 함께 기록**: 모델명·양자화 포맷, 엔진 버전, `max_model_len`, 동시성, 추론(`thinking`) 온/오프 여부를 결과표에 남깁니다.
 
-### 5.2 스트리밍 성능 측정 예시 (TypeScript)
-
-OpenAI 호환 로컬 엔드포인트(`Ollama`, `oMLX`, `llama-server`, `vLLM` 등)에 스트리밍 요청을 보내 **TTFT, 디코드 속도(`tg tok/s`), 전체 완료 시간(E2E), p95, 허용 기준 충족률**을 직접 집계하는 경량 스크립트 예시입니다.
-
-```typescript
-// 단일 스트리밍 요청의 TTFT, 디코드 속도(tg tok/s), 전체 완료 시간(E2E) 측정 결과
-interface RequestMetrics {
-  ttftMs: number;
-  decodeTokensPerSec: number;
-  e2eMs: number;
-  outputTokens: number;
-  succeeded: boolean;
-}
-
-// 실무 허용 기준선과 벤치마크 최종 요약 타입
-interface ServingTarget {
-  maxTtftMs: number;
-  minDecodeTokensPerSec: number;
-}
-
-interface BenchmarkSummary {
-  totalRequests: number;
-  ttftP50Ms: number;
-  ttftP95Ms: number;
-  decodeP50TokPerSec: number;
-  e2eP95Ms: number;
-  systemDecodeTokPerSec: number;
-  targetPassRate: number;
-}
-
-// 정렬된 배열에서 지정한 분위수(예: 0.5, 0.95)를 계산한다.
-function percentile(values: number[], ratio: number): number {
-  if (values.length === 0) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const index = Math.min(sorted.length - 1, Math.ceil(sorted.length * ratio) - 1);
-  return sorted[Math.max(0, index)];
-}
-
-// OpenAI 호환 SSE 스트림에서 TTFT, 디코드 속도(tg tok/s), E2E Latency를 측정한다.
-async function measureStreamingRequest(
-  endpointUrl: string,
-  model: string,
-  prompt: string,
-  timeoutMs: number
-): Promise<RequestMetrics> {
-  // 로컬 서버 행(Hang)이나 타임아웃에 대비해 AbortController로 상한 시간을 건다.
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  const startedAt = performance.now();
-
-  try {
-    // stream: true와 usage 포함 옵션으로 로컬 서빙 엔드포인트에 요청한다.
-    const response = await fetch(endpointUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model,
-        stream: true,
-        stream_options: { include_usage: true },
-        temperature: 0,
-        messages: [{ role: 'user', content: prompt }]
-      }),
-      signal: controller.signal
-    });
-
-    if (!response.ok || !response.body) {
-      return { ttftMs: 0, decodeTokensPerSec: 0, e2eMs: performance.now() - startedAt, outputTokens: 0, succeeded: false };
-    }
-
-    // SSE 청크를 읽으며 첫 토큰 시각(TTFT)과 출력 토큰 수를 기록한다.
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let firstTokenAt: number | null = null;
-    let chunkCount = 0;
-    let usageCompletionTokens: number | null = null;
-
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-
-      const lines = buffer.split('\n');
-      buffer = lines.pop() ?? '';
-
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line.startsWith('data:') || line === 'data: [DONE]') continue;
-
-        const payload = JSON.parse(line.slice(5).trim());
-        if (typeof payload.usage?.completion_tokens === 'number') {
-          usageCompletionTokens = payload.usage.completion_tokens;
-        }
-
-        const delta = payload.choices?.[0]?.delta;
-        const text = delta?.content || delta?.reasoning_content;
-        if (!text) continue;
-
-        if (firstTokenAt === null) {
-          firstTokenAt = performance.now();
-        }
-        chunkCount += 1;
-      }
-    }
-
-    // 서버가 반환한 completion_tokens를 우선 사용해 TTFT, 디코드 속도(tg tok/s), E2E를 계산한다.
-    const finishedAt = performance.now();
-    const outputTokens = usageCompletionTokens ?? chunkCount;
-    const ttftMs = firstTokenAt === null ? finishedAt - startedAt : firstTokenAt - startedAt;
-    const decodeSec = firstTokenAt === null ? 0 : (finishedAt - firstTokenAt) / 1000;
-    const decodeTokensPerSec = decodeSec > 0 && outputTokens > 1 ? (outputTokens - 1) / decodeSec : 0;
-
-    return { ttftMs, decodeTokensPerSec, e2eMs: finishedAt - startedAt, outputTokens, succeeded: outputTokens > 0 };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-// 요청별 측정 결과를 모아 p50/p95 지연, 서버 총 디코드 속도, 목표 충족률을 집계한다.
-function summarizeBenchmark(
-  results: RequestMetrics[],
-  totalElapsedSec: number,
-  target: ServingTarget
-): BenchmarkSummary {
-  // 성공한 요청 중 TTFT와 디코드 속도 목표를 모두 통과한 요청을 필터링한다.
-  const succeeded = results.filter((item) => item.succeeded);
-  const passed = succeeded.filter(
-    (item) => item.ttftMs <= target.maxTtftMs && item.decodeTokensPerSec >= target.minDecodeTokensPerSec
-  );
-  const totalOutputTokens = succeeded.reduce((sum, item) => sum + item.outputTokens, 0);
-
-  // 단일 체감 지표(p50/p95)와 서버 총 처리량(System tg tok/s)을 함께 반환한다.
-  return {
-    totalRequests: results.length,
-    ttftP50Ms: percentile(succeeded.map((item) => item.ttftMs), 0.5),
-    ttftP95Ms: percentile(succeeded.map((item) => item.ttftMs), 0.95),
-    decodeP50TokPerSec: percentile(succeeded.map((item) => item.decodeTokensPerSec), 0.5),
-    e2eP95Ms: percentile(succeeded.map((item) => item.e2eMs), 0.95),
-    systemDecodeTokPerSec: totalElapsedSec > 0 ? totalOutputTokens / totalElapsedSec : 0,
-    targetPassRate: results.length > 0 ? passed.length / results.length : 0
-  };
-}
-```
-
-### 5.3 자주 겪는 실패 패턴 vs 대응 진단표
+### 5.2 자주 겪는 실패 패턴 vs 대응 진단표
 
 로컬 LLM 서빙에서 반복적으로 마주치는 문제와 지표상 징후, 대응 원칙을 정리했습니다.
 
@@ -432,7 +294,7 @@ function summarizeBenchmark(
 | **에이전트 멀티턴마다 TTFT 누적** | 턴이 쌓일수록 매 호출 첫 응답이 계속 느려짐 | 프롬프트 앞부분 동적 값(시각·랜덤 ID)으로 Prefix Cache 무효화 | 시스템 프롬프트·도구 정의를 앞쪽에 고정하고 Warm TTFT 확인 |
 | **20분 이상 돌리면 속도 반토막** | 초기 벤치마크 대비 장시간 작업 시 `pp`/`tg` 동반 하락 | 노트북·미니 PC 냉각 한계로 발열 스로틀링 발생 | 20~30분 연속 부하 테스트로 지속 성능 유지율(90%+) 확인 |
 
-### 5.4 용도별 우선순위 (개인 코딩/챗 · 에이전트 · 팀 공용 · 배치)
+### 5.3 용도별 우선순위 (개인 코딩/챗 · 에이전트 · 팀 공용 · 배치)
 
 모든 항목을 동시에 최대로 끌어올릴 수는 없으므로, 주 용도에 따라 먼저 지킬 기준을 정합니다.
 

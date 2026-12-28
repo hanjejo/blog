@@ -240,19 +240,21 @@ KV Cache는 모델 구조(레이어 수 `L`, KV 헤드 수 `H_kv`, 헤드 차원
 | **INT4 (Q4_K_M · MLX 4-bit · AWQ)** | 메모리 약 1/4, 범용 로컬 장비에서 가장 널리 쓰는 기본 선택지 | 대형(30B+) 모델은 준수하나, 소형(7B~14B)이나 정교한 코딩·도구 호출은 열화 점검 필수 |
 | **Q3 이하 (2~3 bit)** | 극단적 메모리 절감 | 지시 누락·문법 붕괴·반복 출력이 잦아 실무 비권장 |
 
-#### 같은 4-bit라도 포맷별·장비별 차이 (NVFP4 · MXFP4 · GGUF · AWQ · MLX)
+#### 주요 양자화 포맷별·장비별 차이 (FP8 · NVFP4 · MXFP4 · GGUF · MLX · AWQ · EXL)
 
-로컬 서빙에서는 "4-bit"라는 이름만 보지 말고 **포맷과 내 장비의 하드웨어 네이티브 지원 여부**를 함께 확인해야 합니다.
+로컬 서빙에서는 비트 수("8-bit", "4-bit")만 보지 말고 **포맷과 내 장비의 하드웨어 네이티브 지원 여부**를 함께 확인해야 합니다.
 
 | 포맷 | 주 사용 환경 | 핵심 특징과 평가 시 주의점 |
 |---|---|---|
-| **NVFP4** | NVIDIA Blackwell (RTX 50 시리즈 · DGX Spark 등) | 16개 값 단위 FP8 스케일링 + Tensor Core 네이티브 FP4 연산으로 **프리필(`pp`)과 디코드(`tg`) 모두 가속**, 품질 보존 우수. 구세대 GPU에서는 네이티브 가속 불가 |
+| **FP8 (`W8A8`)** | NVIDIA RTX 40/50 · H100 · Blackwell (`vLLM` · `SGLang`) | 최신 대형 오픈 모델의 공식 배포 표준. 16-bit 대비 메모리 절반, 품질 손실 거의 없이 **프리필(`pp`)·디코드(`tg`) 동시 네이티브 가속** |
+| **NVFP4** | NVIDIA Blackwell (RTX 50 시리즈 · DGX Spark 등) | 16개 값 단위 FP8 스케일링 + Tensor Core 네이티브 FP4 연산으로 **프리필·디코드 모두 가속**, 품질 보존 우수. 구세대 GPU에서는 네이티브 가속 불가 |
 | **MXFP4** | OCP 오픈 표준 (최신 MoE 배포 · vLLM · MLX 등) | 32개 값 블록별 공유 지수(E8M0)를 쓰는 오픈 FP4 표준. 모델 기본 배포 포맷으로 확산 중이나, 구형 런타임·GPU에서는 소프트웨어 역양자화로 속도가 떨어질 수 있음 |
-| **GGUF (`Q4_K_M`, `IQ4_XS`)** | `llama.cpp` · Ollama · LM Studio | 중요 레이어에 더 높은 비트를 섞는 혼합 정밀도 구조. CPU·GPU·Apple Silicon 어디서나 호환성이 가장 넓음 |
+| **GGUF (`Q4_K_M`, 동적 혼합 `UD`/`IQ`)** | `llama.cpp` · Ollama · LM Studio | 중요 레이어(MoE 라우터·어텐션·임베딩 등)만 6~8-bit로 유지하는 동적 혼합 양자화로 코딩·Tool Calling 열화를 줄임. CPU·GPU·Apple Silicon 호환성 최강 |
 | **MLX 4-bit** | Apple Silicon (`mlx-lm` · `oMLX`) | Apple GPU(Metal) 메모리 대역폭에 최적화된 그룹 양자화 포맷. 맥 환경에서 가장 안정적인 `tg tok/s` 확보 |
 | **AWQ / GPTQ** | NVIDIA GPU (`vLLM` · `SGLang`) | 보정 데이터로 중요 가중치를 보호하는 INT4(W4A16) 포맷. RTX 30/40 시리즈 등 비-Blackwell GPU 서버의 대표 선택지 |
+| **EXL2 / EXL3** | NVIDIA 로컬 GPU (`ExLlamaV2/V3`) | `4.25bpw`, `4.65bpw`처럼 소수점 단위 비트 폭(bpw)으로 미세 조정해 24GB/48GB VRAM에 빈틈없이 맞춰 넣을 때 유용 |
 
-- **KV Cache 양자화 주의**: 긴 컨텍스트 메모리를 줄이려고 KV Cache까지 Q4로 낮추면, 가중치 양자화보다 **장문 정보 회수 정확도**가 먼저 떨어지는 경우가 많으므로 별도로 품질을 비교해야 합니다.
+- **KV Cache 양자화 (`FP8` / `Q8` vs `Q4`)**: 가중치와 별개로 컨텍스트 메모리(KV Cache)만 낮추는 설정입니다. **`FP8` 또는 `Q8_0` KV Cache**(`vLLM --kv-cache-dtype fp8`, `llama.cpp -ctk q8_0 -ctv q8_0` 등)는 품질 저하가 거의 없으면서 컨텍스트·동시성 여유를 2배 가까이 늘려줘 실무에서 가장 먼저 켜는 옵션입니다. 반면 **Q4 KV Cache**는 가중치 Q4보다 **장문 정보 회수 정확도**가 먼저 떨어지는 경우가 많아 반드시 별도로 품질을 비교해야 합니다.
 
 ### 4.2 로컬 실무 품질 체크 3가지 (지시 이행 · JSON 구조화 · Tool Calling)
 

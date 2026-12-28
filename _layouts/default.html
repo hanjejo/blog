@@ -28,7 +28,7 @@
               {% endfor %}
             </ul>
             {% if page.updated %}
-            <time class="post-meta-updated" datetime="{{ page.updated | replace: ' ', 'T' }}">업데이트 {{ page.updated | escape }}</time>
+            <time class="post-meta-updated" datetime="{{ page.updated | replace: ' ', 'T' }}" title="최종 업데이트">{{ page.updated | escape }}</time>
             {% endif %}
           </div>
           <div class="reader-mode-toggle" role="group" aria-label="읽기 방식 전환" data-reader-mode-toggle>

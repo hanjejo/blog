@@ -91,7 +91,7 @@ description: AI 에이전트, RAG, 온톨로지 등 기술 주제를 정리하�
           {% endfor %}
         </ul>
         {% if post.updated %}
-        <time class="post-card-updated" datetime="{{ post.updated | replace: ' ', 'T' }}">업데이트 {{ post.updated | escape }}</time>
+        <time class="post-card-updated" datetime="{{ post.updated | replace: ' ', 'T' }}" title="최종 업데이트">{{ post.updated | escape }}</time>
         {% endif %}
       </div>
     </li>

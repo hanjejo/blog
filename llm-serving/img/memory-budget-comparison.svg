@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="760" height="336" role="img" aria-label="24GB VRAM GPU와 64GB Apple Silicon 통합 메모리에서 모델 가중치와 컨텍스트×동시성 KV Cache의 실전 메모리 예산 비교">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="760" height="336" role="img" aria-label="24GB VRAM GPU와 128GB Apple Silicon 통합 메모리에서 모델 가중치와 컨텍스트×동시성 KV Cache의 실전 메모리 예산 비교">
   <style>
     .bg { fill: #ffffff; stroke: #d0d7de; }
     .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
@@ -41,81 +41,83 @@
   <rect class="bg" x="1" y="1" width="858" height="378" rx="14"/>
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif">
-    <text class="h-title" x="430" y="30" text-anchor="middle">컨텍스트 크기 × 동시성에 따른 로컬 메모리 예산과 위험 경계</text>
+    <text class="h-title" x="430" y="30" text-anchor="middle">컨텍스트 크기 × 동시성에 따른 로컬 메모리 예산과 위험 경계 (FP8/Q8 KV 기준)</text>
 
-    <!-- Band 1: 24GB VRAM GPU (bar x=224..704 => 480px = 24GB, 1GB = 20px) -->
+    <!-- Band 1: 24GB VRAM GPU (bar x=230..710 => 480px = 24GB, 1GB = 20px) -->
     <rect class="panel" x="22" y="46" width="816" height="136" rx="12"/>
-    <text class="h-title" x="40" y="70">전용 GPU · 24GB VRAM (예: RTX 4090)</text>
-    <text class="lbl-red" x="704" y="70" text-anchor="end">24GB 하드 한계 (초과 시 OOM · 오프로딩)</text>
+    <text class="h-title" x="40" y="70">전용 GPU · 24GB VRAM (예: RTX 4090 — 단기·소형 작업 한계)</text>
+    <text class="lbl-red" x="710" y="70" text-anchor="end">24GB 하드 한계 (초과 시 OOM)</text>
 
-    <!-- Row 1A: 14B Q4 + 8K x 1 => 9 + 1.0 + 1.5 = 11.5GB (230px) -->
-    <text class="title" x="40" y="98">14B Q4 · 8K × 동시 1</text>
-    <text class="sub" x="40" y="113">합계 ~11.5 GB</text>
-    <rect class="track" x="224" y="84" width="480" height="32" rx="6"/>
-    <rect class="bar-weight" x="224" y="84" width="180" height="32" rx="5"/>
-    <text class="bar-txt" x="314" y="100" text-anchor="middle" dominant-baseline="central">가중치 9GB</text>
-    <rect class="bar-kv" x="404" y="84" width="22" height="32" rx="3"/>
-    <rect class="bar-buf" x="426" y="84" width="28" height="32" rx="4"/>
-    <text class="lbl-green" x="720" y="104">여유 (48%)</text>
+    <!-- Row 1A: 14B Q4 + 32K x 1 => 9 + 1.5 + 1.5 = 12GB (240px) -->
+    <text class="title" x="40" y="98">14B Q4 · 32K × 동시 1</text>
+    <text class="sub" x="40" y="113">합계 ~12.0 GB</text>
+    <rect class="track" x="230" y="84" width="480" height="32" rx="6"/>
+    <rect class="bar-weight" x="230" y="84" width="180" height="32" rx="5"/>
+    <text class="bar-txt" x="320" y="100" text-anchor="middle" dominant-baseline="central">가중치 9GB</text>
+    <rect class="bar-kv" x="410" y="84" width="30" height="32" rx="3"/>
+    <rect class="bar-buf" x="440" y="84" width="30" height="32" rx="4"/>
+    <text class="lbl-green" x="726" y="104">여유 (50%)</text>
 
-    <!-- Row 1B: 32B Q4 + 32K x 2 => 19 + 5 + 2 = 26GB (520px => 40px past 704!) -->
-    <text class="title" x="40" y="148">32B Q4 · 32K × 동시 2</text>
-    <text class="lbl-red" x="40" y="163">합계 ~26.0 GB</text>
-    <rect class="track" x="224" y="134" width="480" height="32" rx="6"/>
-    <rect class="bar-weight" x="224" y="134" width="380" height="32" rx="5"/>
-    <text class="bar-txt" x="414" y="150" text-anchor="middle" dominant-baseline="central">가중치 19GB</text>
-    <rect class="bar-kv" x="604" y="134" width="100" height="32" rx="3"/>
-    <text class="bar-txt" x="654" y="150" text-anchor="middle" dominant-baseline="central">KV 5GB</text>
-    <rect class="bar-over" x="704" y="134" width="44" height="32" rx="4"/>
-    <text class="lbl-red" x="756" y="154">초과 OOM!</text>
+    <!-- Row 1B: 32B Q4 + 64K x 1 => 19 + 4 + 2 = 25GB (500px => 20px past 710) -->
+    <text class="title" x="40" y="148">32B Q4 · 64K × 동시 1</text>
+    <text class="lbl-red" x="40" y="163">합계 ~25.0 GB</text>
+    <rect class="track" x="230" y="134" width="480" height="32" rx="6"/>
+    <rect class="bar-weight" x="230" y="134" width="380" height="32" rx="5"/>
+    <text class="bar-txt" x="420" y="150" text-anchor="middle" dominant-baseline="central">가중치 19GB</text>
+    <rect class="bar-kv" x="610" y="134" width="80" height="32" rx="3"/>
+    <text class="bar-txt" x="650" y="150" text-anchor="middle" dominant-baseline="central">KV 4GB</text>
+    <rect class="bar-over" x="690" y="134" width="46" height="32" rx="4"/>
+    <text class="lbl-red" x="746" y="154">초과 OOM!</text>
 
     <!-- 24GB Hard Wall -->
-    <line class="wall-red" x1="704" y1="76" x2="704" y2="174"/>
+    <line class="wall-red" x1="710" y1="76" x2="710" y2="174"/>
 
-    <!-- Band 2: 64GB Unified Memory (bar x=224..704 => 480px = 64GB, 1GB = 7.5px; 75% safe line = 48GB = 360px => x=584) -->
+    <!-- Band 2: 128GB Unified Memory (bar x=230..710 => 480px = 128GB, 1GB = 3.75px; 75% safe line = 96GB = 360px => x=590) -->
     <rect class="panel" x="22" y="196" width="816" height="136" rx="12"/>
-    <text class="h-title" x="40" y="220">Apple Silicon · 64GB 통합 메모리 (OS · IDE 상주 ~16GB 포함)</text>
-    <text class="lbl-amber" x="584" y="220" text-anchor="middle">안전선 ~75% (48GB)</text>
+    <text class="h-title" x="40" y="220">Apple Silicon · 128GB 통합 메모리 (272K 에이전트 기준 · OS ~20GB 포함)</text>
+    <text class="lbl-amber" x="590" y="220" text-anchor="middle">안전선 ~75% (96GB)</text>
 
-    <!-- Row 2A: OS 16GB(120) + 32B Q4 19GB(142.5) + KV 10GB(75) + Buf 3GB(22.5) = 48GB (360px => x=584) -->
-    <text class="title" x="40" y="248">32B Q4 · 32K × 동시 4</text>
-    <text class="sub" x="40" y="263">LLM ~32GB + OS 16GB</text>
-    <rect class="track" x="224" y="234" width="480" height="32" rx="6"/>
-    <rect class="bar-os" x="224" y="234" width="120" height="32" rx="5"/>
-    <text class="bar-txt" x="284" y="250" text-anchor="middle" dominant-baseline="central">OS 16GB</text>
-    <rect class="bar-weight" x="344" y="234" width="142" height="32" rx="3"/>
-    <text class="bar-txt" x="415" y="250" text-anchor="middle" dominant-baseline="central">가중치 19GB</text>
-    <rect class="bar-kv" x="486" y="234" width="75" height="32" rx="3"/>
-    <text class="bar-txt" x="523" y="250" text-anchor="middle" dominant-baseline="central">KV 10GB</text>
-    <rect class="bar-buf" x="561" y="234" width="23" height="32" rx="3"/>
-    <text class="lbl-green" x="720" y="254">안정권 (75%)</text>
+    <!-- Row 2A: OS 20GB(75) + 32B Q4 19GB(71) + 272K x 2 KV 28GB(105) + Buf 4GB(15) = 71GB (266px => x=496) -->
+    <text class="title" x="40" y="248">32B Q4 · 272K × 동시 2</text>
+    <text class="sub" x="40" y="263">LLM ~51GB + OS 20GB</text>
+    <rect class="track" x="230" y="234" width="480" height="32" rx="6"/>
+    <rect class="bar-os" x="230" y="234" width="75" height="32" rx="5"/>
+    <text class="bar-txt" x="267" y="250" text-anchor="middle" dominant-baseline="central">OS 20G</text>
+    <rect class="bar-weight" x="305" y="234" width="72" height="32" rx="3"/>
+    <text class="bar-txt" x="341" y="250" text-anchor="middle" dominant-baseline="central">가중치 19G</text>
+    <rect class="bar-kv" x="377" y="234" width="105" height="32" rx="3"/>
+    <text class="bar-txt" x="429" y="250" text-anchor="middle" dominant-baseline="central">KV 28GB</text>
+    <rect class="bar-buf" x="482" y="234" width="16" height="32" rx="3"/>
+    <text class="lbl-green" x="726" y="254">안정권 (55%)</text>
 
-    <!-- Row 2B: OS 16GB(120) + 70B Q4 40GB(300) + KV 8GB(60) + Buf 3GB(22.5) = 67GB -> pushes past 75% into swap! -->
-    <text class="title" x="40" y="298">70B Q4 · 32K × 동시 2</text>
-    <text class="lbl-red" x="40" y="313">LLM ~51GB + OS 16GB</text>
-    <rect class="track" x="224" y="284" width="480" height="32" rx="6"/>
-    <rect class="bar-os" x="224" y="284" width="120" height="32" rx="5"/>
-    <text class="bar-txt" x="284" y="300" text-anchor="middle" dominant-baseline="central">OS 16GB</text>
-    <rect class="bar-weight" x="344" y="284" width="300" height="32" rx="3"/>
-    <text class="bar-txt" x="494" y="300" text-anchor="middle" dominant-baseline="central">가중치 40GB</text>
-    <rect class="bar-over" x="644" y="284" width="68" height="32" rx="4"/>
-    <text class="lbl-red" x="678" y="300" text-anchor="middle" dominant-baseline="central">KV+버퍼</text>
-    <text class="lbl-red" x="720" y="304">SSD 스왑!</text>
+    <!-- Row 2B: OS 20GB(75) + 70B Q4 40GB(150) + 272K x 3 KV 51GB(191) + Buf 5GB(19) = 116GB (435px => x=665, past 590!) -->
+    <text class="title" x="40" y="298">70B Q4 · 272K × 동시 3</text>
+    <text class="lbl-red" x="40" y="313">LLM ~96GB + OS 20GB</text>
+    <rect class="track" x="230" y="284" width="480" height="32" rx="6"/>
+    <rect class="bar-os" x="230" y="284" width="75" height="32" rx="5"/>
+    <text class="bar-txt" x="267" y="300" text-anchor="middle" dominant-baseline="central">OS 20G</text>
+    <rect class="bar-weight" x="305" y="284" width="150" height="32" rx="3"/>
+    <text class="bar-txt" x="380" y="300" text-anchor="middle" dominant-baseline="central">가중치 40GB</text>
+    <rect class="bar-kv" x="455" y="284" width="135" height="32" rx="3"/>
+    <text class="bar-txt" x="522" y="300" text-anchor="middle" dominant-baseline="central">KV (안전선 내)</text>
+    <rect class="bar-over" x="590" y="284" width="75" height="32" rx="4"/>
+    <text class="lbl-red" x="627" y="300" text-anchor="middle" dominant-baseline="central">초과분</text>
+    <text class="lbl-red" x="726" y="304">스왑 위험!</text>
 
-    <!-- 75% Safe Line & 64GB Max Line -->
-    <line class="wall-amber" x1="584" y1="226" x2="584" y2="324"/>
-    <line class="wall-red" x1="704" y1="226" x2="704" y2="324"/>
+    <!-- 75% Safe Line & 128GB Max Line -->
+    <line class="wall-amber" x1="590" y1="226" x2="590" y2="324"/>
+    <line class="wall-red" x1="710" y1="226" x2="710" y2="324"/>
 
     <!-- Legend -->
-    <rect class="bar-os" x="150" y="348" width="14" height="12" rx="3"/>
-    <text class="sub" x="170" y="358">OS · 상주 앱</text>
-    <rect class="bar-weight" x="266" y="348" width="14" height="12" rx="3"/>
-    <text class="sub" x="286" y="358">모델 가중치</text>
-    <rect class="bar-kv" x="378" y="348" width="14" height="12" rx="3"/>
-    <text class="sub" x="398" y="358">KV Cache (컨텍스트×동시성)</text>
-    <rect class="bar-buf" x="568" y="348" width="14" height="12" rx="3"/>
-    <text class="sub" x="588" y="358">버퍼</text>
-    <rect class="bar-over" x="634" y="348" width="14" height="12" rx="3"/>
-    <text class="lbl-red" x="654" y="358">경계 초과 (OOM·스왑)</text>
+    <rect class="bar-os" x="148" y="348" width="14" height="12" rx="3"/>
+    <text class="sub" x="168" y="358">OS · 상주 앱</text>
+    <rect class="bar-weight" x="264" y="348" width="14" height="12" rx="3"/>
+    <text class="sub" x="284" y="358">모델 가중치</text>
+    <rect class="bar-kv" x="376" y="348" width="14" height="12" rx="3"/>
+    <text class="sub" x="396" y="358">KV Cache (컨텍스트×동시성)</text>
+    <rect class="bar-buf" x="566" y="348" width="14" height="12" rx="3"/>
+    <text class="sub" x="586" y="358">버퍼</text>
+    <rect class="bar-over" x="632" y="348" width="14" height="12" rx="3"/>
+    <text class="lbl-red" x="652" y="358">경계 초과 (OOM·스왑)</text>
   </g>
 </svg>

@@ -6,7 +6,7 @@
 - **AI 에이전트**
   - [AI 에이전트 정리](ai-agent/ai-agent.md)
 - **LLM 서빙**
-  - [로컬 LLM 서빙 성능 평가 기준 정리](llm-serving/performance-evaluation.md)
+  - [로컬 LLM 서빙 성능 평가: TTFT·프리필·디코드·컨텍스트·동시성](llm-serving/performance-evaluation.md)
 - **온톨로지**
   - [온톨로지 기초 정리: 개념·구성·표현·동작·운영](ontology/basics.md)
   - [온톨로지 서비스 비교: Databricks 유니티 온톨로지 vs NVIDIA 오토 온톨로지](ontology/comparison.md)

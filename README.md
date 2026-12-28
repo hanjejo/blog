@@ -20,3 +20,5 @@
   - [실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기](eda/eda.md)
 - **아키텍처**
   - [의존성과 경계 설계: DI·헥사고날·클린 아키텍처](architecture/di-hexagonal-clean.md)
+- **테스트**
+  - [AI 코딩 시대의 테스트 전략: 비결정적 코드를 결정적으로 검증하기](testing/overview.md)

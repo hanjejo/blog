@@ -460,7 +460,8 @@ describe('블로그 포스트 Front Matter 메타데이터', () => {
       'ontology/basics.md',
       'ontology/comparison.md',
       'rag/basics.md',
-      'rag/applied.md'
+      'rag/applied.md',
+      'testing/overview.md'
     ];
 
     // Act & Assert: 각 파일 상단의 Front Matter에 필수 필드가 존재하는지 검증한다.

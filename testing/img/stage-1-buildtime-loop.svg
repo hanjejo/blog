@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="1관문 빌드타임과 저장 시점: 코드 실행 전 타입·린트·폴더 경계 규칙으로 1초 안에 차단하고 같은 에이전트 턴에서 수정하는 흐름">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .step-active { fill: #ddf4ff; stroke: #0969da; stroke-width: 2; }
+    .step-next { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.1; }
+    .step-txt-active { fill: #0969da; font-weight: 700; font-size: 11px; }
+    .step-txt-next { fill: #8c959f; font-weight: 600; font-size: 11px; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.4; }
+    .node-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .node-white { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12.5px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 12px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .code { fill: #cf222e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+    .label { fill: #57606a; font-size: 11.5px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.6; fill: none; }
+    .line-red { stroke: #cf222e; stroke-width: 1.6; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .step-active { fill: #0c2d6b; stroke: #4493f8; }
+      .step-next { fill: #151b23; stroke: #30363d; }
+      .step-txt-active { fill: #58a6ff; }
+      .step-txt-next { fill: #6e7681; }
+      .panel { fill: #151b23; stroke: #3d444d; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-red { fill: #3c1618; stroke: #f85149; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-white { fill: #0d1117; stroke: #8b949e; }
+      .h-blue { fill: #58a6ff; }
+      .h-red { fill: #ff7b72; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .code { fill: #ff7b72; }
+      .label { fill: #9198a1; }
+      .line-blue { stroke: #4493f8; }
+      .line-red { stroke: #f85149; }
+      .line-green { stroke: #3fb950; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-red path { fill: #f85149; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Stepper Bar (Stage 1 Active) -->
+    <rect class="step-active" x="24" y="14" width="124" height="30" rx="15"/>
+    <text class="step-txt-active" x="86" y="29" dominant-baseline="central">★ 1. 빌드 · 저장</text>
+    <rect class="step-next" x="160" y="14" width="126" height="30" rx="15"/>
+    <text class="step-txt-next" x="223" y="29" dominant-baseline="central">2. 커밋 · 푸시 전</text>
+    <rect class="step-next" x="298" y="14" width="128" height="30" rx="15"/>
+    <text class="step-txt-next" x="362" y="29" dominant-baseline="central">3. PR 생성 · 리뷰</text>
+    <rect class="step-next" x="438" y="14" width="128" height="30" rx="15"/>
+    <text class="step-txt-next" x="502" y="29" dominant-baseline="central">4. 머지 · 스테이징</text>
+    <rect class="step-next" x="578" y="14" width="122" height="30" rx="15"/>
+    <text class="step-txt-next" x="639" y="29" dominant-baseline="central">5. 배포 직후</text>
+    <rect class="step-next" x="712" y="14" width="124" height="30" rx="15"/>
+    <text class="step-txt-next" x="774" y="29" dominant-baseline="central">6. 주기적 배치</text>
+
+    <!-- Main Mechanism Area -->
+    <rect class="panel" x="24" y="56" width="812" height="262" rx="12"/>
+
+    <!-- Input: AI Agent edits file -->
+    <rect class="node-white" x="44" y="142" width="156" height="84" rx="10"/>
+    <text class="title" x="122" y="166" dominant-baseline="central">AI 에이전트 코드 저장</text>
+    <text class="sub" x="122" y="186" dominant-baseline="central">쿠폰 할인 로직 작성</text>
+    <text class="sub" x="122" y="204" dominant-baseline="central">(현재 세션 컨텍스트 유지)</text>
+
+    <!-- Center Gate: Static & Boundary Check -->
+    <rect class="node-blue" x="242" y="96" width="232" height="176" rx="11"/>
+    <text class="h-blue" x="358" y="120">1관문: 정적 · 아키텍처 검사 (&lt; 2초)</text>
+    <rect class="node-white" x="260" y="134" width="196" height="36" rx="7"/>
+    <text class="title" x="358" y="152" dominant-baseline="central">Strict 타입 검사 (tsc / mypy)</text>
+    <rect class="node-white" x="260" y="178" width="196" height="36" rx="7"/>
+    <text class="title" x="358" y="196" dominant-baseline="central">린터 + 폴더 경계 규칙</text>
+    <rect class="node-white" x="260" y="222" width="196" height="36" rx="7"/>
+    <text class="title" x="358" y="240" dominant-baseline="central">수정 파일 직결 단위 테스트</text>
+
+    <!-- Top Branch: Caught Immediately & Same-Turn Self-Fix -->
+    <rect class="node-red" x="524" y="76" width="292" height="104" rx="10"/>
+    <text class="h-red" x="670" y="98">즉시 차단되는 AI 실수 (실행 전 0.5초 컷)</text>
+    <text class="code" x="670" y="120">✗ coupon.getDiscountRate() // 존재하지 않는 메서드</text>
+    <text class="code" x="670" y="140">✗ domain/order.ts → infra/db 직접 import</text>
+    <text class="sub" x="670" y="164">→ 정확한 줄 번호와 규칙 위반 메시지를 에이전트에 즉시 반환</text>
+
+    <!-- Return loop from Red Box back to AI Agent -->
+    <path class="line-red" d="M 524,96 L 122,96 L 122,140" marker-end="url(#arrow-red)"/>
+    <text class="h-red" x="245" y="84">같은 턴 안에서 1초 자가 수정 (추가 탐색 0)</text>
+
+    <!-- Bottom Branch: Baton passed to Stage 2 -->
+    <rect class="node-green" x="524" y="198" width="292" height="96" rx="10"/>
+    <text class="h-green" x="670" y="220">통과 → 2관문(커밋 · 푸시 전)으로 바통 전달</text>
+    <text class="title" x="670" y="244">보장됨: 문법 · 타입 · 폴더 의존성 경계 정상</text>
+    <text class="sub" x="670" y="266">남은 빈틈: 컴파일은 되지만 할인 금액 계산이 틀렸거나</text>
+    <text class="sub" x="670" y="282">시크릿 키가 하드코딩된 문제는 2관문에서 잡는다</text>
+
+    <!-- Forward arrows -->
+    <line class="line-blue" x1="200" y1="184" x2="240" y2="184" marker-end="url(#arrow-blue)"/>
+    <path class="line-red" d="M 474,154 L 498,154 L 498,136 L 522,136" marker-end="url(#arrow-red)"/>
+    <path class="line-green" d="M 474,214 L 498,214 L 498,246 L 522,246" marker-end="url(#arrow-green)"/>
+
+    <text class="label" x="430" y="340">런타임에 터질 오류를 빌드타임으로 끌어올수록, 에이전트가 방금 연 파일 컨텍스트 안에서 가장 싸게 고친다</text>
+  </g>
+</svg>

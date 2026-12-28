@@ -1,6 +1,7 @@
 ---
 title: "온톨로지 서비스 비교: Databricks 유니티 온톨로지 vs NVIDIA 오토 온톨로지"
 description: Databricks Unity Ontology와 NVIDIA Auto Ontology의 아키텍처, 장단점, 도입 기준을 비교합니다.
+updated: "2026-12-27 23:25"
 tags:
   - 온톨로지
 ---

@@ -122,7 +122,7 @@ def heading_slugs(text: str) -> set[str]:
 
 
 def lint_front_matter(path: Path, text: str, base: Path = ROOT) -> list[str]:
-    # 포스트 마크다운 파일 상단의 YAML Front Matter 필수 필드(title, description, tags)를 검증한다.
+    # 포스트 마크다운 파일 상단의 YAML Front Matter 필수 필드(title, description, updated, tags)를 검증한다.
     errors: list[str] = []
     rel = path.relative_to(base)
     match = re.match(r"^---\n([\s\S]*?)\n---", text)
@@ -133,6 +133,8 @@ def lint_front_matter(path: Path, text: str, base: Path = ROOT) -> list[str]:
         errors.append(f"{rel}: Front Matter에 title이 누락되었습니다.")
     if not re.search(r"^description:\s*.+", fm, re.MULTILINE):
         errors.append(f"{rel}: Front Matter에 description이 누락되었습니다.")
+    if not re.search(r"""^updated:\s*["']?\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}["']?\s*$""", fm, re.MULTILINE):
+        errors.append(f'{rel}: Front Matter에 updated("YYYY-MM-DD HH:MM")가 누락되었거나 형식이 올바르지 않습니다.')
     if not re.search(r"^tags:\s*\n(?:\s*-\s*.+\n?)+", fm, re.MULTILINE):
         errors.append(f"{rel}: Front Matter에 tags 목록이 누락되었습니다.")
     return errors

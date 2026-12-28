@@ -1,6 +1,7 @@
 ---
 title: "DDD 전술 설계와 실무 적용: Entity·VO·Aggregate·Outbox·헥사고날"
 description: 바운디드 컨텍스트 내부를 구현하는 Entity, Value Object, Aggregate, 도메인 이벤트와 Outbox, 헥사고날 아키텍처, 그리고 실무 도입 기준을 코드 예시와 함께 정리합니다.
+updated: "2026-12-27 23:27"
 tags:
   - DDD
 ---

@@ -15,7 +15,7 @@
 5. **마무리**: 핵심 요약 및 다음 심화·비교 문서 링크
 
 ## 3. 문서 양식
-- 상단 YAML Front Matter에 `title`, `description`, `tags`를 반드시 포함한다.
+- 상단 YAML Front Matter에 `title`, `description`, `updated`(`"YYYY-MM-DD HH:MM"`), `tags`를 반드시 포함한다. 문서를 수정할 때도 `updated` 시각을 함께 갱신한다.
 - 본문 첫 줄에 H1(`# 제목`) 1개, 바로 아래에 kramdown 자동 목차(`## 목차` / `{: .no_toc }` / `* 목차` / `{:toc}`)를 둔다.
 - H2는 `1. ...`, `2. ...` 순차 번호를 붙이고 헤딩 계층을 건너뛰지 않는다.
 - 표 앞에는 빈 줄을 두고 컬럼 수를 맞춘다.

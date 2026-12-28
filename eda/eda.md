@@ -1,6 +1,7 @@
 ---
 title: "실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기"
 description: 언더엔지니어링과 오버엔지니어링 사이에서 2PC·Event Sourcing 없이 Outbox·Saga·경량 CQRS로 EDA의 실익을 취하는 설계 기준을 정리합니다.
+updated: "2026-12-27 23:35"
 tags:
   - EDA
 ---

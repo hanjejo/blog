@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="760" height="362" role="img" aria-label="일반 자기회귀 디코딩, Speculative Decoding과 MTP, DFlash Block Diffusion 병렬 드래프팅의 토큰 생성 및 검증 흐름 비교">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .row-gray { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.2; }
+    .row-blue { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.3; }
+    .row-green { fill: #f6f8fa; stroke: #1a7f37; stroke-width: 1.3; }
+    .tok-base { fill: #ffffff; stroke: #57606a; stroke-width: 1.1; }
+    .tok-draft { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.1; }
+    .tok-diff { fill: #f5f0ff; stroke: #8250df; stroke-width: 1.2; }
+    .tok-verify { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .tok-ok { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .lbl-gray { fill: #1f2328; font-weight: 700; font-size: 12px; }
+    .lbl-blue { fill: #0969da; font-weight: 700; font-size: 12px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .lbl-amber { fill: #9a6700; font-weight: 700; font-size: 10.5px; }
+    .lbl-purple { fill: #8250df; font-weight: 700; font-size: 10.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .line-gray { stroke: #57606a; stroke-width: 1.3; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.4; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.4; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .row-gray { fill: #151b23; stroke: #6e7681; }
+      .row-blue { fill: #101722; stroke: #4493f8; }
+      .row-green { fill: #0f1c15; stroke: #3fb950; }
+      .tok-base { fill: #0d1117; stroke: #8b949e; }
+      .tok-draft { fill: #2b2108; stroke: #d29922; }
+      .tok-diff { fill: #1e1633; stroke: #a371f7; }
+      .tok-verify { fill: #0c2d6b; stroke: #4493f8; }
+      .tok-ok { fill: #12261e; stroke: #3fb950; }
+      .h-title { fill: #e6edf3; }
+      .lbl-gray { fill: #e6edf3; }
+      .lbl-blue { fill: #58a6ff; }
+      .lbl-green { fill: #3fb950; }
+      .lbl-amber { fill: #e3b341; }
+      .lbl-purple { fill: #bc8cff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .line-gray { stroke: #8b949e; }
+      .line-blue { stroke: #4493f8; }
+      .line-green { stroke: #3fb950; }
+      #arrow-gray path { fill: #8b949e; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="408" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-title" x="430" y="30">디코드 대역폭 병목 우회 진화: 자기회귀 → Speculative · MTP → DFlash</text>
+
+    <!-- Row 1: Standard Autoregressive -->
+    <rect class="row-gray" x="22" y="48" width="816" height="102" rx="11"/>
+    <text class="lbl-gray" x="122" y="84">1. 일반 자기회귀</text>
+    <text class="sub" x="122" y="103">Autoregressive</text>
+    <text class="sub" x="122" y="122">가중치 4회 읽기 = 4토큰</text>
+
+    <rect class="tok-base" x="236" y="68" width="96" height="42" rx="7"/>
+    <text class="title" x="284" y="85" dominant-baseline="central">Pass 1</text>
+    <text class="sub" x="284" y="100" dominant-baseline="central">토큰 t1 생성</text>
+    <line class="line-gray" x1="332" y1="89" x2="362" y2="89" marker-end="url(#arrow-gray)"/>
+
+    <rect class="tok-base" x="366" y="68" width="96" height="42" rx="7"/>
+    <text class="title" x="414" y="85" dominant-baseline="central">Pass 2</text>
+    <text class="sub" x="414" y="100" dominant-baseline="central">토큰 t2 생성</text>
+    <line class="line-gray" x1="462" y1="89" x2="492" y2="89" marker-end="url(#arrow-gray)"/>
+
+    <rect class="tok-base" x="496" y="68" width="96" height="42" rx="7"/>
+    <text class="title" x="544" y="85" dominant-baseline="central">Pass 3</text>
+    <text class="sub" x="544" y="100" dominant-baseline="central">토큰 t3 생성</text>
+    <line class="line-gray" x1="592" y1="89" x2="622" y2="89" marker-end="url(#arrow-gray)"/>
+
+    <rect class="tok-base" x="626" y="68" width="96" height="42" rx="7"/>
+    <text class="title" x="674" y="85" dominant-baseline="central">Pass 4</text>
+    <text class="sub" x="674" y="100" dominant-baseline="central">토큰 t4 생성</text>
+
+    <text class="sub" x="480" y="134">매 토큰마다 타깃 모델 전체 활성 가중치를 다시 읽어야 하므로 연산기가 대기 상태에 머묾</text>
+
+    <!-- Row 2: Speculative Decoding / MTP -->
+    <rect class="row-blue" x="22" y="164" width="816" height="108" rx="11"/>
+    <text class="lbl-blue" x="122" y="200">2. Speculative · MTP</text>
+    <text class="sub" x="122" y="219">소형 모델 또는 내장 헤드</text>
+    <text class="sub" x="122" y="238">순차 초안 + 1회 병렬 검증</text>
+
+    <!-- Sequential Draft -->
+    <rect class="tok-draft" x="236" y="180" width="234" height="52" rx="8"/>
+    <text class="lbl-amber" x="353" y="198">경량 초안 생성 (순차 1토큰씩)</text>
+    <text class="title" x="353" y="218">t1 → t2 → t3 → t4 (MTP 헤드)</text>
+
+    <line class="line-blue" x1="470" y1="206" x2="500" y2="206" marker-end="url(#arrow-blue)"/>
+
+    <!-- Parallel Verify -->
+    <rect class="tok-verify" x="504" y="180" width="166" height="52" rx="8"/>
+    <text class="title" x="587" y="199" dominant-baseline="central">타깃 모델 1회 Pass</text>
+    <text class="sub" x="587" y="217" dominant-baseline="central">4개 후보 동시 검증</text>
+
+    <line class="line-blue" x1="670" y1="206" x2="696" y2="206" marker-end="url(#arrow-blue)"/>
+
+    <rect class="tok-ok" x="700" y="180" width="122" height="52" rx="8"/>
+    <text class="title" x="761" y="199" dominant-baseline="central">확정 출력</text>
+    <text class="sub" x="761" y="217" dominant-baseline="central">일치 구간 일괄 채택</text>
+
+    <text class="sub" x="528" y="255">타깃 모델 가중치 1회 읽기로 여러 토큰 확정 (단, 초안 생성 단계 자체는 여전히 순차 실행)</text>
+
+    <!-- Row 3: DFlash (Block Diffusion Parallel Drafting) -->
+    <rect class="row-green" x="22" y="286" width="816" height="108" rx="11"/>
+    <text class="lbl-green" x="122" y="322">3. DFlash</text>
+    <text class="sub" x="122" y="341">Block Diffusion 드래프터</text>
+    <text class="sub" x="122" y="360">블록 병렬 초안 + 1회 검증</text>
+
+    <!-- Parallel Block Diffusion Draft -->
+    <rect class="tok-diff" x="236" y="302" width="234" height="52" rx="8"/>
+    <text class="lbl-purple" x="353" y="320">Block Diffusion 병렬 초안 생성</text>
+    <text class="title" x="353" y="340">[t1, t2, t3, t4, ..., tB] 동시 예측</text>
+
+    <line class="line-green" x1="470" y1="328" x2="500" y2="328" marker-end="url(#arrow-green)"/>
+
+    <!-- Parallel Verify -->
+    <rect class="tok-verify" x="504" y="302" width="166" height="52" rx="8"/>
+    <text class="title" x="587" y="321" dominant-baseline="central">타깃 모델 1회 Pass</text>
+    <text class="sub" x="587" y="339" dominant-baseline="central">블록 전체 무손실 검증</text>
+
+    <line class="line-green" x1="670" y1="328" x2="696" y2="328" marker-end="url(#arrow-green)"/>
+
+    <rect class="tok-ok" x="700" y="302" width="122" height="52" rx="8"/>
+    <text class="title" x="761" y="321" dominant-baseline="central">고배율 채택</text>
+    <text class="sub" x="761" y="339" dominant-baseline="central">코드·반복 패턴 강점</text>
+
+    <text class="sub" x="528" y="377">초안 생성의 순차 의존성까지 Block Diffusion 병렬 예측으로 줄여 드래프팅 오버헤드 최소화 (출력 분포 무손실)</text>
+  </g>
+</svg>

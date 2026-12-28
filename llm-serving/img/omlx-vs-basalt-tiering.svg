@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="760" height="371" role="img" aria-label="Apple Silicon oMLX의 Unified Memory와 NVMe SSD 간 KV 캐시 티어링과 NVIDIA Blackwell Basalt의 VRAM, Host RAM, NVMe SSD 간 가중치 티어링 대조">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-blue { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.4; }
+    .panel-green { fill: #f6f8fa; stroke: #1a7f37; stroke-width: 1.4; }
+    .tier-top { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .tier-mid { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .tier-bot { fill: #eaeef2; stroke: #57606a; stroke-width: 1.2; }
+    .tier-bw { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .box-white { fill: #ffffff; stroke: #8c959f; stroke-width: 1.1; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .lbl-blue { fill: #0969da; font-weight: 700; font-size: 11px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 11px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.6; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-blue { fill: #101722; stroke: #4493f8; }
+      .panel-green { fill: #0f1c15; stroke: #3fb950; }
+      .tier-top { fill: #0c2d6b; stroke: #4493f8; }
+      .tier-mid { fill: #2b2108; stroke: #d29922; }
+      .tier-bot { fill: #212830; stroke: #8b949e; }
+      .tier-bw { fill: #12261e; stroke: #3fb950; }
+      .box-white { fill: #0d1117; stroke: #6e7681; }
+      .h-title { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .lbl-blue { fill: #58a6ff; }
+      .lbl-green { fill: #3fb950; }
+      .line-blue { stroke: #4493f8; }
+      .line-green { stroke: #3fb950; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="418" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-title" x="430" y="30">4기 하드웨어 특화 티어링 대조: oMLX (KV 캐시 티어링) vs Basalt (가중치 티어링)</text>
+
+    <!-- Left Panel: oMLX (Apple Silicon) -->
+    <rect class="panel-blue" x="22" y="48" width="398" height="350" rx="12"/>
+    <text class="h-blue" x="221" y="72">oMLX — Apple Silicon 축 (KV 캐시 티어링)</text>
+    <text class="sub" x="221" y="90">전제: 통합 메모리 용량 충분 · 긴 프리필(pp)과 다세션 KV 유지가 병목</text>
+
+    <!-- Tier 1: Unified Memory -->
+    <rect class="tier-top" x="44" y="106" width="354" height="72" rx="9"/>
+    <text class="title" x="221" y="128">Tier 1 · Unified Memory (64 ~ 512GB 공유 풀)</text>
+    <text class="sub" x="221" y="148">모델 가중치 전량 상주 (MLX 4-bit/8-bit) + 활성 세션 Hot KV 캐시</text>
+    <text class="sub" x="221" y="165">Continuous Batching · MTP · Splash/DFlash 연계</text>
+
+    <!-- Bidirectional arrow -->
+    <line class="line-blue" x1="221" y1="180" x2="221" y2="218" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+    <text class="lbl-blue" x="312" y="203">블록 단위 Prefix KV 페이징</text>
+
+    <!-- Tier 2: NVMe SSD -->
+    <rect class="tier-bot" x="44" y="222" width="354" height="58" rx="9"/>
+    <text class="title" x="221" y="244">Tier 2 · 내장 NVMe SSD (수 GB/s)</text>
+    <text class="sub" x="221" y="264">유휴 세션 · 장기 프로젝트 Prefix KV 블록 영속 보관</text>
+
+    <!-- Summary box -->
+    <rect class="box-white" x="44" y="294" width="354" height="88" rx="8"/>
+    <text class="title" x="221" y="314">핵심 목표: 코딩 에이전트 반복 TTFT 단축</text>
+    <text class="sub" x="221" y="334">• 가중치는 통합 메모리에 고정, 넘치는 KV만 SSD로 내림</text>
+    <text class="sub" x="221" y="352">• 100K+ 프롬프트를 재계산하는 대신 SSD에서 KV 로드</text>
+    <text class="sub" x="221" y="370">• OpenAI + Anthropic 듀얼 API로 IDE·CLI 에이전트 직결</text>
+
+    <!-- Right Panel: Basalt (NVIDIA Blackwell) -->
+    <rect class="panel-green" x="440" y="48" width="398" height="350" rx="12"/>
+    <text class="h-green" x="639" y="72">Basalt (구 Strata) — Blackwell 축 (가중치 티어링)</text>
+    <text class="sub" x="639" y="90">전제: 높은 GPU 연산력·NVFP4 지원 · 고정 VRAM 용량 초과가 병목</text>
+
+    <!-- Tier 1: VRAM -->
+    <rect class="tier-bw" x="462" y="106" width="354" height="56" rx="9"/>
+    <text class="title" x="639" y="126">Tier 1 · Blackwell VRAM (네이티브 NVFP4 · .basalt)</text>
+    <text class="sub" x="639" y="146">Attention · 공유 레이어 · Hot MoE 전문가 · KV · MTP 헤드 상주</text>
+
+    <line class="line-green" x1="639" y1="164" x2="639" y2="188" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+    <text class="lbl-green" x="734" y="180">PCIe 비동기 스트리밍</text>
+
+    <!-- Tier 2: Host RAM -->
+    <rect class="tier-mid" x="462" y="192" width="354" height="44" rx="9"/>
+    <text class="title" x="639" y="210">Tier 2 · Host RAM (Cold MoE 전문가 · Engram 테이블)</text>
+    <text class="sub" x="639" y="226">토큰 ID 기반 Engram 사전 프리페치 + 빈도 기반 전문가 캐시</text>
+
+    <line class="line-green" x1="639" y1="238" x2="639" y2="258" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+
+    <!-- Tier 3: NVMe SSD -->
+    <rect class="tier-bot" x="462" y="262" width="354" height="36" rx="8"/>
+    <text class="title" x="639" y="280" dominant-baseline="central">Tier 3 · NVMe SSD (잔여 전문가 · Engram 원천)</text>
+
+    <!-- Summary box -->
+    <rect class="box-white" x="462" y="308" width="354" height="74" rx="8"/>
+    <text class="title" x="639" y="326">핵심 목표: 단일·소형 Blackwell에서 초대형 MoE 구동</text>
+    <text class="sub" x="639" y="345">• 구세대 GPU 호환을 버리고 NVFP4 커널·.basalt 포맷에 집중</text>
+    <text class="sub" x="639" y="363">• 가중치 티어링 + Engram 프리페치 + MTP로 I/O 지연 상쇄</text>
+  </g>
+</svg>

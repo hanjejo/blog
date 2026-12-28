@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="760" height="389" role="img" aria-label="하드웨어 환경과 주요 병목에 따른 로컬 LLM 추론 엔진 선택 흐름도">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .start { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .branch { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.2; }
+    .cond { fill: #ffffff; stroke: #8c959f; stroke-width: 1.1; }
+    .rec-blue { fill: #f0f7ff; stroke: #0969da; stroke-width: 1.4; }
+    .rec-green { fill: #f0fbf3; stroke: #1a7f37; stroke-width: 1.4; }
+    .rec-amber { fill: #fffbeb; stroke: #9a6700; stroke-width: 1.4; }
+    .rec-purple { fill: #f8f5ff; stroke: #8250df; stroke-width: 1.4; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 700; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .lbl-blue { fill: #0969da; font-weight: 700; font-size: 12px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .lbl-amber { fill: #9a6700; font-weight: 700; font-size: 12px; }
+    .lbl-purple { fill: #8250df; font-weight: 700; font-size: 12px; }
+    .line-gray { stroke: #57606a; stroke-width: 1.4; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.4; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .start { fill: #0c2d6b; stroke: #4493f8; }
+      .branch { fill: #151b23; stroke: #8b949e; }
+      .cond { fill: #0d1117; stroke: #6e7681; }
+      .rec-blue { fill: #0d1d36; stroke: #4493f8; }
+      .rec-green { fill: #0f2419; stroke: #3fb950; }
+      .rec-amber { fill: #241c09; stroke: #d29922; }
+      .rec-purple { fill: #1e1633; stroke: #a371f7; }
+      .h-title { fill: #e6edf3; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .lbl-blue { fill: #58a6ff; }
+      .lbl-green { fill: #3fb950; }
+      .lbl-amber { fill: #e3b341; }
+      .lbl-purple { fill: #bc8cff; }
+      .line-gray { stroke: #8b949e; }
+      .line-blue { stroke: #4493f8; }
+      #arrow-gray path { fill: #8b949e; }
+      #arrow-blue path { fill: #4493f8; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="438" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-title" x="430" y="30">하드웨어 환경과 워크로드 병목에 따른 로컬 LLM 엔진 선택 흐름도</text>
+
+    <!-- Root Question -->
+    <rect class="start" x="250" y="48" width="360" height="44" rx="10"/>
+    <text class="title" x="430" y="66" dominant-baseline="central">1차 분기: 어떤 하드웨어와 트래픽 구조인가?</text>
+    <text class="sub" x="430" y="82" dominant-baseline="central">장비 메모리 구조 · GPU 세대 · 동시 사용자 수 확인</text>
+
+    <!-- Distribution bus -->
+    <line class="line-blue" x1="430" y1="92" x2="430" y2="114"/>
+    <line class="line-blue" x1="120" y1="114" x2="740" y2="114"/>
+    <line class="line-blue" x1="120" y1="114" x2="120" y2="134" marker-end="url(#arrow-blue)"/>
+    <line class="line-blue" x1="326" y1="114" x2="326" y2="134" marker-end="url(#arrow-blue)"/>
+    <line class="line-blue" x1="534" y1="114" x2="534" y2="134" marker-end="url(#arrow-blue)"/>
+    <line class="line-blue" x1="740" y1="114" x2="740" y2="134" marker-end="url(#arrow-blue)"/>
+
+    <!-- Branch 1: Apple Silicon -->
+    <rect class="branch" x="24" y="138" width="192" height="52" rx="9"/>
+    <text class="title" x="120" y="158" dominant-baseline="central">Apple Silicon Mac</text>
+    <text class="sub" x="120" y="176" dominant-baseline="central">Unified Memory (32~512GB)</text>
+
+    <line class="line-gray" x1="120" y1="190" x2="120" y2="212" marker-end="url(#arrow-gray)"/>
+    <rect class="cond" x="24" y="216" width="192" height="48" rx="8"/>
+    <text class="sub" x="120" y="233" dominant-baseline="central">단독 CLI/실험 vs</text>
+    <text class="sub" x="120" y="250" dominant-baseline="central">장문 코딩 에이전트·다세션</text>
+
+    <line class="line-gray" x1="120" y1="264" x2="120" y2="286" marker-end="url(#arrow-gray)"/>
+    <rect class="rec-blue" x="24" y="290" width="192" height="128" rx="10"/>
+    <text class="lbl-blue" x="120" y="314">MLX · oMLX</text>
+    <text class="sub" x="120" y="335">• 단순 실행: mlx-lm</text>
+    <text class="sub" x="120" y="354">• 코딩 에이전트: oMLX</text>
+    <text class="sub" x="120" y="373">  (SSD KV 티어링·배칭)</text>
+    <text class="sub" x="120" y="395">• OpenAI+Anthropic API</text>
+
+    <!-- Branch 2: NVIDIA Blackwell -->
+    <rect class="branch" x="230" y="138" width="192" height="52" rx="9"/>
+    <text class="title" x="326" y="158" dominant-baseline="central">NVIDIA Blackwell</text>
+    <text class="sub" x="326" y="176" dominant-baseline="central">RTX 50 · PRO 6000 · Spark</text>
+
+    <line class="line-gray" x1="326" y1="190" x2="326" y2="212" marker-end="url(#arrow-gray)"/>
+    <rect class="cond" x="230" y="216" width="192" height="48" rx="8"/>
+    <text class="sub" x="326" y="233" dominant-baseline="central">VRAM 초과 대형 MoE·Engram</text>
+    <text class="sub" x="326" y="250" dominant-baseline="central">단일/소형 워크스테이션 구동</text>
+
+    <line class="line-gray" x1="326" y1="264" x2="326" y2="286" marker-end="url(#arrow-gray)"/>
+    <rect class="rec-green" x="230" y="290" width="192" height="128" rx="10"/>
+    <text class="lbl-green" x="326" y="314">Basalt (단독·대형)</text>
+    <text class="sub" x="326" y="335">• 네이티브 NVFP4 · .basalt</text>
+    <text class="sub" x="326" y="354">• VRAM↔RAM↔SSD 티어링</text>
+    <text class="sub" x="326" y="373">• MTP 디코드 가속</text>
+    <text class="sub" x="326" y="395">(VRAM 충분·다중 시 vLLM)</text>
+
+    <!-- Branch 3: Older NVIDIA / CPU / Mixed -->
+    <rect class="branch" x="438" y="138" width="192" height="52" rx="9"/>
+    <text class="title" x="534" y="158" dominant-baseline="central">구세대 GPU · CPU · 혼합</text>
+    <text class="sub" x="534" y="176" dominant-baseline="central">RTX 30/40 · 노트북 · 이종 OS</text>
+
+    <line class="line-gray" x1="534" y1="190" x2="534" y2="212" marker-end="url(#arrow-gray)"/>
+    <rect class="cond" x="438" y="216" width="192" height="48" rx="8"/>
+    <text class="sub" x="534" y="233" dominant-baseline="central">빠른 설치·모델 관리 vs</text>
+    <text class="sub" x="534" y="250" dominant-baseline="central">세밀한 GGUF·레이어 제어</text>
+
+    <line class="line-gray" x1="534" y1="264" x2="534" y2="286" marker-end="url(#arrow-gray)"/>
+    <rect class="rec-amber" x="438" y="290" width="192" height="128" rx="10"/>
+    <text class="lbl-amber" x="534" y="314">llama.cpp · Ollama</text>
+    <text class="sub" x="534" y="335">• 즉시 시작: Ollama</text>
+    <text class="sub" x="534" y="354">• 성능·옵션 제어: llama-server</text>
+    <text class="sub" x="534" y="373">• CPU+GPU 부분 오프로딩</text>
+    <text class="sub" x="534" y="395">• 폭넓은 GGUF 생태계</text>
+
+    <!-- Branch 4: Multi-User Server -->
+    <rect class="branch" x="644" y="138" width="192" height="52" rx="9"/>
+    <text class="title" x="740" y="158" dominant-baseline="central">사내 다중 서빙 서버</text>
+    <text class="sub" x="740" y="176" dominant-baseline="central">멀티 GPU · 고동시성 API</text>
+
+    <line class="line-gray" x1="740" y1="190" x2="740" y2="212" marker-end="url(#arrow-gray)"/>
+    <rect class="cond" x="644" y="216" width="192" height="48" rx="8"/>
+    <text class="sub" x="740" y="233" dominant-baseline="central">범용 모델·운영 생태계 vs</text>
+    <text class="sub" x="740" y="250" dominant-baseline="central">공통 접두사·구조화 출력 집중</text>
+
+    <line class="line-gray" x1="740" y1="264" x2="740" y2="286" marker-end="url(#arrow-gray)"/>
+    <rect class="rec-purple" x="644" y="290" width="192" height="128" rx="10"/>
+    <text class="lbl-purple" x="740" y="314">vLLM · SGLang</text>
+    <text class="sub" x="740" y="335">• 표준 다중 서빙: vLLM</text>
+    <text class="sub" x="740" y="354">• 에이전트·Prefix 집중: SGLang</text>
+    <text class="sub" x="740" y="373">• Paged / RadixAttention</text>
+    <text class="sub" x="740" y="395">• TP/DP 멀티 GPU 확장</text>
+  </g>
+</svg>

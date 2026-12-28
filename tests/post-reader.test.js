@@ -117,8 +117,9 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
   const h2Third = createFakeElement('h2', { id: 'sec-3' }, '3. 운영');
   const pThird = createFakeElement('p', {}, '세 번째 본문');
   const stepFooter = createFakeElement('nav', { 'data-step-footer': '' });
+  const relatedPosts = createFakeElement('section', { 'data-related-posts': '' });
 
-  [h1, tocH2, tocUl, h2First, pFirst, h2Second, h3SecondSub, pSecond, h2Third, pThird, stepFooter].forEach((el) => {
+  [h1, tocH2, tocUl, h2First, pFirst, h2Second, h3SecondSub, pSecond, h2Third, pThird, stepFooter, relatedPosts].forEach((el) => {
     mainEl.appendChild(el);
   });
 
@@ -207,6 +208,7 @@ function createFakeReaderFixture(initialSearch = '', supportsUntilFound = true) 
     stepListEl,
     stepProgressEl,
     stepFooter,
+    relatedPosts,
     prevBtn,
     nextBtn,
     tocListEl,
@@ -278,7 +280,7 @@ describe('initPostReader DOM 컨트롤러', () => {
     fixture.modeToggle.dispatchEvent('click', { target: fixture.stepBtn });
     fixture.nextBtn.dispatchEvent('click', {});
 
-    // Assert: 2번째 단계만 표시되고, stepFooter는 마지막 섹션에 묶이지 않고 유지된다.
+    // Assert: 2번째 단계만 표시되고, stepFooter와 relatedPosts는 마지막 섹션에 묶이지 않고 유지된다.
     const sections = fixture.mainEl.children.filter((el) => el.getAttribute('data-step-section') !== null);
     assert.equal(controller.getMode(), MODE_STEP);
     assert.equal(controller.getStepIndex(), 1);
@@ -287,6 +289,7 @@ describe('initPostReader DOM 컨트롤러', () => {
     assert.equal(sections[1].getAttribute('hidden'), null);
     assert.equal(sections[2].getAttribute('hidden'), 'until-found');
     assert.equal(fixture.stepFooter.hidden, false);
+    assert.equal(fixture.relatedPosts.parentNode, fixture.mainEl);
     assert.equal(fixture.stepProgressEl.textContent, '2 / 3 단계');
     assert.equal(fixture.tocH2.getAttribute('data-inline-toc'), '');
     assert.equal(fixture.tocUl.getAttribute('data-inline-toc'), '');

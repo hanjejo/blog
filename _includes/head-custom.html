@@ -514,6 +514,92 @@
     cursor: not-allowed;
   }
 
+  /* 문서 하단 관련 문서 추천 섹션 */
+  .related-posts {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--blog-border);
+  }
+  .markdown-body .related-posts-heading {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--blog-text);
+  }
+  .markdown-body .related-posts-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 768px) {
+    .markdown-body .related-posts-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .markdown-body .related-post-card {
+    margin: 0;
+  }
+  .markdown-body .related-post-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--blog-border);
+    border-radius: 10px;
+    background-color: var(--blog-surface);
+    color: var(--blog-text);
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .markdown-body .related-post-link:hover {
+    border-color: var(--blog-accent-border);
+    background-color: var(--blog-surface-hover);
+    text-decoration: none;
+  }
+  .related-post-reason {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border: 1px solid var(--blog-accent-border);
+    border-radius: 999px;
+    background-color: var(--blog-accent-subtle);
+    color: var(--blog-accent);
+    font-size: 0.76em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .related-post-title {
+    font-size: 0.94em;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--blog-text);
+  }
+  .related-post-link:hover .related-post-title {
+    color: var(--blog-accent);
+  }
+  .markdown-body .related-post-desc {
+    margin: 0;
+    font-size: 0.83em;
+    line-height: 1.45;
+    color: var(--blog-text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .related-post-tags {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 0.78em;
+    color: var(--blog-text-muted);
+  }
+
   /* 터치 기기(coarse pointer)에서 버튼 터치 영역 확보 */
   @media (pointer: coarse) {
     .tag-chip {

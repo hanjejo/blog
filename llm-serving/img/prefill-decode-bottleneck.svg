@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="760" height="353" role="img" aria-label="Prefill 연산 병목과 Decode 메모리 대역폭 병목 비교 및 로컬 메모리(VRAM/Unified Memory) 구성도">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="760" height="353" role="img" aria-label="프리필 연산 병목과 디코드 메모리 대역폭 병목 비교 및 로컬 메모리(VRAM/Unified Memory) 구성도">
   <defs>
     <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
@@ -59,43 +59,43 @@
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
     <!-- Left Column: Prefill -->
     <rect class="panel-blue" x="22" y="20" width="398" height="222" rx="12"/>
-    <text class="h-blue" x="221" y="44">Prefill 단계 · 연산 병목 (Compute-bound)</text>
+    <text class="h-blue" x="221" y="44">프리필 (Prefill · pp tok/s) — 연산 병목</text>
 
     <rect class="box-white" x="42" y="62" width="144" height="54" rx="8"/>
-    <text class="title" x="114" y="82" dominant-baseline="central">입력 토큰 전체</text>
-    <text class="sub" x="114" y="100" dominant-baseline="central">예: 4,096 tokens 동시</text>
+    <text class="title" x="114" y="82" dominant-baseline="central">입력 프롬프트 전체</text>
+    <text class="sub" x="114" y="100" dominant-baseline="central">예: 8,192 tokens 한 번에</text>
 
     <rect class="box-blue" x="228" y="62" width="172" height="54" rx="8"/>
-    <text class="title" x="314" y="82" dominant-baseline="central">병렬 행렬 곱 (GEMM)</text>
-    <text class="sub" x="314" y="100" dominant-baseline="central">GPU/NPU 연산기 최대 활용</text>
+    <text class="title" x="314" y="82" dominant-baseline="central">병렬 행렬 연산 (GEMM)</text>
+    <text class="sub" x="314" y="100" dominant-baseline="central">GPU/NPU 연산력(FLOPS) 집중</text>
 
     <line class="line-blue" x1="186" y1="89" x2="226" y2="89" marker-end="url(#arrow-blue)"/>
 
     <rect class="box-white" x="42" y="136" width="358" height="88" rx="8"/>
-    <text class="title" x="221" y="156">핵심 영향 지표: TTFT</text>
-    <text class="sub" x="221" y="176">• 입력 길이가 길수록 연산량 급증 (Attention 비용 증가)</text>
-    <text class="sub" x="221" y="194">• 결과로 입력 컨텍스트의 KV Cache를 메모리에 적재</text>
-    <text class="sub" x="221" y="212">• Prefix Cache 적중 시 중복 Prefill 연산 생략 가능</text>
+    <text class="title" x="221" y="156">체감 영향: TTFT (첫 글자 대기 시간)</text>
+    <text class="sub" x="221" y="176">• 컨텍스트가 길수록 연산량 급증 → TTFT 증가</text>
+    <text class="sub" x="221" y="194">• 처리 결과로 입력 문맥의 KV Cache를 메모리에 저장</text>
+    <text class="sub" x="221" y="212">• 프롬프트 캐시(Prefix Cache) 적중 시 이 단계 생략</text>
 
     <!-- Right Column: Decode -->
     <rect class="panel-amber" x="440" y="20" width="398" height="222" rx="12"/>
-    <text class="h-amber" x="639" y="44">Decode 단계 · 메모리 대역폭 병목 (Bandwidth-bound)</text>
+    <text class="h-amber" x="639" y="44">디코드 (Decode · tg tok/s) — 메모리 대역폭 병목</text>
 
     <rect class="box-white" x="460" y="62" width="154" height="54" rx="8"/>
     <text class="title" x="537" y="82" dominant-baseline="central">가중치 + KV Cache</text>
     <text class="sub" x="537" y="100" dominant-baseline="central">토큰 1개마다 전체 읽기</text>
 
     <rect class="box-amber" x="656" y="62" width="162" height="54" rx="8"/>
-    <text class="title" x="737" y="82" dominant-baseline="central">다음 토큰 1개 생성</text>
-    <text class="sub" x="737" y="100" dominant-baseline="central">연산기는 읽기 대기(Idle)</text>
+    <text class="title" x="737" y="82" dominant-baseline="central">다음 토큰 1개 출력</text>
+    <text class="sub" x="737" y="100" dominant-baseline="central">연산기는 데이터 대기</text>
 
     <line class="line-amber" x1="614" y1="89" x2="654" y2="89" marker-end="url(#arrow-amber)"/>
 
     <rect class="box-white" x="460" y="136" width="358" height="88" rx="8"/>
-    <text class="title" x="639" y="156">핵심 영향 지표: TPOT / 단일 tok/s</text>
-    <text class="formula" x="639" y="178">이론 상한 tok/s ≈ 메모리 대역폭(GB/s) / 읽는 바이트(GB)</text>
-    <text class="sub" x="639" y="198">• 양자화·MoE(활성 파라미터 축소)로 읽는 양을 줄여야 빨라짐</text>
-    <text class="sub" x="639" y="214">• 배칭(Batching) 시 1회 가중치 읽기로 여러 요청 동시 생성</text>
+    <text class="title" x="639" y="156">체감 영향: 디코드 속도 (tg tok/s)</text>
+    <text class="formula" x="639" y="178">이론 상한 tg tok/s ≈ 메모리 대역폭(GB/s) / 읽는 용량(GB)</text>
+    <text class="sub" x="639" y="198">• 양자화(Q4)·MoE로 1회 읽기 용량을 줄여야 빨라짐</text>
+    <text class="sub" x="639" y="214">• 동시 요청 배칭 시 1번 읽어 여러 요청 토큰을 함께 생성</text>
 
     <!-- Bottom Band: Local Memory Breakdown -->
     <rect class="panel-gray" x="22" y="260" width="816" height="120" rx="12"/>
@@ -103,21 +103,21 @@
 
     <!-- Stacked Memory Bar -->
     <rect class="bar-weight" x="42" y="300" width="320" height="44" rx="6"/>
-    <text class="title" x="202" y="317" dominant-baseline="central">모델 가중치 (Weights)</text>
-    <text class="sub" x="202" y="334" dominant-baseline="central">파라미터 수 × 비트 폭 (고정)</text>
+    <text class="title" x="202" y="317" dominant-baseline="central">모델 가중치 (고정)</text>
+    <text class="sub" x="202" y="334" dominant-baseline="central">파라미터 수 × 양자화 비트</text>
 
     <rect class="bar-kv" x="366" y="300" width="220" height="44" rx="6"/>
     <text class="title" x="476" y="317" dominant-baseline="central">KV Cache (동적 증가)</text>
-    <text class="sub" x="476" y="334" dominant-baseline="central">컨텍스트 길이 × 동시 요청 수</text>
+    <text class="sub" x="476" y="334" dominant-baseline="central">컨텍스트 크기 × 동시 요청 수</text>
 
     <rect class="bar-act" x="590" y="300" width="112" height="44" rx="6"/>
-    <text class="title" x="646" y="317" dominant-baseline="central">런타임·버퍼</text>
+    <text class="title" x="646" y="317" dominant-baseline="central">런타임 버퍼</text>
     <text class="sub" x="646" y="334" dominant-baseline="central">연산 임시 공간</text>
 
     <rect class="bar-margin" x="706" y="300" width="112" height="44" rx="6"/>
     <text class="lbl-red" x="762" y="317" dominant-baseline="central">OS · 안전 마진</text>
     <text class="sub" x="762" y="334" dominant-baseline="central">침범 시 스왑·OOM</text>
 
-    <text class="sub" x="430" y="366">가중치는 고정되지만 KV Cache는 대화 길이와 동시성에 비례해 커지므로, 반드시 최대 컨텍스트·목표 동시성 기준으로 여유 마진을 측정해야 한다</text>
+    <text class="sub" x="430" y="366">모델 파일만 올라간다고 끝이 아니다 — 목표 컨텍스트 크기와 동시성을 곱한 KV Cache까지 안전 마진 안에 들어와야 한다</text>
   </g>
 </svg>

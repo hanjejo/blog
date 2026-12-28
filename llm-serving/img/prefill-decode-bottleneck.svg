@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="760" height="353" role="img" aria-label="프리필 연산 병목과 디코드 메모리 대역폭 병목 비교 및 로컬 메모리(VRAM/Unified Memory) 구성도">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9a6700"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-blue { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.4; }
+    .panel-amber { fill: #f6f8fa; stroke: #9a6700; stroke-width: 1.4; }
+    .panel-gray { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .box-white { fill: #ffffff; stroke: #57606a; stroke-width: 1.1; }
+    .box-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .box-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .bar-weight { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .bar-kv { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .bar-act { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .bar-margin { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.2; stroke-dasharray: 5 3; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13.5px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 13.5px; }
+    .h-gray { fill: #1f2328; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .formula { fill: #1f2328; font-weight: 700; font-size: 11.5px; }
+    .lbl-red { fill: #cf222e; font-weight: 600; font-size: 11px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.5; fill: none; }
+    .line-amber { stroke: #9a6700; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-blue { fill: #101722; stroke: #4493f8; }
+      .panel-amber { fill: #1d180c; stroke: #d29922; }
+      .panel-gray { fill: #151b23; stroke: #3d444d; }
+      .box-white { fill: #0d1117; stroke: #8b949e; }
+      .box-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .box-amber { fill: #2b2108; stroke: #d29922; }
+      .bar-weight { fill: #0c2d6b; stroke: #4493f8; }
+      .bar-kv { fill: #2b2108; stroke: #d29922; }
+      .bar-act { fill: #12261e; stroke: #3fb950; }
+      .bar-margin { fill: #2d1417; stroke: #f85149; }
+      .h-blue { fill: #58a6ff; }
+      .h-amber { fill: #e3b341; }
+      .h-gray { fill: #e6edf3; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .formula { fill: #e6edf3; }
+      .lbl-red { fill: #ff7b72; }
+      .line-blue { stroke: #4493f8; }
+      .line-amber { stroke: #d29922; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-amber path { fill: #d29922; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="398" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left Column: Prefill -->
+    <rect class="panel-blue" x="22" y="20" width="398" height="222" rx="12"/>
+    <text class="h-blue" x="221" y="44">프리필 (Prefill · pp tok/s) — 연산 병목</text>
+
+    <rect class="box-white" x="42" y="62" width="144" height="54" rx="8"/>
+    <text class="title" x="114" y="82" dominant-baseline="central">입력 프롬프트 전체</text>
+    <text class="sub" x="114" y="100" dominant-baseline="central">예: 8,192 tokens 한 번에</text>
+
+    <rect class="box-blue" x="228" y="62" width="172" height="54" rx="8"/>
+    <text class="title" x="314" y="82" dominant-baseline="central">병렬 행렬 연산 (GEMM)</text>
+    <text class="sub" x="314" y="100" dominant-baseline="central">GPU/NPU 연산력(FLOPS) 집중</text>
+
+    <line class="line-blue" x1="186" y1="89" x2="226" y2="89" marker-end="url(#arrow-blue)"/>
+
+    <rect class="box-white" x="42" y="136" width="358" height="88" rx="8"/>
+    <text class="title" x="221" y="156">체감 영향: TTFT (첫 글자 대기 시간)</text>
+    <text class="sub" x="221" y="176">• 컨텍스트가 길수록 연산량 급증 → TTFT 증가</text>
+    <text class="sub" x="221" y="194">• 처리 결과로 입력 문맥의 KV Cache를 메모리에 저장</text>
+    <text class="sub" x="221" y="212">• 프롬프트 캐시(Prefix Cache) 적중 시 이 단계 생략</text>
+
+    <!-- Right Column: Decode -->
+    <rect class="panel-amber" x="440" y="20" width="398" height="222" rx="12"/>
+    <text class="h-amber" x="639" y="44">디코드 (Decode · tg tok/s) — 메모리 대역폭 병목</text>
+
+    <rect class="box-white" x="460" y="62" width="154" height="54" rx="8"/>
+    <text class="title" x="537" y="82" dominant-baseline="central">가중치 + KV Cache</text>
+    <text class="sub" x="537" y="100" dominant-baseline="central">토큰 1개마다 전체 읽기</text>
+
+    <rect class="box-amber" x="656" y="62" width="162" height="54" rx="8"/>
+    <text class="title" x="737" y="82" dominant-baseline="central">다음 토큰 1개 출력</text>
+    <text class="sub" x="737" y="100" dominant-baseline="central">연산기는 데이터 대기</text>
+
+    <line class="line-amber" x1="614" y1="89" x2="654" y2="89" marker-end="url(#arrow-amber)"/>
+
+    <rect class="box-white" x="460" y="136" width="358" height="88" rx="8"/>
+    <text class="title" x="639" y="156">체감 영향: 디코드 속도 (tg tok/s)</text>
+    <text class="formula" x="639" y="178">이론 상한 tg tok/s ≈ 메모리 대역폭(GB/s) / 읽는 용량(GB)</text>
+    <text class="sub" x="639" y="198">• 양자화(Q4)·MoE로 1회 읽기 용량을 줄여야 빨라짐</text>
+    <text class="sub" x="639" y="214">• 동시 요청 배칭 시 1번 읽어 여러 요청 토큰을 함께 생성</text>
+
+    <!-- Bottom Band: Local Memory Breakdown -->
+    <rect class="panel-gray" x="22" y="260" width="816" height="120" rx="12"/>
+    <text class="h-gray" x="200" y="284">로컬 메모리(VRAM · Unified Memory) 점유 구조</text>
+
+    <!-- Stacked Memory Bar -->
+    <rect class="bar-weight" x="42" y="300" width="320" height="44" rx="6"/>
+    <text class="title" x="202" y="317" dominant-baseline="central">모델 가중치 (고정)</text>
+    <text class="sub" x="202" y="334" dominant-baseline="central">파라미터 수 × 양자화 비트</text>
+
+    <rect class="bar-kv" x="366" y="300" width="220" height="44" rx="6"/>
+    <text class="title" x="476" y="317" dominant-baseline="central">KV Cache (동적 증가)</text>
+    <text class="sub" x="476" y="334" dominant-baseline="central">컨텍스트 크기 × 동시 요청 수</text>
+
+    <rect class="bar-act" x="590" y="300" width="112" height="44" rx="6"/>
+    <text class="title" x="646" y="317" dominant-baseline="central">런타임 버퍼</text>
+    <text class="sub" x="646" y="334" dominant-baseline="central">연산 임시 공간</text>
+
+    <rect class="bar-margin" x="706" y="300" width="112" height="44" rx="6"/>
+    <text class="lbl-red" x="762" y="317" dominant-baseline="central">OS · 안전 마진</text>
+    <text class="sub" x="762" y="334" dominant-baseline="central">침범 시 스왑·OOM</text>
+
+    <text class="sub" x="430" y="366">모델 파일만 올라간다고 끝이 아니다 — 목표 컨텍스트 크기와 동시성을 곱한 KV Cache까지 안전 마진 안에 들어와야 한다</text>
+  </g>
+</svg>

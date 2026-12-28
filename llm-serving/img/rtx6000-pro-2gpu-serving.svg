@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="NVIDIA RTX PRO 6000 Blackwell 2장(총 192GB VRAM, 호스트 RAM 128GB)에서 272K 에이전트 기준 TP=2와 DP=2 구성 비교">
+  <defs>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9a6700"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-blue { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.4; }
+    .panel-green { fill: #f6f8fa; stroke: #1a7f37; stroke-width: 1.4; }
+    .gpu-box { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .bar-w { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.1; }
+    .bar-kv { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.1; }
+    .bar-m { fill: #eaeef2; stroke: #8c959f; stroke-width: 1; }
+    .badge-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .badge-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .bar-txt { fill: #1f2328; font-weight: 600; font-size: 10.5px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 11.5px; }
+    .lbl-amber { fill: #9a6700; font-weight: 700; font-size: 11px; }
+    .line-amber { stroke: #9a6700; stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-blue { fill: #101722; stroke: #4493f8; }
+      .panel-green { fill: #0f1c15; stroke: #3fb950; }
+      .gpu-box { fill: #0d1117; stroke: #8b949e; }
+      .bar-w { fill: #0c2d6b; stroke: #4493f8; }
+      .bar-kv { fill: #2b2108; stroke: #d29922; }
+      .bar-m { fill: #212830; stroke: #6e7681; }
+      .badge-amber { fill: #2b2108; stroke: #d29922; }
+      .badge-green { fill: #12261e; stroke: #3fb950; }
+      .h-title { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .bar-txt { fill: #e6edf3; }
+      .lbl-green { fill: #3fb950; }
+      .lbl-amber { fill: #e3b341; }
+      .line-amber { stroke: #d29922; }
+      #arrow-amber path { fill: #d29922; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-title" x="430" y="30">RTX PRO 6000 × 2장 (192GB VRAM · 호스트 RAM 128GB) — 272K 에이전트 기준 구성 비교</text>
+
+    <!-- Left Panel: TP=2 -->
+    <rect class="panel-blue" x="22" y="46" width="398" height="318" rx="12"/>
+    <text class="h-blue" x="221" y="70">구성 A · TP=2 (텐서 병렬 — 1개 대형 모델 분산)</text>
+    <text class="sub" x="221" y="88">예: 235B MoE @ NVFP4 (~120GB) · 272K 풀 컨텍스트(240K 압축)</text>
+
+    <!-- GPU 0 (96GB) -->
+    <rect class="gpu-box" x="42" y="104" width="166" height="122" rx="9"/>
+    <text class="title" x="125" y="124">GPU 0 (96GB)</text>
+    <rect class="bar-w" x="54" y="136" width="142" height="36" rx="5"/>
+    <text class="bar-txt" x="125" y="154" dominant-baseline="central">가중치 절반 (~60GB)</text>
+    <rect class="bar-kv" x="54" y="176" width="142" height="26" rx="5"/>
+    <text class="bar-txt" x="125" y="189" dominant-baseline="central">FP8 KV (~26GB)</text>
+    <rect class="bar-m" x="54" y="205" width="142" height="14" rx="3"/>
+    <text class="sub" x="125" y="212" dominant-baseline="central">버퍼·마진 (~10GB)</text>
+
+    <!-- GPU 1 (96GB) -->
+    <rect class="gpu-box" x="234" y="104" width="166" height="122" rx="9"/>
+    <text class="title" x="317" y="124">GPU 1 (96GB)</text>
+    <rect class="bar-w" x="246" y="136" width="142" height="36" rx="5"/>
+    <text class="bar-txt" x="317" y="154" dominant-baseline="central">가중치 절반 (~60GB)</text>
+    <rect class="bar-kv" x="246" y="176" width="142" height="26" rx="5"/>
+    <text class="bar-txt" x="317" y="189" dominant-baseline="central">FP8 KV (~26GB)</text>
+    <rect class="bar-m" x="246" y="205" width="142" height="14" rx="3"/>
+    <text class="sub" x="317" y="212" dominant-baseline="central">버퍼·마진 (~10GB)</text>
+
+    <!-- PCIe Gen5 Sync Arrow -->
+    <line class="line-amber" x1="208" y1="164" x2="234" y2="164" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+    <rect class="badge-amber" x="72" y="238" width="298" height="32" rx="7"/>
+    <text class="lbl-amber" x="221" y="254" dominant-baseline="central">PCIe Gen5 All-Reduce 동기화 (P2P 활성화 필수)</text>
+
+    <!-- Summary A -->
+    <text class="title" x="221" y="294">강점: 초대형 모델 적재 · 240K에서도 빠른 단일 tg</text>
+    <text class="sub" x="221" y="314">• 235B MoE: 초반 ~150 → 240K 부근 ~80+ tok/s 유지</text>
+    <text class="sub" x="221" y="332">• 272K 풀 컨텍스트 동시 ~3슬롯 (70B NVFP4면 ~7~8슬롯)</text>
+    <text class="sub" x="221" y="350">• 주의: 호스트 RAM(128GB) &lt; VRAM(192GB) → CPU 스왑 금지</text>
+
+    <!-- Right Panel: DP=2 -->
+    <rect class="panel-green" x="440" y="46" width="398" height="318" rx="12"/>
+    <text class="h-green" x="639" y="70">구성 B · DP=2 (데이터 병렬 — 독립 인스턴스 2개)</text>
+    <text class="sub" x="639" y="88">예: 70B Dense @ NVFP4 (~38GB)를 카드당 1개씩 복제 서빙</text>
+
+    <!-- GPU 0 Independent -->
+    <rect class="gpu-box" x="460" y="104" width="166" height="122" rx="9"/>
+    <text class="title" x="543" y="124">GPU 0 · 인스턴스 #1</text>
+    <rect class="bar-w" x="472" y="136" width="142" height="30" rx="5"/>
+    <text class="bar-txt" x="543" y="151" dominant-baseline="central">70B NVFP4 (~38GB)</text>
+    <rect class="bar-kv" x="472" y="170" width="142" height="32" rx="5"/>
+    <text class="bar-txt" x="543" y="186" dominant-baseline="central">FP8 KV (~48GB)</text>
+    <rect class="bar-m" x="472" y="205" width="142" height="14" rx="3"/>
+    <text class="sub" x="543" y="212" dominant-baseline="central">버퍼·마진 (~10GB)</text>
+
+    <!-- GPU 1 Independent -->
+    <rect class="gpu-box" x="652" y="104" width="166" height="122" rx="9"/>
+    <text class="title" x="735" y="124">GPU 1 · 인스턴스 #2</text>
+    <rect class="bar-w" x="664" y="136" width="142" height="30" rx="5"/>
+    <text class="bar-txt" x="735" y="151" dominant-baseline="central">70B NVFP4 (~38GB)</text>
+    <rect class="bar-kv" x="664" y="170" width="142" height="32" rx="5"/>
+    <text class="bar-txt" x="735" y="186" dominant-baseline="central">FP8 KV (~48GB)</text>
+    <rect class="bar-m" x="664" y="205" width="142" height="14" rx="3"/>
+    <text class="sub" x="735" y="212" dominant-baseline="central">버퍼·마진 (~10GB)</text>
+
+    <!-- Zero Cross-GPU Traffic Badge -->
+    <rect class="badge-green" x="490" y="238" width="298" height="32" rx="7"/>
+    <text class="lbl-green" x="639" y="254" dominant-baseline="central">GPU 간 통신 0% · 앞단 로드밸런서로 요청 분배</text>
+
+    <!-- Summary B -->
+    <text class="title" x="639" y="294">강점: 통신 손실 없이 다수 에이전트 세션 독립 처리</text>
+    <text class="sub" x="639" y="314">• 카드별 KV 48GB → 272K 풀 컨텍스트 합산 ~5~6슬롯</text>
+    <text class="sub" x="639" y="332">• 단일 ~24~33 tok/s 유지 + 압축 시점 간섭 최소화</text>
+    <text class="sub" x="639" y="350">• 적합: 팀 공용 에이전트 서버, 세션 간 캐시 격리 필요 시</text>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="760" height="300" role="img" aria-label="프롬프트 캐시(Prefix Cache) 정상 적중과 앞부분 동적 값 삽입으로 인한 전체 무효화 비교 다이어그램">
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .band-good { fill: #f6f8fa; stroke: #1a7f37; stroke-width: 1.4; }
+    .band-bad { fill: #f6f8fa; stroke: #cf222e; stroke-width: 1.4; }
+    .tok-hit { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .tok-new { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .tok-diff { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.4; }
+    .tok-miss { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .badge-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .badge-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.2; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .lbl-blue { fill: #0969da; font-weight: 700; font-size: 11.5px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 11.5px; }
+    .lbl-red { fill: #cf222e; font-weight: 700; font-size: 11.5px; }
+    .lbl-amber { fill: #9a6700; font-weight: 700; font-size: 11.5px; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .band-good { fill: #0f1c15; stroke: #3fb950; }
+      .band-bad { fill: #1f1215; stroke: #f85149; }
+      .tok-hit { fill: #12261e; stroke: #3fb950; }
+      .tok-new { fill: #0c2d6b; stroke: #4493f8; }
+      .tok-diff { fill: #2d1417; stroke: #f85149; }
+      .tok-miss { fill: #2b2108; stroke: #d29922; }
+      .badge-green { fill: #12261e; stroke: #3fb950; }
+      .badge-red { fill: #2d1417; stroke: #f85149; }
+      .h-title { fill: #e6edf3; }
+      .h-green { fill: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .lbl-blue { fill: #58a6ff; }
+      .lbl-green { fill: #3fb950; }
+      .lbl-red { fill: #ff7b72; }
+      .lbl-amber { fill: #e3b341; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="338" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif">
+    <text class="h-title" x="430" y="30" text-anchor="middle">프롬프트 캐시(Prefix Cache): 앞부분 고정 여부가 Warm TTFT를 가른다</text>
+
+    <!-- Top Band: Cache Hit (Good) -->
+    <rect class="band-good" x="22" y="46" width="816" height="122" rx="12"/>
+    <text class="h-green" x="42" y="70">정상 적중 (Warm Cache) — 앞쪽 18K 토큰의 KV Cache를 그대로 재사용</text>
+
+    <!-- Token sequence -->
+    <rect class="tok-hit" x="42" y="84" width="184" height="44" rx="7"/>
+    <text class="title" x="134" y="101" text-anchor="middle" dominant-baseline="central">시스템 프롬프트 (고정)</text>
+    <text class="lbl-green" x="134" y="118" text-anchor="middle" dominant-baseline="central">KV 재사용 (스킵)</text>
+
+    <rect class="tok-hit" x="232" y="84" width="164" height="44" rx="7"/>
+    <text class="title" x="314" y="101" text-anchor="middle" dominant-baseline="central">도구 정의 (순서 고정)</text>
+    <text class="lbl-green" x="314" y="118" text-anchor="middle" dominant-baseline="central">KV 재사용 (스킵)</text>
+
+    <rect class="tok-hit" x="402" y="84" width="168" height="44" rx="7"/>
+    <text class="title" x="486" y="101" text-anchor="middle" dominant-baseline="central">이전 대화 기록 (1~N턴)</text>
+    <text class="lbl-green" x="486" y="118" text-anchor="middle" dominant-baseline="central">KV 재사용 (스킵)</text>
+
+    <rect class="tok-new" x="576" y="84" width="114" height="44" rx="7"/>
+    <text class="title" x="633" y="101" text-anchor="middle" dominant-baseline="central">신규 입력 2K</text>
+    <text class="lbl-blue" x="633" y="118" text-anchor="middle" dominant-baseline="central">여기만 프리필</text>
+
+    <rect class="badge-green" x="702" y="84" width="118" height="44" rx="8"/>
+    <text class="lbl-green" x="761" y="101" text-anchor="middle" dominant-baseline="central">Warm TTFT</text>
+    <text class="title" x="761" y="118" text-anchor="middle" dominant-baseline="central">~0.4초 (90% 적중)</text>
+
+    <text class="sub" x="42" y="152">접두사(Prefix)가 바이트 단위로 동일해야 캐시가 이어진다 → 자주 바뀌는 정보는 항상 프롬프트 맨 뒤에 배치</text>
+
+    <!-- Bottom Band: Cache Invalidated (Bad) -->
+    <rect class="band-bad" x="22" y="184" width="816" height="122" rx="12"/>
+    <text class="h-red" x="42" y="208">캐시 무효화 (Cold Cache) — 앞쪽에 매번 바뀌는 값 1줄이 들어가 전체 재계산</text>
+
+    <rect class="tok-diff" x="42" y="222" width="116" height="44" rx="7"/>
+    <text class="lbl-red" x="100" y="239" text-anchor="middle" dominant-baseline="central">현재 시각 · ID</text>
+    <text class="sub" x="100" y="256" text-anchor="middle" dominant-baseline="central">매 요청마다 변경!</text>
+
+    <rect class="tok-miss" x="164" y="222" width="166" height="44" rx="7"/>
+    <text class="title" x="247" y="239" text-anchor="middle" dominant-baseline="central">시스템 프롬프트</text>
+    <text class="lbl-amber" x="247" y="256" text-anchor="middle" dominant-baseline="central">캐시 깨짐 → 재프리필</text>
+
+    <rect class="tok-miss" x="336" y="222" width="148" height="44" rx="7"/>
+    <text class="title" x="410" y="239" text-anchor="middle" dominant-baseline="central">도구 정의</text>
+    <text class="lbl-amber" x="410" y="256" text-anchor="middle" dominant-baseline="central">캐시 깨짐 → 재프리필</text>
+
+    <rect class="tok-miss" x="490" y="222" width="118" height="44" rx="7"/>
+    <text class="title" x="549" y="239" text-anchor="middle" dominant-baseline="central">이전 대화</text>
+    <text class="lbl-amber" x="549" y="256" text-anchor="middle" dominant-baseline="central">재프리필</text>
+
+    <rect class="tok-new" x="614" y="222" width="76" height="44" rx="7"/>
+    <text class="title" x="652" y="239" text-anchor="middle" dominant-baseline="central">신규 2K</text>
+    <text class="lbl-blue" x="652" y="256" text-anchor="middle" dominant-baseline="central">프리필</text>
+
+    <rect class="badge-red" x="702" y="222" width="118" height="44" rx="8"/>
+    <text class="lbl-red" x="761" y="239" text-anchor="middle" dominant-baseline="central">Cold TTFT</text>
+    <text class="title" x="761" y="256" text-anchor="middle" dominant-baseline="central">~8.0초 (0% 적중)</text>
+
+    <text class="sub" x="42" y="290">앞부분 1토큰만 달라져도 뒤따르는 모든 Attention 계산이 바뀌므로 20K 전체를 매 턴 처음부터 다시 읽어야 한다</text>
+
+    <!-- Bottom Caption -->
+    <text class="sub" x="430" y="326" text-anchor="middle">에이전트·멀티턴 서빙에서는 모델 속도 튜닝보다 프롬프트 접두사 고정이 체감 지연 개선 폭이 훨씬 큰 경우가 많다</text>
+  </g>
+</svg>

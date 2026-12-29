@@ -1,7 +1,7 @@
 ---
 title: "테스트 기본기 정리: 테스트 스위트 · 피라미드 · Test Double · TDD"
 description: 쿠폰 주문·결제 TypeScript 예시와 함께 테스트 구조(스위트·AAA), 피라미드 vs 트로피, 행위 검증, Test Double 5종, TDD, FIRST 원칙을 개념·예시·실무 트레이드오프 관점으로 정리합니다.
-updated: "2026-12-29 11:00"
+updated: "2026-12-29 11:04"
 tags:
   - 테스트
   - 아키텍처
@@ -167,34 +167,57 @@ class SpyMailer implements Mailer {
 
 ## 5. 테스트 작성 시점: TDD(Red → Green → Refactor)
 
-**TDD(Test-Driven Development)**는 구현을 먼저 쓰고 테스트를 나중에 덧붙이는 대신, **실패하는 테스트(Red)를 먼저 작성하고 → 통과하는 최소 구현(Green)을 만든 뒤 → 초록불 안전망 위에서 구조를 정리(Refactor)**하는 짧은 사이클을 반복합니다.
+**TDD(Test-Driven Development)**는 기능을 먼저 구현하고 나중에 테스트를 덧붙이는 대신, **작은 요구사항 하나마다 `Red(실패 테스트) → Green(최소 구현) → Refactor(구조 정리)`의 짧은 주기를 반복**하며 코드와 설계를 함께 키워 가는 개발 방식입니다.
 
 ![TDD Red-Green-Refactor 사이클과 AI 코딩 시대에서 실패 테스트를 먼저 고정하는 실용 TDD 루프](img/basics-tdd-cycle.svg)
 
+세 단계를 일부러 쪼개는 데는 각각 이유가 있습니다.
+
+1. **Red (실패 확인)**: 구현 전에 기대 동작을 테스트로 적고 **실제로 실패하는지 실행해 확인**합니다. 처음부터 통과한다면 단언이 비어 있거나 잘못된 대상을 검증하는 가짜 테스트입니다.
+2. **Green (최소 통과)**: 이때는 예쁘게 추상화하려 들지 않고, 방금 만든 테스트를 통과시키는 **가장 단순한 코드**만 넣어 빠르게 초록불을 띄웁니다. 설계 고민과 동작 구현을 한 번에 섞지 않기 위함입니다.
+3. **Refactor (안전망 위 정리)**: 모든 테스트가 통과하는 초록불을 유지한 채 중복을 걷어내고 의도가 드러나도록 이름을 다듬습니다. 테스트가 안전망이므로 구조를 바꿔도 동작이 깨지지 않음을 즉시 확인합니다.
+
+쿠폰 만료·재사용 차단 규칙을 추가하는 1사이클을 코드로 보면 흐름이 분명해집니다.
+
 ```typescript
-// 1. Red: "이미 사용한 쿠폰 재적용 금지" 실패 테스트를 먼저 작성해 실패를 눈으로 확인한다.
+// 1. Red: "이미 사용한 쿠폰 재적용 금지" 실패 테스트를 먼저 작성하고 실패를 확인한다.
 it("이미 사용된 쿠폰을 재적용하면 에러를 던진다", () => {
   const usedCoupon = createCoupon({ minAmount: 10_000, discount: 1_000, used: true });
   expect(() => applyCouponToOrder({ orderAmount: 15_000, coupon: usedCoupon, now }))
     .toThrow("ALREADY_USED_COUPON");
 });
 
-// 2. Green: 과한 추상화 없이 방금 만든 테스트를 통과시키는 최소 코드만 먼저 넣는다.
+// 2. Green: 일단 테스트를 통과시키는 최소 분기만 추가해 초록불을 띄운다.
 function applyCouponToOrder({ orderAmount, coupon, now }: ApplyInput) {
   if (coupon.used) throw new Error("ALREADY_USED_COUPON");
-  // ... 기존 할인 계산 ...
+  if (coupon.expiresAt < now) throw new Error("EXPIRED_COUPON");
+  const discount = orderAmount >= coupon.minAmount ? coupon.discount : 0;
+  return { finalPrice: Math.max(0, orderAmount - discount) };
 }
 
-// 3. Refactor: 모든 테스트가 통과하는 상태를 유지하며 coupon.assertUsable(now) 등으로 정리한다.
+// 3. Refactor: 초록불 안전망 위에서 검증 규칙을 도메인 메서드로 분리하고 테스트를 다시 돌린다.
+function applyCouponToOrder({ orderAmount, coupon, now }: ApplyInput) {
+  coupon.assertUsable(now);
+  return { finalPrice: Math.max(0, orderAmount - coupon.discountFor(orderAmount)) };
+}
 ```
 
-참고로 도메인 내부 협력 객체는 실제 구현을 쓰고 외부 I/O만 Fake로 바꾸는 방식을 **고전파(Chicago)**, 대상 외 모든 협력자를 Mock으로 격리하는 방식을 **런던파(Mockist)**라고 부릅니다. 실무에서는 리팩토링 내성이 높은 고전파가 대체로 유지비가 적게 듭니다.
+### 고전파(Chicago) vs 런던파(Mockist)
+
+TDD를 실천하는 방식은 협력 객체를 다루는 태도에 따라 두 갈래로 나뉩니다. 4절의 Fake vs Mock 선택과도 그대로 연결됩니다.
+
+| 구분 | 고전파 (Chicago) | 런던파 (Mockist) |
+|---|---|---|
+| **테스트 단위** | 도메인 내부 협력 객체는 실제 구현 사용, 외부 I/O만 Fake·Stub | 대상 클래스를 제외한 모든 협력자를 Mock으로 격리 |
+| **검증 초점** | 최종 반환값과 상태 변화 | 객체 간 메서드 호출 계약 (인자 · 횟수) |
+| **장점** | 내부 리팩토링에 매우 강하고 실제 조합 버그를 잘 잡음 | 실패 시 문제 클래스 국소화가 빠르고 인터페이스 설계가 선명 |
+| **주의점** | 외부 I/O 경계가 분리돼 있지 않으면 셋업이 무거워짐 | 내부 구조 변경마다 Mock 기대치가 연쇄적으로 깨짐 |
 
 ### 실무 트레이드오프 — 선작성(TDD)의 명세 고정 vs 후작성의 탐색 속도
 
-- **모든 코드에 TDD를 강제하면** 화면 레이아웃이나 API 형태가 계속 바뀌는 초기 탐색 단계에서 구현보다 테스트를 고치는 시간이 더 길어져 생산성이 떨어집니다.
-- 반대로 **항상 구현 뒤에 테스트를 쓰면** 일정에 쫓겨 생략하기 쉽고, 특히 **AI 코딩 에이전트**에게 기능과 테스트를 한꺼번에 맡겼을 때 버그 있는 구현에 맞춰 느슨한 테스트를 써 버리는 가짜 통과 함정에 자주 빠집니다.
-- **실무 감각**: TDD는 교리가 아니라 도구입니다. **복잡한 도메인 계산 · 운영 버그 재현 수정(재현 Red 먼저 고정) · AI 에이전트에게 구현을 위임할 때(Red 고정 + 테스트 수정 금지)**는 TDD가 압도적으로 유리하고, 초기 UI 탐색이나 단순 CRUD는 구현 후 필요한 경계만 통합 테스트로 보강하는 편이 빠릅니다.
+- **TDD가 현장에서 실패하는 대표 패턴**: ① 화면 레이아웃이나 API 스펙이 매일 바뀌는 초기 탐색·단순 CRUD까지 교조적으로 강제해 테스트 수정 시간이 개발 시간을 추월할 때, ② 한 번에 너무 큰 테스트를 써서 30분 넘게 Red 상태에 갇혀 흐름이 끊길 때입니다.
+- **반대로 항상 구현 뒤에 테스트를 쓰면** 일정에 쫓겨 생략되기 쉽고, 특히 **AI 코딩 에이전트**에게 기능과 테스트를 한꺼번에 맡겼을 때 버그 있는 구현에 맞춰 느슨한 테스트를 써 버리는 가짜 통과 함정에 자주 빠집니다.
+- **실무 감각**: TDD는 모든 코드에 쓰는 교리가 아니라 **명세가 분명하고 회귀 비용이 큰 곳에 꺼내는 도구**입니다. **① 복잡한 도메인 계산·상태 전이, ② 운영 버그 수정(재현 Red 테스트 먼저 작성 → 수정 후 영구 회귀 차단), ③ AI 에이전트에게 구현을 위임할 때(사람·스펙이 Red 테스트를 고정하고 테스트 수정 금지 가드레일 부여)**에는 TDD가 압도적으로 유리하고, 초기 UI 탐색이나 단순 CRUD는 구현 후 필요한 경계만 통합 테스트로 보강하는 편이 빠릅니다.
 
 ---
 

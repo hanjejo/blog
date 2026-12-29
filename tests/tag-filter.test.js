@@ -462,6 +462,7 @@ describe('블로그 포스트 Front Matter 메타데이터', () => {
       'rag/basics.md',
       'rag/applied.md',
       'testing/basics.md',
+      'testing/practical.md',
       'testing/overview.md'
     ];
 

@@ -21,5 +21,6 @@
 - **아키텍처**
   - [의존성과 경계 설계: DI·헥사고날·클린 아키텍처](architecture/di-hexagonal-clean.md)
 - **테스트**
-  - [테스트 기본기 정리: 테스트 스위트 · 피라미드 · Test Double · TDD](testing/basics.md)
+  - [테스트 기초 개념 정리: 테스트 종류 · 기법 · Test Double · 품질 기준](testing/basics.md)
+  - [테스트 실전 가이드: 무엇을 테스트하고 어떻게 짤 것인가](testing/practical.md)
   - [AI 코딩 시대의 테스트 전략: 비결정적 코드를 결정적으로 검증하기](testing/overview.md)

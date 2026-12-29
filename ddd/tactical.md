@@ -1,7 +1,7 @@
 ---
 title: "DDD 전술 설계와 실무 적용: Entity·VO·Aggregate·Outbox·헥사고날"
 description: 바운디드 컨텍스트 내부를 구현하는 Entity, Value Object, Aggregate, 도메인 이벤트와 Outbox, 헥사고날 아키텍처, 그리고 실무 도입 기준을 코드 예시와 함께 정리합니다.
-updated: "2026-12-27 23:27"
+updated: "2026-12-29 12:28"
 tags:
   - DDD
 series_order: 2
@@ -16,8 +16,6 @@ series_order: 2
 {:toc}
 
 ## 1. 전략에서 전술로: 바운디드 컨텍스트 내부 지도
-
-> 유비쿼터스 언어, 서브도메인 투자 전략, 바운디드 컨텍스트와 컨텍스트 맵 등 큰 경계 설계는 [DDD 기초와 전략 설계](basics.md)에서 먼저 다루었습니다.
 
 전략 설계로 핵심 바운디드 컨텍스트의 경계를 잘라냈다면, 이제 **그 경계 내부를 어떤 코드 구조와 트랜잭션 단위로 구현할 것인가**가 전술 설계(Tactical Design)의 영역입니다.
 
@@ -324,6 +322,8 @@ export class RefundOnOrderCancelledHandler {
 }
 ```
 
+Outbox Relay(Polling vs CDC), 멱등성·DLQ, Saga 보상 트랜잭션 등 비동기 이벤트 파이프라인 운영의 실무 기준은 [실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기](../eda/eda.md)에서 이어서 다룹니다.
+
 <details>
 <summary>이 절의 주요 용어</summary>
 <ul>
@@ -346,7 +346,7 @@ export class RefundOnOrderCancelledHandler {
 - **전통 레이어드**: `Controller → Domain/Service → DB/ORM` (도메인이 인프라에 종속)
 - **헥사고날**: `HTTP 어댑터 → [도메인 코어 + Port 인터페이스] ← DB/외부 어댑터` (모든 외부 기술이 도메인의 Port를 구현)
 
-이 구조의 가장 큰 실무 이점은 **DB·네트워크 없이도 핵심 도메인 유스케이스를 밀리초 단위로 검증할 수 있는 테스트 용이성**입니다.
+이 구조의 가장 큰 실무 이점은 **DB·네트워크 없이도 핵심 도메인 유스케이스를 밀리초 단위로 검증할 수 있는 테스트 용이성**입니다. 레이어드에서 헥사고날·클린 아키텍처로 넘어가는 적정 균형점과 단계적 승격 기준은 [의존성과 경계 설계: DI·헥사고날·클린 아키텍처](../architecture/di-hexagonal-clean.md)에서 자세히 다룹니다.
 
 ### 코드 예시: In-Memory Fake Port로 DB 없이 유스케이스 테스트하기
 

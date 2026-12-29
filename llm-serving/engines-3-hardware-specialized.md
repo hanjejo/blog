@@ -1,7 +1,7 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (3): 하드웨어 특화 엔진과 메모리 티어링 — MLX·oMLX·Basalt"
 description: Apple Silicon(Unified Memory)과 NVIDIA Blackwell(고정 VRAM·NVFP4)의 물리적 차이에서 출발해 3기 가교(MLX·KTransformers)와 4기 하드웨어 특화 엔진(oMLX·Basalt), 그리고 코딩 에이전트 시대의 듀얼 API 호환을 정리합니다.
-updated: "2026-12-29 12:23"
+updated: "2026-12-29 12:34"
 tags:
   - LLM 서빙
   - 추론 엔진
@@ -39,24 +39,14 @@ series_order: 3
 
 ## 2. 3기 가교 — 메모리 벽을 넘는 첫 시도
 
-4기 하드웨어 특화 서빙 엔진이 본격화되기 전, **Apple `MLX`**와 **`KTransformers`**가 각각 통합 메모리 네이티브 연산과 CPU-GPU 이종 오프로딩의 가능성을 실증하며 3기 가교 역할을 수행했습니다.
+4기 하드웨어 특화 서빙 엔진이 본격화되기 전, **Apple `MLX`**와 **`KTransformers`**가 각각 통합 메모리 네이티브 연산과 CPU-GPU 이종 MoE 오프로딩의 가능성을 실증하며 3기 가교 역할을 수행했습니다.
 
-### 2.1 Apple MLX — 통합 메모리 네이티브 런타임
-
-- **하드웨어 제약**: 기존 딥러닝 프레임워크는 CPU RAM과 GPU VRAM이 물리적으로 분리되어 있다는 전제로 설계되어, Apple Silicon 위에서도 불필요한 메모리 복사나 Metal 변환 오버헤드가 발생했습니다.
-- **설계 의도**: Apple Silicon의 Unified Memory와 Metal GPU 아키텍처를 1급 대상으로 삼아, CPU와 GPU가 복사 없이 같은 데이터를 다루는 경량 배열 프레임워크를 제공합니다.
-- **동작 원리**:
-  - **Zero-copy 공유 메모리**: 텐서를 CPU와 GPU 사이에서 옮기지 않고 동일한 물리 메모리 주소를 공유합니다.
-  - **지연 평가 (Lazy Evaluation)**: 개별 연산을 즉시 실행하지 않고 연산 그래프를 모은 뒤 필요한 시점에 커널을 융합 실행해 메모리 왕복을 줄입니다.
-  - **MLX 그룹 양자화**: Apple GPU의 메모리 대역폭 특성에 맞춘 4-bit/8-bit 그룹 양자화 포맷과 `mlx-lm` 패키지를 제공해 맥 환경에서 안정적인 단일 `tg tok/s`를 확보했습니다.
-- **가교로서의 의의와 한계**: `MLX`는 맥에서 로컬 LLM을 빠르고 깔끔하게 돌리는 기반 런타임이 되었지만, 기본 `mlx-lm`은 단일 세션 CLI 실행 중심이라 다중 코딩 에이전트의 연속 배칭이나 SSD 기반 장기 KV 보존 기능은 별도 서빙 계층이 필요했습니다.
-
-### 2.2 KTransformers — CPU-GPU MoE 오프로딩의 실증
-
-- **하드웨어 제약**: 600B+ 규모의 초대형 오픈 MoE 모델(예: DeepSeek 계열)은 4-bit 양자화를 해도 300GB를 넘어 단일 워크스테이션 GPU(24~96GB VRAM)에 도저히 올라가지 않았습니다.
-- **설계 의도**: 2편에서 다룬 MoE의 희소성(토큰당 소수 전문가만 활성)을 활용해, GPU와 CPU가 각자 잘하는 연산을 나누어 맡는 이종 추론 구조를 구현합니다.
-- **동작 원리**: 모든 토큰이 거치고 연산 밀도가 높은 Attention(MLA)·라우터·공유 레이어는 GPU VRAM에 상주시키고, 용량의 대부분을 차지하는 비활성·Cold MoE 전문가는 대용량 Host RAM에 둔 채 CPU의 AVX-512/AMX 명령어로 직접 계산해 결과만 GPU와 주고받습니다.
-- **가교로서의 의의와 한계**: 단일 GPU + 대용량 CPU RAM만으로 초대형 MoE를 로컬에서 실행할 수 있다는 점을 증명한 중요한 이정표였으나, CPU 연산 속도와 PCIe 동기화 한계, 그리고 본격적인 NVMe 3단계 티어링 및 Blackwell 네이티브 `NVFP4` 통합까지는 다음 세대 전용 엔진의 과제로 남았습니다.
+| 비교 항목 | Apple `MLX` (`mlx-lm`) | `KTransformers` |
+|---|---|---|
+| **해결하려던 제약** | 기존 프레임워크의 CPU↔GPU 분리 전제에서 생기는 통합 메모리 복사·변환 오버헤드 | 600B+ 대형 MoE 모델(4-bit 300GB+)이 단일 워크스테이션 GPU VRAM(24~96GB)을 초과 |
+| **메모리 · 연산 분담** | CPU·GPU **Zero-copy 공유 메모리** + **지연 평가(Lazy Evaluation)** 커널 융합 + 4/8-bit 그룹 양자화 | 연산 밀도 높은 **Attention(MLA)·라우터·공유 레이어는 GPU**, 대용량 **Cold MoE 전문가는 Host RAM에서 CPU(AVX-512/AMX)** 연산 |
+| **가교로서의 의의** | 맥에서 로컬 LLM을 빠르고 깔끔하게 돌리는 Metal 네이티브 기반 런타임 확립 | 단일 GPU + 대용량 CPU RAM만으로 초대형 MoE 로컬 실행 가능성 실증 |
+| **4기로 넘어간 한계** | 기본 `mlx-lm`은 단일 세션 CLI 중심 → 다중 배칭·SSD 장기 KV 보존 부재 (`oMLX`로 발전) | CPU 연산 속도·PCIe 동기화 한계, NVMe 3단계 티어링·Blackwell `NVFP4` 통합 부재 (`Basalt`로 발전) |
 
 <details>
 <summary>이 절의 주요 용어</summary>
@@ -123,11 +113,11 @@ series_order: 3
 
 ## 5. 코딩 에이전트 시대와 OpenAI + Anthropic 듀얼 API 호환
 
-4기 추론 엔진의 변화는 메모리와 커널에만 머물지 않고 **API 계층**까지 이어졌습니다. 로컬 LLM의 주 사용처가 웹 채팅창에서 **CLI·IDE 코딩 에이전트**(Claude Code, Codex CLI, OpenCode 등)로 이동하면서, 에이전트가 요구하는 프로토콜 호환성이 엔진 선택의 실질적 기준이 되었기 때문입니다.
+로컬 LLM의 주 사용처가 웹 채팅창에서 **CLI·IDE 코딩 에이전트**(Claude Code, Codex CLI, OpenCode 등)로 이동하면서, 에이전트가 요구하는 프로토콜 호환성이 엔진 선택의 실질적 기준이 되었습니다. OpenAI API(`/v1/chat/completions`, `/v1/responses`)와 Anthropic Messages API(`/v1/messages`)는 스트리밍 SSE 이벤트, Tool Calling 스키마, `<think>` 추론 블록, 프롬프트 캐시 지시자(`cache_control`) 처리 방식이 달라 중간 변환 프록시를 끼우면 도구 호출 손상과 캐시 무효화가 빈번합니다.
 
-- **프로토콜 분화 제약**: 코딩 에이전트 생태계는 크게 **OpenAI 호환 API**(`/v1/chat/completions`, `/v1/responses`)와 **Anthropic Messages API**(`/v1/messages`) 두 갈래로 나뉘어 있습니다. 두 규격은 스트리밍 SSE 이벤트 구조, Tool Calling 요청/응답 스키마, `<think>` 추론 블록 분리 방식, 프롬프트 캐시 지시자(`cache_control`) 처리 방식이 서로 다릅니다.
-- **변환 프록시의 한계**: OpenAI API만 지원하는 엔진 앞에 비공식 변환 프록시를 끼워 Anthropic 기반 에이전트를 연결하면, 멀티턴 도구 호출 인자가 손상되거나 스트리밍 청크가 유실되고, 무엇보다 Prefix Cache 경계 정보가 전달되지 않아 Warm TTFT 이점이 사라지는 문제가 자주 발생합니다.
-- **듀얼 API 네이티브 지원으로의 수렴**: 이 문제를 줄이기 위해 `oMLX`, `vLLM`, `SGLang`, `llama-server`, `Ollama`, `Basalt` 등 최신 로컬 서빙 엔진들은 서버 내부에서 **OpenAI와 Anthropic Messages API를 동시에 네이티브 노출**하는 방향으로 수렴하고 있습니다. 엔진이 두 프로토콜을 직접 해석하면 에이전트별 도구 스키마와 시스템 프롬프트 접두사를 캐시 친화적으로 보존할 수 있습니다.
+![비공식 변환 프록시 경유 방식과 엔진 네이티브 OpenAI 및 Anthropic 듀얼 API 호환 방식 비교](img/dual-api-native-vs-proxy.svg)
+
+이 문제를 없애기 위해 `oMLX`, `vLLM`, `SGLang`, `llama-server`, `Ollama`, `Basalt` 등 최신 로컬 서빙 엔진들은 서버 내부에서 **OpenAI와 Anthropic Messages API를 동시에 네이티브 노출**해 에이전트별 도구 스키마와 시스템 프롬프트 접두사를 캐시 친화적으로 보존하는 방향으로 수렴하고 있습니다.
 
 <details>
 <summary>이 절의 주요 용어</summary>

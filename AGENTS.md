@@ -4,7 +4,7 @@
 
 ## 1. 작성 절차
 - 새 문서를 쓰거나 기존 문서를 분리·개편할 때는 **본문 작성 전에 소주제(목차) 목록을 먼저 제안**해 점검받는다.
-- 주제가 커서 기초와 심화(응용·서비스 비교)로 나뉠 때는 `basics.md` + `applied.md` 또는 `comparison.md`로 분리하고, 두 문서 상·하단에 상호 링크를 건다.
+- 주제가 커서 기초와 심화(응용·서비스 비교)로 나뉠 때는 `basics.md` + `applied.md` 또는 `comparison.md`로 분리하고, `_config.yml` `defaults`(`series`)·`_data/series.yml`·Front Matter `series_order`로 묶어 `_includes/series-nav.html`이 상·하단 탐색을 자동 렌더링하게 한다(본문 상단 수동 시리즈 안내문 중복 작성 금지).
 
 ## 2. 기초 문서 기본 흐름 (Zoom-out → Zoom-in → Zoom-out)
 각 편은 그 문서 한 편만 열어도 큰 그림이 머릿속에 그려지도록 **초반 전체 지도 → 중간 원리·부품 확대 → 후반 진단·선택 마무리** 골격을 따른다.

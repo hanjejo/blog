@@ -5,6 +5,7 @@ updated: "2026-12-29 08:55"
 tags:
   - 관측성
   - 분산 추적
+series_order: 2
 ---
 
 # 추적성 스택 비교와 도입 기준: Grafana LGTM vs ClickHouse(SigNoz) vs ELK+Jaeger vs 상용 SaaS

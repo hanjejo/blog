@@ -1,10 +1,31 @@
 theme: jekyll-theme-primer
 title: blog
-description: AI 에이전트, RAG, 온톨로지 등 기술 주제를 정리하는 블로그
+description: 필요한 내용을 정리한 블로그
 lang: ko
 plugins:
   - jekyll-default-layout
   - jekyll-relative-links
+defaults:
+  - scope:
+      path: "testing"
+    values:
+      series: "테스트"
+  - scope:
+      path: "ddd"
+    values:
+      series: "DDD"
+  - scope:
+      path: "rag"
+    values:
+      series: "RAG"
+  - scope:
+      path: "ontology"
+    values:
+      series: "온톨로지"
+  - scope:
+      path: "observability"
+    values:
+      series: "관측성"
 exclude:
   - scripts
   - tests

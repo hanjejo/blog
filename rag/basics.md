@@ -4,6 +4,7 @@ description: RAG의 동작 원리와 파싱·청킹·임베딩·벡터 검색·�
 updated: "2026-12-27 23:25"
 tags:
   - RAG
+series_order: 1
 ---
 
 # RAG 기본기 정리: 파싱·청킹·임베딩·검색·리랭킹·생성

@@ -1,11 +1,16 @@
 ---
 title: "AI 코딩 시대의 테스트 전략: 비결정적 코드를 결정적으로 검증하기"
 description: 비결정적인 AI 코딩 에이전트가 작성한 코드가 운영까지 안전하게 도달하도록, 빌드타임·커밋 전·PR 리뷰(UI GIF)·스테이징·배포 직후·주기적 배치 6개 관문을 하나의 흐름으로 연결해 정리합니다.
-updated: "2026-12-29 08:38"
+updated: "2026-12-29 11:55"
 tags:
   - AI 에이전트
   - 테스트
   - 아키텍처
+related:
+  - testing/basics.html
+  - testing/practical.html
+  - architecture/di-hexagonal-clean.html
+series_order: 3
 ---
 
 # AI 코딩 시대의 테스트 전략: 비결정적 코드를 결정적으로 검증하기
@@ -310,11 +315,3 @@ on:
 1. **1·2관문 심화 *(예정)***: 아키텍처 경계 규칙, Test Double 5종과 Fake 우선 설계, 비결정성(`Clock`·`IdGenerator`) 격리, 실용 TDD와 변이 테스트 구축
 2. **3·4관문 심화 *(예정)***: Testcontainers 워커별 데이터 격리, 권한/IDOR 테스트 템플릿, 의도 검증 E2E와 Holdout 분리, **PR 단위 UI 직접 테스트 GIF 자동화 파이프라인**
 3. **5·6관문 심화 *(예정)***: 카나리·스모크 자동 롤백 게이트, 보안 린트(SAST)·CVE(SCA) 크론, k6 기반 부하 테스트 4종과 p99 포화 임계점 분석
-
-> **함께 읽으면 좋은 글**
-> - 기초 개념 편: [테스트 기초 개념 정리: 테스트 종류 · 기법 · Test Double · 품질 기준](basics.md)
-> - 실전 가이드 편: [테스트 실전 가이드: 무엇을 테스트하고 어떻게 짤 것인가](practical.md)
-> - 1·2관문 경계 규칙과 Fake 주입의 기반 구조: [의존성과 경계 설계: DI·헥사고날·클린 아키텍처](../architecture/di-hexagonal-clean.md)
-> - 도메인 불변식과 애그리거트 트랜잭션 경계: [DDD 전술 설계와 실무 적용: Entity·VO·Aggregate·Outbox·헥사고날](../ddd/tactical.md)
-> - 비동기 이벤트 스키마 계약과 멱등성·Outbox 검증: [실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기](../eda/eda.md)
-> - AI 코딩 에이전트의 하네스 피드백 루프 원리: [AI 에이전트 정리](../ai-agent/ai-agent.md)

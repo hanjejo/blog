@@ -4,6 +4,7 @@ description: CRUD 중심 설계의 한계에서 출발해 유비쿼터스 언어
 updated: "2026-12-27 23:27"
 tags:
   - DDD
+series_order: 1
 ---
 
 # DDD 기초와 전략 설계: 유비쿼터스 언어·서브도메인·바운디드 컨텍스트·컨텍스트 맵

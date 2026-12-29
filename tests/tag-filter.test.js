@@ -457,6 +457,8 @@ describe('블로그 포스트 Front Matter 메타데이터', () => {
       'ddd/tactical.md',
       'eda/eda.md',
       'llm-serving/performance-evaluation.md',
+      'observability/basics.md',
+      'observability/comparison.md',
       'ontology/basics.md',
       'ontology/comparison.md',
       'rag/basics.md',

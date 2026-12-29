@@ -1,10 +1,12 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (1): 초기 로컬 실행과 다중 서빙 — llama.cpp·Ollama·vLLM·SGLang"
 description: 로컬 LLM 추론 스택 4계층 구조와 물리적 제약(Prefill·Decode·메모리 계층·FlashAttention)에서 출발해 1기(llama.cpp·Ollama)와 2기(vLLM·SGLang) 추론 엔진의 설계 원리를 정리합니다.
-updated: "2026-12-29 12:17"
+updated: "2026-12-29 12:23"
 tags:
   - LLM 서빙
   - 추론 엔진
+related:
+  - llm-serving/performance-evaluation.html
 series_order: 1
 ---
 
@@ -15,10 +17,6 @@ series_order: 1
 
 * 목차
 {:toc}
-
-> **로컬 LLM 추론 엔진 정리 시리즈**
-> **1편: 초기 로컬 실행과 다중 서빙** (현재 글) · [2편: 추론 병목과 핵심 기법](engines-2-core-techniques.md) · [3편: 하드웨어 특화 엔진과 메모리 티어링](engines-3-hardware-specialized.md) · [4편: 대표 엔진 비교와 선택 기준](engines-4-selection-guide.md)
-> 지표 해석(TTFT·`pp`/`tg`), 메모리 예산 계산, 양자화 포맷 비교는 [로컬 LLM 서빙 성능 평가](performance-evaluation.md)에서 먼저 다루었습니다.
 
 ---
 
@@ -186,9 +184,3 @@ LLM 추론은 물리적 병목이 서로 다른 두 단계로 나뉩니다.
 하지만 2024년 이후 오픈 모델이 **수백 B급 대형 MoE**로 커지고, 사용 패턴이 **수십~수백 K 컨텍스트의 코딩 에이전트**로 이동하면서 2기 최적화만으로는 넘기 어려운 세 가지 새로운 병목(KV 용량 증가, VRAM을 초과하는 가중치, 디코드 대역폭 한계)이 전면화되었습니다.
 
 다음 [2편: 추론 병목과 핵심 기법 — MoE·MTP·Engram·DFlash](engines-2-core-techniques.md)에서는 이 세 가지 병목을 완화하기 위해 등장한 모델·추론 기법들의 원리를 정리합니다.
-
----
-
-> **시리즈 이어서 보기**
-> **1편: 초기 로컬 실행과 다중 서빙** (현재 글) → [2편: 추론 병목과 핵심 기법](engines-2-core-techniques.md) → [3편: 하드웨어 특화 엔진과 메모리 티어링](engines-3-hardware-specialized.md) → [4편: 대표 엔진 비교와 선택 기준](engines-4-selection-guide.md)
-> 성능 측정과 예산 산정은 [로컬 LLM 서빙 성능 평가](performance-evaluation.md)를 함께 참고하세요.

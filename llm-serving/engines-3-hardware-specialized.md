@@ -1,10 +1,12 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (3): 하드웨어 특화 엔진과 메모리 티어링 — MLX·oMLX·Basalt"
 description: Apple Silicon(Unified Memory)과 NVIDIA Blackwell(고정 VRAM·NVFP4)의 물리적 차이에서 출발해 3기 가교(MLX·KTransformers)와 4기 하드웨어 특화 엔진(oMLX·Basalt), 그리고 코딩 에이전트 시대의 듀얼 API 호환을 정리합니다.
-updated: "2026-12-29 12:17"
+updated: "2026-12-29 12:23"
 tags:
   - LLM 서빙
   - 추론 엔진
+related:
+  - llm-serving/performance-evaluation.html
 series_order: 3
 ---
 
@@ -15,10 +17,6 @@ series_order: 3
 
 * 목차
 {:toc}
-
-> **로컬 LLM 추론 엔진 정리 시리즈**
-> [1편: 초기 로컬 실행과 다중 서빙](engines-1-dawn-and-serving.md) · [2편: 추론 병목과 핵심 기법](engines-2-core-techniques.md) · **3편: 하드웨어 특화 엔진과 메모리 티어링** (현재 글) · [4편: 대표 엔진 비교와 선택 기준](engines-4-selection-guide.md)
-> 장비별 메모리 안전선과 실전 서빙 계산 예시는 [로컬 LLM 서빙 성능 평가](performance-evaluation.md)를 함께 참고하세요.
 
 ---
 
@@ -80,14 +78,14 @@ series_order: 3
 - **동작 원리**:
   - **Unified Memory ↔ NVMe SSD KV 캐시 티어링**: 모델 가중치는 통합 메모리에 고정해 두고, 현재 활성화된 세션의 Hot KV 캐시는 통합 메모리(Tier 1)에 유지합니다. 메모리 예산이 차거나 세션이 유휴 상태가 되면, Prefix KV 캐시를 버리는 대신 블록 단위로 내장 **NVMe SSD(Tier 2)**에 저장합니다. 나중에 같은 코드베이스나 대화 세션이 재개되면, 수십 초가 걸리는 프리필 재계산 대신 SSD에서 KV 블록을 고속으로 읽어 들여 Warm TTFT에 가까운 응답 속도를 회복합니다.
   - **Continuous Batching**: 여러 에이전트 창이나 백그라운드 도구 호출이 동시에 들어와도 요청을 순차 대기시키지 않고 연속 배칭으로 묶어 처리합니다.
-  - **MTP · Splash/DFlash 연계**: 어텐션 경로 최적화와 함께, 모델이 지원하는 경우 내장 `MTP` 헤드 및 Block Diffusion 기반 `DFlash` 추측 디코딩을 연계해 디코드(`tg`) 대역폭 제약과 에이전트 반복 턴 지연을 함께 낮춥니다.
+  - **MTP · DFlash 추측 디코딩 연계**: 장문 어텐션 커널 최적화와 함께, 모델이 지원하는 경우 내장 `MTP` 헤드 및 Block Diffusion 기반 `DFlash` 추측 디코딩을 연계해 디코드(`tg`) 대역폭 제약과 에이전트 반복 턴 지연을 함께 낮춥니다.
 - **대표 역할**: Apple Silicon 장비에서 단일 테스트는 `mlx-lm`으로 충분하지만, 장문 컨텍스트를 오가는 멀티세션 코딩 에이전트 서버를 상시 운영할 때 `oMLX`가 핵심 선택지가 됩니다.
 
 <details>
 <summary>이 절의 주요 용어</summary>
 <ul>
   <li><strong>KV 캐시 티어링 (KV Cache Tiering)</strong>: 활성 KV 캐시는 고속 주 메모리에 두고, 유휴·장기 세션의 Prefix KV 블록은 NVMe SSD 같은 하위 계층으로 내려 보존했다가 재사용하는 계층화 기법</li>
-  <li><strong>Splash / DFlash 연계</strong>: 장문 어텐션 커널 최적화와 Block Diffusion 기반 병렬 추측 디코딩(<code>DFlash</code>)을 결합해 프리필과 디코드 지연을 함께 줄이는 서빙 가속 구성</li>
+  <li><strong>MTP · DFlash 추측 디코딩 연계</strong>: 내장 다중 토큰 예측 헤드(<code>MTP</code>)와 Block Diffusion 기반 병렬 드래프터(<code>DFlash</code>)를 결합해 디코드 대역폭 병목을 우회하는 가속 구성</li>
 </ul>
 </details>
 
@@ -149,15 +147,9 @@ series_order: 3
 |---|---|---|---|
 | **3기 가교 (Apple)** | `MLX` (`mlx-lm`) | 기존 프레임워크의 통합 메모리 복사 오버헤드 | Zero-copy 통합 메모리 배열 · Lazy Evaluation · MLX 양자화 |
 | **3기 가교 (이종)** | `KTransformers` | 단일 VRAM을 초과하는 대형 MoE | Attention은 GPU, Cold MoE 전문가는 CPU(AVX-512/AMX) 분담 |
-| **4기 Apple Silicon** | `oMLX` | 긴 프리필 지연 · 다세션 KV와 OS 메모리 경합 | Unified Memory ↔ NVMe SSD KV 티어링 · 연속 배칭 · MTP·Splash/DFlash |
+| **4기 Apple Silicon** | `oMLX` | 긴 프리필 지연 · 다세션 KV와 OS 메모리 경합 | Unified Memory ↔ NVMe SSD KV 티어링 · 연속 배칭 · MTP·DFlash |
 | **4기 Blackwell** | `Basalt` (구 `Strata`) | 고정 VRAM 한계 · 구세대 호환 오버헤드 | Blackwell 전용 네이티브 `NVFP4`/`.basalt` · 3단계 가중치 티어링 · MTP |
 
 이제 1기부터 4기까지 대표 엔진 6종(`llama.cpp`, `Ollama`, `vLLM`, `SGLang`, `MLX/oMLX`, `Basalt`)의 계보와 원리가 모두 모였습니다.
 
 마지막 [4편: 대표 엔진 비교와 선택 기준](engines-4-selection-guide.md)에서는 6종 엔진을 한눈에 비교하고, 내 하드웨어·워크로드에 맞는 선택 흐름도, 엔진 교체가 쉬운 TypeScript 클라이언트 구성, 그리고 실무 실패 패턴 진단표를 정리합니다.
-
----
-
-> **시리즈 이어서 보기**
-> [1편: 초기 로컬 실행과 다중 서빙](engines-1-dawn-and-serving.md) · [2편: 추론 병목과 핵심 기법](engines-2-core-techniques.md) ← **3편: 하드웨어 특화 엔진과 메모리 티어링** (현재 글) → [4편: 대표 엔진 비교와 선택 기준](engines-4-selection-guide.md)
-> 장비별 메모리 예산과 성능 측정 방법은 [로컬 LLM 서빙 성능 평가](performance-evaluation.md)를 참고하세요.

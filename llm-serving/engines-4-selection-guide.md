@@ -1,10 +1,12 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (4): 대표 엔진 비교와 선택 기준"
 description: 대표 로컬 LLM 추론 엔진 6종(llama.cpp·Ollama·vLLM·SGLang·MLX/oMLX·Basalt)을 종합 비교하고, 하드웨어·병목별 선택 흐름도, 엔진 교체 가능한 TypeScript 클라이언트 구조, 실무 실패 패턴 진단표를 정리합니다.
-updated: "2026-12-29 12:17"
+updated: "2026-12-29 12:23"
 tags:
   - LLM 서빙
   - 추론 엔진
+related:
+  - llm-serving/performance-evaluation.html
 series_order: 4
 ---
 
@@ -16,10 +18,6 @@ series_order: 4
 * 목차
 {:toc}
 
-> **로컬 LLM 추론 엔진 정리 시리즈**
-> [1편: 초기 로컬 실행과 다중 서빙](engines-1-dawn-and-serving.md) · [2편: 추론 병목과 핵심 기법](engines-2-core-techniques.md) · [3편: 하드웨어 특화 엔진과 메모리 티어링](engines-3-hardware-specialized.md) · **4편: 대표 엔진 비교와 선택 기준** (현재 글)
-> 선택한 엔진을 실제 장비에서 검증하는 지표와 절차는 [로컬 LLM 서빙 성능 평가](performance-evaluation.md)로 이어집니다.
-
 ---
 
 ## 1. 대표 엔진 6종 종합 비교표
@@ -28,12 +26,12 @@ series_order: 4
 
 | 엔진 | 주 대상 하드웨어 | 핵심 포맷 · 양자화 | 메모리 · KV 전략 | 다중 서빙 · 배칭 | 주요 가속 · 특화 기능 | API 호환 | 가장 적합한 시나리오 |
 |---|---|---|---|---|---|---|---|
-| **`llama.cpp`** (`llama-server`) | CPU · 구세대/최신 GPU · Apple Silicon (범용) | `GGUF` (`Q4_K_M`, 동적 혼합 `UD`/`IQ`) | `mmap` 로딩 · 부분 레이어/MoE 오프로딩 · Q8 KV | 병렬 슬롯 지원 (중·저동시성) | 광범위한 모델 즉시 지원 · 세밀한 CLI 제어 | OpenAI · Anthropic | 이종 OS·구세대 GPU·CPU 혼합 환경, 세밀한 로컬 튜닝 |
-| **`Ollama`** | 개인 PC · 노트북 · Mac (범용) | `GGUF` 기반 자체 레지스트리 (`Modelfile`) | 요청 시 자동 적재 · `keep_alive` 자동 언로딩 | 기본 단일~소수 요청 중심 | 설치·모델 전환 UX 단순화 | OpenAI · Anthropic · 자체 API | 빠른 로컬 설치·실험, 개인 개발자 보조 도구 |
-| **`vLLM`** | NVIDIA · AMD 서버 GPU (멀티 GPU) | `Safetensors` · `FP8` · `AWQ` · `NVFP4`/`MXFP4` | `PagedAttention` · Automatic Prefix Caching · `FP8` KV | **Continuous Batching** · `Chunked Prefill` · `TP`/`DP` | 넓은 모델 생태계 · `MTP`·추측 디코딩 지원 | OpenAI · Anthropic | 사내 공용 다중 서빙 API 서버, 멀티 GPU 운영 |
-| **`SGLang`** | NVIDIA · AMD 서버 GPU (멀티 GPU) | `Safetensors` · `FP8` · `AWQ` · `NVFP4`/`MXFP4` | **`RadixAttention`** (접두사 트리 · LRU 유지) | **Continuous Batching** · 낮은 스케줄러 오버헤드 · `TP`/`DP` | FSM 기반 고속 제약 디코딩 · `MTP`/`DFlash` 지원 | OpenAI · Anthropic | 긴 공통 접두사 에이전트 서버, JSON·Tool Calling 집중 |
-| **`MLX` / `oMLX`** | **Apple Silicon** (Unified Memory) | `MLX` 4-bit/8-bit 그룹 양자화 | Unified Memory 상주 + **`oMLX` NVMe SSD KV 티어링** | `mlx-lm`(단독) / **`oMLX`(Continuous Batching)** | Metal 네이티브 · `MTP`·Splash/`DFlash` 연계 | OpenAI · Anthropic (`oMLX`) | Mac 기반 장문 코딩 에이전트, 다세션 상시 로컬 서버 |
-| **`Basalt`** (구 `Strata`) | **NVIDIA Blackwell 전용** (RTX 50 · PRO 6000 · Spark) | 전용 **`.basalt`** (네이티브 **`NVFP4`**) | **VRAM ↔ RAM ↔ SSD 3단계 가중치 티어링** (MoE·Engram) | 단일~소규모 워크스테이션 중심 | 구세대 호환 포기 · 네이티브 `NVFP4` · Engram 프리페치 · `MTP` | OpenAI · Anthropic | 단일·소형 Blackwell에서 VRAM 초과 초대형 MoE·Engram 구동 |
+| **`llama.cpp`** (`llama-server`) | CPU · 구세대/최신 GPU · Apple Silicon (범용) | `GGUF` (`Q4_K_M`, 동적 혼합 `UD`/`IQ`) | `mmap` 로딩 · 부분 레이어/MoE 오프로딩 · Q8 KV | 병렬 슬롯 지원 (중·저동시성) | 광범위한 모델 즉시 지원 · 세밀한 CLI 제어 | OpenAI (기본) · Anthropic (지원) | 이종 OS·구세대 GPU·CPU 혼합 환경, 세밀한 로컬 튜닝 |
+| **`Ollama`** | 개인 PC · 노트북 · Mac (범용) | `GGUF` 기반 자체 레지스트리 (`Modelfile`) | 요청 시 자동 적재 · `keep_alive` 자동 언로딩 | 기본 단일~소수 요청 중심 | 설치·모델 전환 UX 단순화 | OpenAI (기본) · Anthropic (지원) · 자체 API | 빠른 로컬 설치·실험, 개인 개발자 보조 도구 |
+| **`vLLM`** | NVIDIA · AMD 서버 GPU (멀티 GPU) | `Safetensors` · `FP8` · `AWQ` · `NVFP4`/`MXFP4` | `PagedAttention` · Automatic Prefix Caching · `FP8` KV | **Continuous Batching** · `Chunked Prefill` · `TP`/`DP` | 넓은 모델 생태계 · `MTP`·추측 디코딩 지원 | OpenAI (기본) · Anthropic (지원) | 사내 공용 다중 서빙 API 서버, 멀티 GPU 운영 |
+| **`SGLang`** | NVIDIA · AMD 서버 GPU (멀티 GPU) | `Safetensors` · `FP8` · `AWQ` · `NVFP4`/`MXFP4` | **`RadixAttention`** (접두사 트리 · LRU 유지) | **Continuous Batching** · 낮은 스케줄러 오버헤드 · `TP`/`DP` | FSM 기반 고속 제약 디코딩 · `MTP`/`DFlash` 지원 | OpenAI (기본) · Anthropic (지원) | 긴 공통 접두사 에이전트 서버, JSON·Tool Calling 집중 |
+| **`MLX` / `oMLX`** | **Apple Silicon** (Unified Memory) | `MLX` 4-bit/8-bit 그룹 양자화 | Unified Memory 상주 + **`oMLX` NVMe SSD KV 티어링** | `mlx-lm`(단독) / **`oMLX`(Continuous Batching)** | Metal 네이티브 · `MTP`·`DFlash` 연계 | OpenAI · Anthropic (`oMLX` 지원) | Mac 기반 장문 코딩 에이전트, 다세션 상시 로컬 서버 |
+| **`Basalt`** (구 `Strata`) | **NVIDIA Blackwell 전용** (RTX 50 · PRO 6000 · Spark) | 전용 **`.basalt`** (네이티브 **`NVFP4`**) | **VRAM ↔ RAM ↔ SSD 3단계 가중치 티어링** (MoE·Engram) | 단일~소규모 워크스테이션 중심 | 구세대 호환 포기 · 네이티브 `NVFP4` · Engram 프리페치 · `MTP` | OpenAI (기본) · Anthropic (지원) | 단일·소형 Blackwell에서 VRAM 초과 초대형 MoE·Engram 구동 |
 
 ### 엔진별 경계 조건 (피해야 할 조합)
 
@@ -202,12 +200,3 @@ const blackwellWorkstationConfig: LocalLlmEndpointConfig = {
 3. **하드웨어와 병목에 맞는 엔진을 고른다**: 범용·구세대·CPU는 `llama.cpp`/`Ollama`, 사내 멀티 GPU 다중 서빙은 `vLLM`/`SGLang`, Apple Silicon 장문 코딩 에이전트는 `MLX`/`oMLX`, NVIDIA Blackwell 초대형 MoE·Engram은 `Basalt`로 역할이 나뉩니다.
 
 엔진 후보를 1~2개로 좁혔다면, 마지막 단계는 내 장비에서 실제 워크로드로 숫자와 품질을 검증하는 일입니다. 구체적인 TTFT·`pp`/`tg` 측정 절차, 32K~240K 컨텍스트별 메모리 예산 계산, 골든 셋 JSON·Tool Calling 품질 체크, 30분 발열 테스트 체크리스트는 [로컬 LLM 서빙 성능 평가](performance-evaluation.md)에서 이어서 확인할 수 있습니다.
-
----
-
-> **시리즈 전체 목차**
-> [1편: 초기 로컬 실행과 다중 서빙 — llama.cpp·Ollama·vLLM·SGLang](engines-1-dawn-and-serving.md)
-> [2편: 추론 병목과 핵심 기법 — MoE·MTP·Engram·DFlash](engines-2-core-techniques.md)
-> [3편: 하드웨어 특화 엔진과 메모리 티어링 — MLX·oMLX·Basalt](engines-3-hardware-specialized.md)
-> **4편: 대표 엔진 비교와 선택 기준** (현재 글)
-> 연관 문서: [로컬 LLM 서빙 성능 평가: TTFT·프리필·디코드·컨텍스트·동시성](performance-evaluation.md)

@@ -1,10 +1,12 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (2): 추론 병목과 핵심 기법 — MoE·MTP·Engram·DFlash"
 description: 대형 MoE 모델과 장문 코딩 에이전트 시대에 등장한 KV 축소(MLA·KV 양자화·Linear 하이브리드), 가중치 분리(MoE·Engram), 디코드 가속(MTP·DFlash), 저정밀 연산(FP8·FP4) 원리를 정리합니다.
-updated: "2026-12-29 12:17"
+updated: "2026-12-29 12:23"
 tags:
   - LLM 서빙
   - 추론 엔진
+related:
+  - llm-serving/performance-evaluation.html
 series_order: 2
 ---
 
@@ -15,10 +17,6 @@ series_order: 2
 
 * 목차
 {:toc}
-
-> **로컬 LLM 추론 엔진 정리 시리즈**
-> [1편: 초기 로컬 실행과 다중 서빙](engines-1-dawn-and-serving.md) · **2편: 추론 병목과 핵심 기법** (현재 글) · [3편: 하드웨어 특화 엔진과 메모리 티어링](engines-3-hardware-specialized.md) · [4편: 대표 엔진 비교와 선택 기준](engines-4-selection-guide.md)
-> 지표·메모리 예산·양자화 포맷 비교의 세부 내용은 [로컬 LLM 서빙 성능 평가](performance-evaluation.md)를 참고하세요.
 
 ---
 
@@ -183,9 +181,3 @@ series_order: 2
 이 기법들이 본격화되면서, 모든 하드웨어를 하나의 범용 엔진으로 덮는 대신 **Apple Silicon의 통합 메모리 + 고속 내장 SSD**와 **NVIDIA Blackwell의 네이티브 NVFP4 + 고정 VRAM + PCIe 계층**에 각각 특화된 3기·4기 엔진들이 등장하게 됩니다.
 
 다음 [3편: 하드웨어 특화 엔진과 메모리 티어링 — MLX·oMLX·Basalt](engines-3-hardware-specialized.md)에서는 이 기법들이 실제 하드웨어 전용 엔진에 어떻게 구현되었는지 살펴봅니다.
-
----
-
-> **시리즈 이어서 보기**
-> [1편: 초기 로컬 실행과 다중 서빙](engines-1-dawn-and-serving.md) ← **2편: 추론 병목과 핵심 기법** (현재 글) → [3편: 하드웨어 특화 엔진과 메모리 티어링](engines-3-hardware-specialized.md) → [4편: 대표 엔진 비교와 선택 기준](engines-4-selection-guide.md)
-> 성능 측정과 양자화 포맷 비교는 [로컬 LLM 서빙 성능 평가](performance-evaluation.md)를 함께 참고하세요.

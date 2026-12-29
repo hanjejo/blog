@@ -91,10 +91,12 @@
     let expectTocList = false;
 
     children.forEach(function (node) {
-      // 하단 이전/다음 내비게이션과 관련 문서 추천 섹션은 본문 단계 섹션에 묶이지 않도록 제외한다.
+      // 하단 이전/다음 내비게이션, 시리즈 내비게이션, 관련 문서 추천 섹션은 본문 단계 섹션에 묶이지 않도록 제외한다.
       if (
         node.getAttribute &&
-        (node.getAttribute('data-step-footer') !== null || node.getAttribute('data-related-posts') !== null)
+        (node.getAttribute('data-step-footer') !== null ||
+          node.getAttribute('data-series-nav') !== null ||
+          node.getAttribute('data-related-posts') !== null)
       ) {
         return;
       }

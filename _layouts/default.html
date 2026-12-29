@@ -50,11 +50,13 @@
 
       <div class="post-layout-grid">
         <main class="post-main" data-post-main>
+          {% include series-nav.html position="top" %}
           {{ content }}
           <nav class="step-footer" aria-label="이전 및 다음 단계" data-step-footer hidden>
             <button type="button" class="step-nav-btn" data-step-prev>← 이전 단계</button>
             <button type="button" class="step-nav-btn is-primary" data-step-next>다음 단계 →</button>
           </nav>
+          {% include series-nav.html position="bottom" %}
           <section class="related-posts" aria-labelledby="related-posts-heading" data-related-posts hidden>
             <h2 id="related-posts-heading" class="related-posts-heading">관련 문서 추천</h2>
             <ul class="related-posts-list" role="list" data-related-posts-list></ul>

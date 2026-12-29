@@ -1,10 +1,15 @@
 ---
 title: "테스트 기초 개념 정리: 테스트 종류 · 기법 · Test Double · 품질 기준"
 description: 자동화 테스트의 목적과 분류 두 축(범위 vs 목적), 테스트 피라미드(유닛·통합·E2E·스모크), 테스트 구조와 기법(스위트·AAA·행위 검증·동치 분할·경계값·TDD), 격리와 Test Double 5종, 코드 커버리지와 FIRST 원칙을 핵심 개념 중심으로 정리합니다.
-updated: "2026-12-29 11:45"
+updated: "2026-12-29 11:55"
 tags:
   - 테스트
   - 아키텍처
+related:
+  - testing/practical.html
+  - testing/overview.html
+  - architecture/di-hexagonal-clean.html
+series_order: 1
 ---
 
 # 테스트 기초 개념 정리: 테스트 종류 · 기법 · Test Double · 품질 기준
@@ -279,8 +284,3 @@ Test Double을 쓸 때 가장 중요한 선택은 **상태 검증(Stub · Fake)*
 
 - 이 개념을 실제 프로젝트에서 **무엇을 테스트하고 버릴지, I/O와 로직을 어떻게 쪼개고 실제 HTTP·DB·동시성 통합 테스트를 어떻게 작성할지**는 다음 편인 **[테스트 실전 가이드: 무엇을 테스트하고 어떻게 짤 것인가](practical.md)**에서 이어집니다.
 - 작성한 테스트를 **빌드타임부터 배포 후 배치까지 6개 검증 관문 파이프라인**에 배치하는 전략은 **[AI 코딩 시대의 테스트 전략: 비결정적 코드를 결정적으로 검증하기](overview.md)**에서 다룹니다.
-
-> **함께 읽으면 좋은 글**
-> - 다음 편 (실전 코드 패턴): [테스트 실전 가이드: 무엇을 테스트하고 어떻게 짤 것인가](practical.md)
-> - 심화 편 (AI 시대 파이프라인 전략): [AI 코딩 시대의 테스트 전략: 비결정적 코드를 결정적으로 검증하기](overview.md)
-> - Test Double 주입과 경계 분리의 설계 기반: [의존성과 경계 설계: DI·헥사고날·클린 아키텍처](../architecture/di-hexagonal-clean.md)

@@ -4,6 +4,7 @@ description: Databricks Unity Ontology와 NVIDIA Auto Ontology의 아키텍처, 
 updated: "2026-12-27 23:25"
 tags:
   - 온톨로지
+series_order: 2
 ---
 
 # 온톨로지 서비스 비교: Databricks 유니티 온톨로지 vs NVIDIA 오토 온톨로지

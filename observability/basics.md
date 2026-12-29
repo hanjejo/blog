@@ -5,6 +5,7 @@ updated: "2026-12-29 09:01"
 tags:
   - 관측성
   - 분산 추적
+series_order: 1
 ---
 
 # 관측성과 분산 추적 기초 정리: 3대 시그널·OpenTelemetry·컨텍스트 전파·샘플링

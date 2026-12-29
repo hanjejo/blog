@@ -1,0 +1,10 @@
+테스트:
+  description: "기초 개념 → 실전 코드 패턴 → AI 시대 6개 검증 관문 파이프라인"
+DDD:
+  description: "전략 설계(유비쿼터스 언어·바운디드 컨텍스트) → 전술 설계와 실무 적용"
+RAG:
+  description: "기본 파이프라인(파싱·청킹·검색·생성) → Hybrid·온톨로지 응용 계층"
+온톨로지:
+  description: "기초 개념·OWL/SPARQL 원리 → Databricks vs NVIDIA 서비스 비교"
+관측성:
+  description: "3대 시그널·OpenTelemetry·샘플링 기초 → 추적성 스택 비교와 도입 기준"

@@ -5,6 +5,7 @@ updated: "2026-12-27 23:25"
 tags:
   - RAG
   - 온톨로지
+series_order: 2
 ---
 
 # RAG 응용 계층 정리: Hybrid부터 온톨로지 기반 RAG까지

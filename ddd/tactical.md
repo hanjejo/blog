@@ -4,6 +4,7 @@ description: 바운디드 컨텍스트 내부를 구현하는 Entity, Value Obje
 updated: "2026-12-27 23:27"
 tags:
   - DDD
+series_order: 2
 ---
 
 # DDD 전술 설계와 실무 적용: Entity·VO·Aggregate·Outbox·헥사고날

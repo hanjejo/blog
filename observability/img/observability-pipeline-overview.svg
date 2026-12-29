@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="760" height="353" role="img" aria-label="관측성 4계층 파이프라인 전체 지도: 계측, OpenTelemetry Collector 수집·가공, 저장, 상관 분석">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .stage-blue { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.4; }
+    .stage-purple { fill: #f8f5ff; stroke: #8250df; stroke-width: 1.4; }
+    .stage-green { fill: #f0fbf3; stroke: #1a7f37; stroke-width: 1.4; }
+    .stage-amber { fill: #fffbeb; stroke: #9a6700; stroke-width: 1.4; }
+    .card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.1; }
+    .card-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .card-purple { fill: #f5f0ff; stroke: #8250df; stroke-width: 1.2; }
+    .card-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .card-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .card-gray { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.1; stroke-dasharray: 4 3; }
+    .ctx-bar { fill: #f0f7ff; stroke: #0969da; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .proto { fill: #0969da; font-weight: 600; font-size: 10.5px; }
+    .line-gray { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.8; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .stage-blue { fill: #101722; stroke: #4493f8; }
+      .stage-purple { fill: #181326; stroke: #a371f7; }
+      .stage-green { fill: #0f1f16; stroke: #3fb950; }
+      .stage-amber { fill: #201a0a; stroke: #d29922; }
+      .card { fill: #151b23; stroke: #3d444d; }
+      .card-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .card-purple { fill: #261a44; stroke: #a371f7; }
+      .card-green { fill: #12261e; stroke: #3fb950; }
+      .card-amber { fill: #2b2108; stroke: #d29922; }
+      .card-gray { fill: #161b22; stroke: #6e7681; }
+      .ctx-bar { fill: #0d1d36; stroke: #4493f8; }
+      .h-blue { fill: #58a6ff; }
+      .h-purple { fill: #bc8cff; }
+      .h-green { fill: #3fb950; }
+      .h-amber { fill: #e3b341; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .proto { fill: #58a6ff; }
+      .line-gray { stroke: #9198a1; }
+      .line-blue { stroke: #4493f8; }
+      #arrow-gray path { fill: #9198a1; }
+      #arrow-blue path { fill: #4493f8; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="398" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Stage 1: Instrumentation -->
+    <rect class="stage-blue" x="20" y="20" width="178" height="292" rx="12"/>
+    <text class="h-blue" x="109" y="44">1. 계측 (Instrumentation)</text>
+    <text class="sub" x="109" y="61">애플리케이션 · 인프라 신호 생성</text>
+
+    <rect class="card" x="32" y="76" width="154" height="58" rx="8"/>
+    <text class="title" x="109" y="96" dominant-baseline="central">API · 주문 · 결제 서비스</text>
+    <text class="sub" x="109" y="116" dominant-baseline="central">Auto SDK + Manual Span</text>
+
+    <rect class="card" x="32" y="144" width="154" height="58" rx="8"/>
+    <text class="title" x="109" y="164" dominant-baseline="central">비동기 워커 · 컨슈머</text>
+    <text class="sub" x="109" y="184" dominant-baseline="central">Outbox · 브로커 헤더 전파</text>
+
+    <rect class="card-blue" x="32" y="214" width="154" height="84" rx="8"/>
+    <text class="title" x="109" y="234" dominant-baseline="central">OpenTelemetry SDK</text>
+    <text class="sub" x="109" y="254" dominant-baseline="central">Metrics · Logs · Traces 생성</text>
+    <text class="sub" x="109" y="272" dominant-baseline="central">W3C traceparent 전파</text>
+    <text class="sub" x="109" y="288" dominant-baseline="central">구조화 로그에 trace_id 주입</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line class="line-blue" x1="198" y1="166" x2="232" y2="166" marker-end="url(#arrow-blue)"/>
+    <text class="proto" x="215" y="154">OTLP</text>
+
+    <!-- Stage 2: OTel Collector -->
+    <rect class="stage-purple" x="236" y="20" width="194" height="292" rx="12"/>
+    <text class="h-purple" x="333" y="44">2. 수집 · 가공 (Collector)</text>
+    <text class="sub" x="333" y="61">벤더 중립 표준 파이프라인</text>
+
+    <rect class="card-purple" x="250" y="76" width="166" height="54" rx="8"/>
+    <text class="title" x="333" y="95" dominant-baseline="central">Receivers (수신)</text>
+    <text class="sub" x="333" y="114" dominant-baseline="central">OTLP (gRPC/HTTP) · 스크랩</text>
+
+    <line class="line-gray" x1="333" y1="130" x2="333" y2="148" marker-end="url(#arrow-gray)"/>
+
+    <rect class="card" x="250" y="152" width="166" height="82" rx="8"/>
+    <text class="title" x="333" y="170" dominant-baseline="central">Processors (가공)</text>
+    <text class="sub" x="333" y="189" dominant-baseline="central">memory_limiter · batch</text>
+    <text class="sub" x="333" y="206" dominant-baseline="central">PII 마스킹 · 헬스체크 필터</text>
+    <text class="sub" x="333" y="223" dominant-baseline="central">Tail Sampling · Span Metrics</text>
+
+    <line class="line-gray" x1="333" y1="234" x2="333" y2="250" marker-end="url(#arrow-gray)"/>
+
+    <rect class="card-purple" x="250" y="254" width="166" height="46" rx="8"/>
+    <text class="title" x="333" y="270" dominant-baseline="central">Exporters (전송)</text>
+    <text class="sub" x="333" y="287" dominant-baseline="central">멀티 백엔드 라우팅 · 재시도</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line class="line-blue" x1="430" y1="166" x2="464" y2="166" marker-end="url(#arrow-blue)"/>
+    <text class="proto" x="447" y="154">분배</text>
+
+    <!-- Stage 3: Storage Backends -->
+    <rect class="stage-green" x="468" y="20" width="174" height="292" rx="12"/>
+    <text class="h-green" x="555" y="44">3. 저장 (Storage)</text>
+    <text class="sub" x="555" y="61">신호별 특화 저장소</text>
+
+    <rect class="card-green" x="480" y="76" width="150" height="54" rx="8"/>
+    <text class="title" x="555" y="95" dominant-baseline="central">Metrics (TSDB)</text>
+    <text class="sub" x="555" y="114" dominant-baseline="central">시계열 집계 · Exemplar</text>
+
+    <rect class="card-green" x="480" y="138" width="150" height="54" rx="8"/>
+    <text class="title" x="555" y="157" dominant-baseline="central">Logs (Log Store)</text>
+    <text class="sub" x="555" y="176" dominant-baseline="central">인덱스 · 압축 원문 저장</text>
+
+    <rect class="card-green" x="480" y="200" width="150" height="54" rx="8"/>
+    <text class="title" x="555" y="219" dominant-baseline="central">Traces (Trace Store)</text>
+    <text class="sub" x="555" y="238" dominant-baseline="central">스팬 트리 · 속성 검색</text>
+
+    <rect class="card-gray" x="480" y="262" width="150" height="38" rx="8"/>
+    <text class="sub" x="555" y="281" dominant-baseline="central">Profiling (선택 · CPU/메모리)</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <line class="line-blue" x1="642" y1="166" x2="674" y2="166" marker-end="url(#arrow-blue)"/>
+    <text class="proto" x="658" y="154">조회</text>
+
+    <!-- Stage 4: Correlation & UI -->
+    <rect class="stage-amber" x="678" y="20" width="162" height="292" rx="12"/>
+    <text class="h-amber" x="759" y="44">4. 상관 분석 (UI)</text>
+    <text class="sub" x="759" y="61">장애 탐지 → 원인 특정</text>
+
+    <rect class="card-amber" x="690" y="76" width="138" height="48" rx="8"/>
+    <text class="title" x="759" y="93" dominant-baseline="central">대시보드 · 알람</text>
+    <text class="sub" x="759" y="111" dominant-baseline="central">P99 지연 · 에러율 이상</text>
+
+    <line class="line-gray" x1="759" y1="124" x2="759" y2="140" marker-end="url(#arrow-gray)"/>
+
+    <rect class="card" x="690" y="144" width="138" height="52" rx="8"/>
+    <text class="title" x="759" y="162" dominant-baseline="central">트레이스 워터폴</text>
+    <text class="sub" x="759" y="181" dominant-baseline="central">Exemplar로 병목 스팬 이동</text>
+
+    <line class="line-gray" x1="759" y1="196" x2="759" y2="212" marker-end="url(#arrow-gray)"/>
+
+    <rect class="card" x="690" y="216" width="138" height="52" rx="8"/>
+    <text class="title" x="759" y="234" dominant-baseline="central">스팬 로그 상세</text>
+    <text class="sub" x="759" y="253" dominant-baseline="central">trace_id로 에러 맥락 확인</text>
+
+    <text class="sub" x="759" y="292">1클릭 원인 역추적 완료</text>
+
+    <!-- Bottom Common Context Bar -->
+    <rect class="ctx-bar" x="20" y="328" width="820" height="54" rx="10"/>
+    <text class="h-blue" x="430" y="349">전 계층을 관통하는 공통 상관관계 키 (Common Context &amp; Resource Attributes)</text>
+    <text class="sub" x="430" y="369">trace_id · span_id · service.name · deployment.environment · service.version 이 일치해야 3대 시그널이 하나의 화면으로 연결된다</text>
+  </g>
+</svg>

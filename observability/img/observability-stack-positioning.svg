@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="760" height="353" role="img" aria-label="저장·인덱싱 철학과 운영 모델 2축으로 본 추적성 스택 포지셔닝 맵">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .quad { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 4 4; }
+    .grid { stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 4 4; }
+    .card-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .card-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.5; }
+    .card-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.5; }
+    .card-purple { fill: #fbefff; stroke: #8250df; stroke-width: 1.5; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 13px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 13px; }
+    .axis-label { fill: #1f2328; font-weight: 700; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .axis { stroke: #57606a; stroke-width: 1.8; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .quad { fill: #151b23; stroke: #3d444d; }
+      .grid { stroke: #3d444d; }
+      .card-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .card-green { fill: #12261e; stroke: #3fb950; }
+      .card-amber { fill: #2b2108; stroke: #d29922; }
+      .card-purple { fill: #271052; stroke: #a371f7; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-amber { fill: #d29922; }
+      .h-purple { fill: #bc8cff; }
+      .axis-label { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .axis { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="398" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Plot area -->
+    <rect class="quad" x="114" y="28" width="710" height="284" rx="10"/>
+    <line class="grid" x1="469" y1="28" x2="469" y2="312"/>
+    <line class="grid" x1="114" y1="170" x2="824" y2="170"/>
+
+    <!-- Axes -->
+    <g class="axis" marker-end="url(#arrow)">
+      <line x1="114" y1="312" x2="114" y2="18"/>
+      <line x1="114" y1="312" x2="836" y2="312"/>
+    </g>
+
+    <!-- Y-axis labels -->
+    <text class="sub" x="58" y="44">단일 엔진 ·</text>
+    <text class="sub" x="58" y="59">풀 매니지드 ↑</text>
+    <text class="axis-label" x="58" y="164">운영 모델</text>
+    <text class="sub" x="58" y="182">(관리 단순성)</text>
+    <text class="sub" x="58" y="294">분산 컴포넌트</text>
+    <text class="sub" x="58" y="309">조합형</text>
+
+    <!-- X-axis labels -->
+    <text class="sub" x="230" y="331">Object Storage · 경량 인덱스</text>
+    <text class="sub" x="708" y="331">컬럼형 OLAP · 역인덱스 검색</text>
+    <text class="axis-label" x="469" y="352">저장 · 인덱싱 철학 →</text>
+
+    <!-- Card 1: Commercial SaaS (Top spanning across storage philosophies) -->
+    <rect class="card-purple" x="216" y="42" width="486" height="66" rx="10"/>
+    <text class="h-purple" x="459" y="64">상용 SaaS (Datadog · New Relic · Grafana Cloud)</text>
+    <text class="sub" x="459" y="87">풀 매니지드 운영 · 저장소 추상화 (Grafana Cloud 경량형 ← → Datadog 인덱스형)</text>
+
+    <!-- Card 2: ClickHouse Unified (Mid-Right) -->
+    <rect class="card-green" x="496" y="124" width="306" height="78" rx="10"/>
+    <text class="h-green" x="649" y="147">ClickHouse 통합 (SigNoz · ClickStack)</text>
+    <text class="sub" x="649" y="168">단일 컬럼형 OLAP 엔진 올인원</text>
+    <text class="sub" x="649" y="186">고카디널리티 고속 집계 · 낮은 운영 부담</text>
+
+    <!-- Card 3: Grafana LGTM (Bottom-Left) -->
+    <rect class="card-blue" x="136" y="212" width="306" height="84" rx="10"/>
+    <text class="h-blue" x="289" y="236">Grafana LGTM (Loki · Tempo · Mimir)</text>
+    <text class="sub" x="289" y="257">Object Storage(S3/GCS) + 경량 인덱스</text>
+    <text class="sub" x="289" y="276">초대규모 장기 보관 최저 단가 · 4종 분산 운영</text>
+
+    <!-- Card 4: ELK / OpenSearch + Jaeger (Bottom-Right) -->
+    <rect class="card-amber" x="496" y="216" width="306" height="80" rx="10"/>
+    <text class="h-amber" x="649" y="239">ELK / OpenSearch + Jaeger</text>
+    <text class="sub" x="649" y="260">역인덱스(Inverted Index) + 시그널별 분리 저장소</text>
+    <text class="sub" x="649" y="278">비정형 전문 검색 강점 · 디스크·JVM 부담</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="382">OTel 수집 표준화 이후, 스택의 차이는 백엔드 저장·인덱싱 구조(가로축)와 운영 모델(세로축)에서 갈린다</text>
+  </g>
+</svg>

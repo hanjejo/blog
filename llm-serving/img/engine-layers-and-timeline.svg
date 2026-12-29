@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="760" height="389" role="img" aria-label="로컬 LLM 추론 스택 4계층 구조와 2023년부터 2026년까지 추론 엔진 4기 발전 타임라인">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .box-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .box-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .box-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.2; }
+    .box-purple { fill: #f5f0ff; stroke: #8250df; stroke-width: 1.2; }
+    .card-white { fill: #ffffff; stroke: #8c959f; stroke-width: 1.1; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .lbl-blue { fill: #0969da; font-weight: 700; font-size: 11.5px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 11.5px; }
+    .lbl-amber { fill: #9a6700; font-weight: 700; font-size: 11.5px; }
+    .lbl-purple { fill: #8250df; font-weight: 700; font-size: 11.5px; }
+    .line-gray { stroke: #57606a; stroke-width: 1.4; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.8; fill: none; }
+    .dot-blue { fill: #0969da; }
+    .dot-green { fill: #1a7f37; }
+    .dot-amber { fill: #9a6700; }
+    .dot-purple { fill: #8250df; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #151b23; stroke: #3d444d; }
+      .box-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .box-green { fill: #12261e; stroke: #3fb950; }
+      .box-amber { fill: #2b2108; stroke: #d29922; }
+      .box-purple { fill: #1e1633; stroke: #a371f7; }
+      .card-white { fill: #0d1117; stroke: #6e7681; }
+      .h-title { fill: #e6edf3; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .lbl-blue { fill: #58a6ff; }
+      .lbl-green { fill: #3fb950; }
+      .lbl-amber { fill: #e3b341; }
+      .lbl-purple { fill: #bc8cff; }
+      .line-gray { stroke: #8b949e; }
+      .line-blue { stroke: #4493f8; }
+      .dot-blue { fill: #4493f8; }
+      .dot-green { fill: #3fb950; }
+      .dot-amber { fill: #d29922; }
+      .dot-purple { fill: #a371f7; }
+      #arrow-gray path { fill: #8b949e; }
+      #arrow-blue path { fill: #4493f8; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="438" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Section: 4-Layer Architecture -->
+    <rect class="panel" x="22" y="18" width="816" height="148" rx="12"/>
+    <text class="h-title" x="196" y="42">로컬 LLM 추론 스택 4계층 구조</text>
+
+    <!-- Layer 1 -->
+    <rect class="box-blue" x="40" y="58" width="174" height="92" rx="9"/>
+    <text class="lbl-blue" x="127" y="79">1. 모델 · 양자화 포맷</text>
+    <text class="title" x="127" y="99">가중치 저장 규격</text>
+    <text class="sub" x="127" y="118">Safetensors · GGUF</text>
+    <text class="sub" x="127" y="135">MLX · NVFP4(.basalt)</text>
+
+    <line class="line-gray" x1="214" y1="104" x2="238" y2="104" marker-end="url(#arrow-gray)"/>
+
+    <!-- Layer 2 -->
+    <rect class="box-green" x="242" y="58" width="174" height="92" rx="9"/>
+    <text class="lbl-green" x="329" y="79">2. 추론 런타임 · 커널</text>
+    <text class="title" x="329" y="99">행렬 연산 · 메모리 제어</text>
+    <text class="sub" x="329" y="118">llama.cpp(ggml) · MLX</text>
+    <text class="sub" x="329" y="135">CUDA · Metal · FlashAttn</text>
+
+    <line class="line-gray" x1="416" y1="104" x2="440" y2="104" marker-end="url(#arrow-gray)"/>
+
+    <!-- Layer 3 -->
+    <rect class="box-amber" x="444" y="58" width="174" height="92" rx="9"/>
+    <text class="lbl-amber" x="531" y="79">3. 서빙 엔진 · 런처</text>
+    <text class="title" x="531" y="99">스케줄링 · KV 관리 · API</text>
+    <text class="sub" x="531" y="118">Ollama · vLLM · SGLang</text>
+    <text class="sub" x="531" y="135">oMLX · Basalt</text>
+
+    <line class="line-gray" x1="618" y1="104" x2="642" y2="104" marker-end="url(#arrow-gray)"/>
+
+    <!-- Layer 4 -->
+    <rect class="box-purple" x="646" y="58" width="174" height="92" rx="9"/>
+    <text class="lbl-purple" x="733" y="79">4. 클라이언트 · 에이전트</text>
+    <text class="title" x="733" y="99">OpenAI · Anthropic API</text>
+    <text class="sub" x="733" y="118">IDE 플러그인 · CLI 에이전트</text>
+    <text class="sub" x="733" y="135">사내 웹앱 · 워크플로</text>
+
+    <!-- Bottom Section: 2023-2026 Timeline -->
+    <rect class="panel" x="22" y="182" width="816" height="240" rx="12"/>
+    <text class="h-title" x="228" y="206">2023 ~ 2026 로컬 LLM 추론 엔진 4기 발전 흐름</text>
+
+    <!-- Timeline Axis -->
+    <line class="line-blue" x1="56" y1="242" x2="806" y2="242" marker-end="url(#arrow-blue)"/>
+
+    <!-- Phase 1 -->
+    <circle class="dot-blue" cx="134" cy="242" r="6"/>
+    <text class="lbl-blue" x="134" y="229">2023 · 1기</text>
+    <rect class="card-white" x="42" y="260" width="184" height="146" rx="9"/>
+    <text class="title" x="134" y="282">초기 로컬 실행</text>
+    <text class="lbl-blue" x="134" y="302">llama.cpp · Ollama</text>
+    <text class="sub" x="134" y="324">• C/C++ 단일 바이너리</text>
+    <text class="sub" x="134" y="342">• GGUF 4-bit 양자화</text>
+    <text class="sub" x="134" y="360">• 노트북 단독 실행 대중화</text>
+    <text class="sub" x="134" y="384">초점: 진입 장벽 해소</text>
+
+    <!-- Phase 2 -->
+    <circle class="dot-green" cx="332" cy="242" r="6"/>
+    <text class="lbl-green" x="332" y="229">2023~2024 · 2기</text>
+    <rect class="card-white" x="240" y="260" width="184" height="146" rx="9"/>
+    <text class="title" x="332" y="282">다중 서빙 · KV 최적화</text>
+    <text class="lbl-green" x="332" y="302">vLLM · SGLang</text>
+    <text class="sub" x="332" y="324">• Continuous Batching</text>
+    <text class="sub" x="332" y="342">• PagedAttention 페이징</text>
+    <text class="sub" x="332" y="360">• RadixAttention 접두사 공유</text>
+    <text class="sub" x="332" y="384">초점: GPU 처리량·캐시 재사용</text>
+
+    <!-- Phase 3 -->
+    <circle class="dot-amber" cx="530" cy="242" r="6"/>
+    <text class="lbl-amber" x="530" y="229">2024~2025 · 3기 가교</text>
+    <rect class="card-white" x="438" y="260" width="184" height="146" rx="9"/>
+    <text class="title" x="530" y="282">메모리 벽을 넘는 첫 시도</text>
+    <text class="lbl-amber" x="530" y="302">MLX · KTransformers</text>
+    <text class="sub" x="530" y="324">• 통합 메모리 네이티브 연산</text>
+    <text class="sub" x="530" y="342">• CPU-GPU MoE 오프로딩</text>
+    <text class="sub" x="530" y="360">• 대형 MoE 로컬 구동 검증</text>
+    <text class="sub" x="530" y="384">초점: VRAM 용량 한계 완화</text>
+
+    <!-- Phase 4 -->
+    <circle class="dot-purple" cx="728" cy="242" r="6"/>
+    <text class="lbl-purple" x="728" y="229">2025~2026 · 4기</text>
+    <rect class="card-white" x="636" y="260" width="184" height="146" rx="9"/>
+    <text class="title" x="728" y="282">하드웨어 특화 · 티어링</text>
+    <text class="lbl-purple" x="728" y="302">oMLX · Basalt(Strata)</text>
+    <text class="sub" x="728" y="324">• SSD KV 티어링 (Apple)</text>
+    <text class="sub" x="728" y="342">• NVFP4 · 가중치 티어링 (BW)</text>
+    <text class="sub" x="728" y="360">• MTP · DFlash · 듀얼 API</text>
+    <text class="sub" x="728" y="384">초점: 장문 에이전트·전용 최적화</text>
+  </g>
+</svg>

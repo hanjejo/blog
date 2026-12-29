@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="760" height="353" role="img" aria-label="2024년 이후 LLM 추론의 3대 물리적 병목과 이를 해결하기 위한 핵심 기법 매핑">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9a6700"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .row-blue { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.3; }
+    .row-green { fill: #f6f8fa; stroke: #1a7f37; stroke-width: 1.3; }
+    .row-amber { fill: #f6f8fa; stroke: #9a6700; stroke-width: 1.3; }
+    .box-white { fill: #ffffff; stroke: #8c959f; stroke-width: 1.1; }
+    .pill-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.1; }
+    .pill-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.1; }
+    .pill-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.1; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .col-hdr { fill: #57606a; font-weight: 700; font-size: 11.5px; }
+    .lbl-blue { fill: #0969da; font-weight: 700; font-size: 12px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .lbl-amber { fill: #9a6700; font-weight: 700; font-size: 12px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11.5px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.5; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.5; fill: none; }
+    .line-amber { stroke: #9a6700; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .row-blue { fill: #101722; stroke: #4493f8; }
+      .row-green { fill: #0f1c15; stroke: #3fb950; }
+      .row-amber { fill: #1d180c; stroke: #d29922; }
+      .box-white { fill: #0d1117; stroke: #6e7681; }
+      .pill-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .pill-green { fill: #12261e; stroke: #3fb950; }
+      .pill-amber { fill: #2b2108; stroke: #d29922; }
+      .h-title { fill: #e6edf3; }
+      .col-hdr { fill: #9198a1; }
+      .lbl-blue { fill: #58a6ff; }
+      .lbl-green { fill: #3fb950; }
+      .lbl-amber { fill: #e3b341; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .line-blue { stroke: #4493f8; }
+      .line-green { stroke: #3fb950; }
+      .line-amber { stroke: #d29922; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+      #arrow-amber path { fill: #d29922; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="398" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-title" x="430" y="30">장문 코딩 에이전트 · 대형 MoE 시대의 3대 추론 병목과 핵심 기법 매핑</text>
+
+    <!-- Column Headers -->
+    <text class="col-hdr" x="148" y="56">물리적 병목 (Why)</text>
+    <text class="col-hdr" x="476" y="56">핵심 기법 (How)</text>
+    <text class="col-hdr" x="748" y="56">실무 효과 (Result)</text>
+
+    <!-- Row 1: Context & KV Cache -->
+    <rect class="row-blue" x="22" y="68" width="816" height="96" rx="10"/>
+    <rect class="box-white" x="36" y="80" width="224" height="72" rx="8"/>
+    <text class="lbl-blue" x="148" y="100">병목 1 · KV 캐시 용량 증가</text>
+    <text class="sub" x="148" y="120">32K → 256K+ 장문 컨텍스트</text>
+    <text class="sub" x="148" y="138">멀티턴·동시 세션 시 VRAM 고갈</text>
+
+    <line class="line-blue" x1="260" y1="116" x2="294" y2="116" marker-end="url(#arrow-blue)"/>
+
+    <rect class="pill-blue" x="298" y="82" width="112" height="68" rx="7"/>
+    <text class="title" x="354" y="104">GQA → MLA</text>
+    <text class="sub" x="354" y="124">KV 헤드 공유 ·</text>
+    <text class="sub" x="354" y="139">저차원 잠재 압축</text>
+
+    <rect class="pill-blue" x="420" y="82" width="112" height="68" rx="7"/>
+    <text class="title" x="476" y="104">KV 양자화</text>
+    <text class="sub" x="476" y="124">FP16 → FP8/Q8</text>
+    <text class="sub" x="476" y="139">메모리 절반 축소</text>
+
+    <rect class="pill-blue" x="542" y="82" width="112" height="68" rx="7"/>
+    <text class="title" x="598" y="104">Linear 하이브리드</text>
+    <text class="sub" x="598" y="124">일부 레이어를</text>
+    <text class="sub" x="598" y="139">고정 상태로 대체</text>
+
+    <line class="line-blue" x1="654" y1="116" x2="674" y2="116" marker-end="url(#arrow-blue)"/>
+
+    <rect class="box-white" x="678" y="80" width="146" height="72" rx="8"/>
+    <text class="title" x="751" y="103">토큰당 KV 단가</text>
+    <text class="lbl-blue" x="751" y="124">수 분의 1로 절감</text>
+    <text class="sub" x="751" y="142">긴 컨텍스트 수용 확대</text>
+
+    <!-- Row 2: Weight Capacity & Offloading -->
+    <rect class="row-green" x="22" y="178" width="816" height="96" rx="10"/>
+    <rect class="box-white" x="36" y="190" width="224" height="72" rx="8"/>
+    <text class="lbl-green" x="148" y="210">병목 2 · 가중치 용량 · VRAM 벽</text>
+    <text class="sub" x="148" y="230">수백 B 모델은 단일 VRAM 초과</text>
+    <text class="sub" x="148" y="248">Dense 오프로딩은 PCIe 병목 유발</text>
+
+    <line class="line-green" x1="260" y1="226" x2="294" y2="226" marker-end="url(#arrow-green)"/>
+
+    <rect class="pill-green" x="298" y="192" width="172" height="68" rx="7"/>
+    <text class="title" x="384" y="214">MoE (희소 전문가 분리)</text>
+    <text class="sub" x="384" y="234">토큰당 소수 전문가만 활성화</text>
+    <text class="sub" x="384" y="249">총 용량↑ · 읽기 바이트↓</text>
+
+    <rect class="pill-green" x="482" y="192" width="172" height="68" rx="7"/>
+    <text class="title" x="568" y="214">Engram (정적 기억 분리)</text>
+    <text class="sub" x="568" y="234">토큰 ID 기반 O(1) 테이블 조회</text>
+    <text class="sub" x="568" y="249">실행 전 RAM·SSD 사전 프리페치</text>
+
+    <line class="line-green" x1="654" y1="226" x2="674" y2="226" marker-end="url(#arrow-green)"/>
+
+    <rect class="box-white" x="678" y="190" width="146" height="72" rx="8"/>
+    <text class="title" x="751" y="213">VRAM 초과 모델의</text>
+    <text class="lbl-green" x="751" y="234">티어링 · 로컬 구동</text>
+    <text class="sub" x="751" y="252">I/O 지연 은폐 가능</text>
+
+    <!-- Row 3: Decode Bandwidth & Precision -->
+    <rect class="row-amber" x="22" y="288" width="816" height="96" rx="10"/>
+    <rect class="box-white" x="36" y="300" width="224" height="72" rx="8"/>
+    <text class="lbl-amber" x="148" y="320">병목 3 · 디코드 대역폭 한계</text>
+    <text class="sub" x="148" y="340">토큰 1개마다 활성 가중치 재읽기</text>
+    <text class="sub" x="148" y="358">연산기 유휴 · 단일 tg 속도 정체</text>
+
+    <line class="line-amber" x1="260" y1="336" x2="294" y2="336" marker-end="url(#arrow-amber)"/>
+
+    <rect class="pill-amber" x="298" y="302" width="114" height="68" rx="7"/>
+    <text class="title" x="355" y="324">MTP · 추측 디코딩</text>
+    <text class="sub" x="355" y="344">내장 헤드로 여러</text>
+    <text class="sub" x="355" y="359">토큰 선예측·검증</text>
+
+    <rect class="pill-amber" x="420" y="302" width="112" height="68" rx="7"/>
+    <text class="title" x="476" y="324">DFlash</text>
+    <text class="sub" x="476" y="344">Block Diffusion</text>
+    <text class="sub" x="476" y="359">병렬 초안 생성</text>
+
+    <rect class="pill-amber" x="542" y="302" width="112" height="68" rx="7"/>
+    <text class="title" x="598" y="324">FP8 → FP4</text>
+    <text class="sub" x="598" y="344">NVFP4 · MXFP4</text>
+    <text class="sub" x="598" y="359">하드웨어 네이티브</text>
+
+    <line class="line-amber" x1="654" y1="336" x2="674" y2="336" marker-end="url(#arrow-amber)"/>
+
+    <rect class="box-white" x="678" y="300" width="146" height="72" rx="8"/>
+    <text class="title" x="751" y="323">1회 가중치 읽기로</text>
+    <text class="lbl-amber" x="751" y="344">다수 토큰 검증</text>
+    <text class="sub" x="751" y="362">실효 tg 속도 향상</text>
+  </g>
+</svg>

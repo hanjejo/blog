@@ -7,6 +7,10 @@
   - [AI 에이전트 정리](ai-agent/ai-agent.md)
 - **LLM 서빙**
   - [로컬 LLM 서빙 성능 평가: TTFT·프리필·디코드·컨텍스트·동시성](llm-serving/performance-evaluation.md)
+  - [로컬 LLM 추론 엔진 정리 (1): 초기 로컬 실행과 다중 서빙 — llama.cpp·Ollama·vLLM·SGLang](llm-serving/engines-1-dawn-and-serving.md)
+  - [로컬 LLM 추론 엔진 정리 (2): 추론 병목과 핵심 기법 — MoE·MTP·Engram·DFlash](llm-serving/engines-2-core-techniques.md)
+  - [로컬 LLM 추론 엔진 정리 (3): 하드웨어 특화 엔진과 메모리 티어링 — MLX·oMLX·Basalt](llm-serving/engines-3-hardware-specialized.md)
+  - [로컬 LLM 추론 엔진 정리 (4): 대표 엔진 비교와 선택 기준](llm-serving/engines-4-selection-guide.md)
 - **온톨로지**
   - [온톨로지 기초 정리: 개념·구성·표현·동작·운영](ontology/basics.md)
   - [온톨로지 서비스 비교: Databricks 유니티 온톨로지 vs NVIDIA 오토 온톨로지](ontology/comparison.md)

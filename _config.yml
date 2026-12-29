@@ -26,6 +26,10 @@ defaults:
       path: "observability"
     values:
       series: "관측성"
+  - scope:
+      path: "llm-serving"
+    values:
+      series: "로컬 LLM 추론 엔진"
 exclude:
   - scripts
   - tests

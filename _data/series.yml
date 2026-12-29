@@ -8,3 +8,5 @@ RAG:
   description: "기초 개념·OWL/SPARQL 원리 → Databricks vs NVIDIA 서비스 비교"
 관측성:
   description: "3대 시그널·OpenTelemetry·샘플링 기초 → 추적성 스택 비교와 도입 기준"
+로컬 LLM 추론 엔진:
+  description: "초기 로컬 실행·다중 서빙 → 핵심 기법(MoE·MTP·Engram·DFlash) → 하드웨어 특화(oMLX·Basalt) → 엔진 선택 기준"

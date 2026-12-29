@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="760" height="300" role="img" aria-label="비공식 변환 프록시 경유 방식과 엔진 네이티브 OpenAI 및 Anthropic 듀얼 API 호환 방식 비교">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-red { fill: #f6f8fa; stroke: #cf222e; stroke-width: 1.3; }
+    .panel-green { fill: #f6f8fa; stroke: #1a7f37; stroke-width: 1.3; }
+    .box-white { fill: #ffffff; stroke: #8c959f; stroke-width: 1.1; }
+    .box-warn { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.2; stroke-dasharray: 4 2; }
+    .box-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.2; }
+    .box-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 12.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .cell { fill: #1f2328; font-weight: 600; font-size: 10px; }
+    .line-red { stroke: #cf222e; stroke-width: 1.5; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.5; fill: none; }
+    .line-blue { stroke: #0969da; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-red { fill: #1c1214; stroke: #f85149; }
+      .panel-green { fill: #0f1c15; stroke: #3fb950; }
+      .box-white { fill: #0d1117; stroke: #6e7681; }
+      .box-warn { fill: #2d1417; stroke: #f85149; }
+      .box-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .box-green { fill: #12261e; stroke: #3fb950; }
+      .h-title { fill: #e6edf3; }
+      .h-red { fill: #ff7b72; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .cell { fill: #e6edf3; }
+      .line-red { stroke: #f85149; }
+      .line-green { stroke: #3fb950; }
+      .line-blue { stroke: #4493f8; }
+      #arrow-red path { fill: #f85149; }
+      #arrow-green path { fill: #3fb950; }
+      #arrow-blue path { fill: #4493f8; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="338" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-title" x="430" y="30">코딩 에이전트 연결 구조: 변환 프록시 경유 vs 엔진 네이티브 듀얼 API</text>
+
+    <!-- Before -->
+    <rect class="panel-red" x="22" y="48" width="816" height="122" rx="11"/>
+    <text class="h-red" x="430" y="70">Before · OpenAI 전용 엔진 + 비공식 변환 프록시</text>
+
+    <rect class="box-white" x="44" y="86" width="186" height="50" rx="8"/>
+    <text class="title" x="137" y="106">Anthropic 계열 에이전트</text>
+    <text class="sub" x="137" y="124">Claude Code (/v1/messages)</text>
+
+    <line class="line-red" x1="230" y1="111" x2="294" y2="111" marker-end="url(#arrow-red)"/>
+
+    <rect class="box-warn" x="298" y="84" width="232" height="54" rx="8"/>
+    <text class="title" x="414" y="104">비공식 프로토콜 변환 프록시</text>
+    <text class="sub" x="414" y="122">SSE·Tool 스키마 손상 · cache_control 유실</text>
+
+    <line class="line-red" x1="530" y1="111" x2="594" y2="111" marker-end="url(#arrow-red)"/>
+
+    <rect class="box-white" x="598" y="86" width="218" height="50" rx="8"/>
+    <text class="title" x="707" y="106">OpenAI 전용 로컬 엔진</text>
+    <text class="sub" x="707" y="124">Prefix Cache 경계 불일치 → 재프리필</text>
+
+    <text class="sub" x="430" y="158">증상: 멀티턴 Tool Calling 인자 깨짐 · 스트리밍 중단 · Warm TTFT 이점 소멸</text>
+
+    <!-- After -->
+    <rect class="panel-green" x="22" y="186" width="816" height="134" rx="11"/>
+    <text class="h-green" x="430" y="208">After · 엔진 네이티브 OpenAI + Anthropic 듀얼 API (oMLX · vLLM · SGLang · llama-server · Basalt)</text>
+
+    <rect class="box-blue" x="44" y="222" width="196" height="34" rx="7"/>
+    <text class="cell" x="142" y="239" dominant-baseline="central">OpenAI 에이전트 (Codex · OpenCode)</text>
+
+    <rect class="box-green" x="44" y="264" width="196" height="34" rx="7"/>
+    <text class="cell" x="142" y="281" dominant-baseline="central">Anthropic 에이전트 (Claude Code)</text>
+
+    <line class="line-blue" x1="240" y1="239" x2="314" y2="239" marker-end="url(#arrow-blue)"/>
+    <line class="line-green" x1="240" y1="281" x2="314" y2="281" marker-end="url(#arrow-green)"/>
+
+    <rect class="box-white" x="318" y="220" width="234" height="80" rx="9"/>
+    <text class="title" x="435" y="238">엔진 내장 네이티브 API 라우터</text>
+    <rect class="box-blue" x="332" y="246" width="206" height="20" rx="4"/>
+    <text class="cell" x="435" y="256" dominant-baseline="central">/v1/chat/completions · /v1/responses</text>
+    <rect class="box-green" x="332" y="272" width="206" height="20" rx="4"/>
+    <text class="cell" x="435" y="282" dominant-baseline="central">/v1/messages (SSE · Tool · think 보존)</text>
+
+    <line class="line-green" x1="552" y1="260" x2="604" y2="260" marker-end="url(#arrow-green)"/>
+
+    <rect class="box-green" x="608" y="222" width="208" height="76" rx="9"/>
+    <text class="title" x="712" y="246">공통 KV Prefix Cache · 배칭</text>
+    <text class="sub" x="712" y="266">도구 스키마·시스템 접두사 유지</text>
+    <text class="sub" x="712" y="284">→ Warm TTFT 단축 · 무손실 스트리밍</text>
+  </g>
+</svg>

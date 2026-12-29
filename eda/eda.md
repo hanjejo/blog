@@ -1,9 +1,13 @@
 ---
 title: "실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기"
 description: 언더엔지니어링과 오버엔지니어링 사이에서 2PC·Event Sourcing 없이 Outbox·Saga·경량 CQRS로 EDA의 실익을 취하는 설계 기준을 정리합니다.
-updated: "2026-12-27 23:35"
+updated: "2026-12-29 12:41"
 tags:
   - EDA
+related:
+  - ddd/tactical.html
+  - observability/basics.html
+  - architecture/di-hexagonal-clean.html
 ---
 
 # 실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기
@@ -216,7 +220,7 @@ await broker.publish('OrderCreated', eventBody); // 2. 직전 크래시·네트�
 1. 서비스는 비즈니스 테이블(`orders`) 변경과 함께, 같은 DB 안의 `outbox_events` 테이블에 발행할 이벤트를 `PENDING` 상태로 **한 트랜잭션에 묶어 커밋**합니다.
 2. DB 트랜잭션이 커밋되면 비즈니스 상태와 이벤트 기록이 **둘 다 저장되거나 둘 다 롤백**됩니다.
 3. 별도 백그라운드 프로세스(**Outbox Relay**)가 `outbox_events`에서 미발행 레코드를 읽어 브로커에 발행한 뒤 `PUBLISHED`로 갱신합니다.
-4. Relay가 브로커에 발행한 직후 상태 갱신 전에 죽더라도 다음 주기에 재발행하므로 **At-least-once**가 보장되며, 중복은 4절의 **소비자 멱등성**이 흡수합니다.
+4. Relay가 브로커에 발행한 직후 상태 갱신 전에 죽더라도 다음 주기에 재발행하므로 **At-least-once**가 보장되며, 중복은 4절의 **소비자 멱등성**이 흡수합니다. 애그리거트 경계와 도메인 이벤트를 Outbox에 묶어 구현하는 코드 예시는 [DDD 전술 설계와 실무 적용](../ddd/tactical.md)을 참고하세요.
 
 ### Relay 구현 선택: Polling Publisher vs CDC (언더 vs 적정 vs 오버)
 
@@ -362,7 +366,7 @@ CQRS(Command and Query Responsibility Segregation)를 이야기하면 흔히 **E
 EDA를 단순하게 운영하더라도 아래 두 가지는 처음부터 반드시 챙겨야 장애 대응이 가능합니다.
 
 1. **하위 호환 중심 스키마 규칙**: 거창한 중앙 Schema Registry를 처음부터 두지 않더라도, **"새 필드는 Optional로 추가만 하고, 기존 필드 삭제·이름 변경·타입 변경은 금지(Expand & Contract)"**라는 팀 규칙 하나만으로 배포 충돌 대부분을 막을 수 있습니다.
-2. **Correlation ID 기반 분산 추적**: 최초 요청에서 생성한 `correlation_id`(와 직전 이벤트를 가리키는 `causation_id`)를 모든 이벤트 헤더와 로그에 실어 보냅니다. 비동기 흐름에서 이 ID 하나만 검색해도 "한 주문이 어떤 서비스들을 거쳐 어디서 실패했는지" 한 번에 이어서 볼 수 있습니다.
+2. **Correlation ID 기반 분산 추적**: 최초 요청에서 생성한 `correlation_id`(와 직전 이벤트를 가리키는 `causation_id`)를 모든 이벤트 헤더와 로그에 실어 보냅니다. 비동기 흐름에서 이 ID 하나만 검색해도 "한 주문이 어떤 서비스들을 거쳐 어디서 실패했는지" 한 번에 이어서 볼 수 있습니다. Outbox·브로커 경계를 넘는 W3C `traceparent` 전파와 OpenTelemetry 계측은 [관측성과 분산 추적 기초 정리](../observability/basics.md)에서 자세히 다룹니다.
 
 ### 최종 판단: 지금 단순하게 시작하고, 언제 승격할 것인가
 
@@ -377,8 +381,6 @@ EDA를 단순하게 운영하더라도 아래 두 가지는 처음부터 반드�
 | **DB 상태 머신 기반 Saga** | 수십 단계·장기 대기(며칠 단위)·복잡한 분기 워크플로가 급증할 때 | **전용 워크플로 엔진 (Temporal 등)** |
 | **상태 DB + 경량 CQRS** | 법적 감사 원장, 과거 임의 시점 완벽 복원이 핵심 비즈니스 요건일 때 | **Event Sourcing** (해당 도메인 한정) |
 
-> **정리**: 좋은 EDA 설계는 교과서의 모든 패턴을 다 넣는 것이 아니라, **운영 사고를 부르는 언더엔지니어링(Dual Write 방치·멱등성 부재·무계획 체이닝)은 확실히 막고, 팀이 감당하기 어려운 오버엔지니어링(2PC·전면 Event Sourcing·조기 풀스택)은 과감히 덜어내는 것**에서 시작됩니다.
-
 <details>
 <summary>이 절의 주요 용어</summary>
 <ul>
@@ -387,3 +389,13 @@ EDA를 단순하게 운영하더라도 아래 두 가지는 처음부터 반드�
   <li><strong>Causation ID</strong>: 현재 이벤트를 직접 유발한 직전 이벤트(또는 커맨드)의 식별자로, 이벤트 간 인과 사슬을 파악할 때 사용</li>
 </ul>
 </details>
+
+---
+
+## 9. 마무리
+
+좋은 EDA 설계는 교과서의 모든 패턴을 다 넣는 것이 아니라, **운영 사고를 부르는 언더엔지니어링(Dual Write 방치·멱등성 부재·무계획 체이닝)은 확실히 막고, 팀이 감당하기 어려운 오버엔지니어링(2PC·전면 Event Sourcing·조기 풀스택)은 과감히 덜어내는 것**에서 시작됩니다.
+
+- **최소 기본값**: 상태 DB + Transactional Outbox(Polling Publisher) + 멱등성·DLQ + DB 상태 머신 기반 Saga + 경량 CQRS
+- **단계적 승격**: 실제 병목 신호가 관측될 때만 CDC, 관리형 Kafka, 전용 워크플로 엔진, Event Sourcing으로 확장
+- **연계 설계**: 이벤트 발행 경계와 도메인 모델은 [DDD 전술 설계와 실무 적용](../ddd/tactical.md), 포트·어댑터 격리는 [의존성과 경계 설계](../architecture/di-hexagonal-clean.md), 비동기 구간 추적은 [관측성과 분산 추적 기초 정리](../observability/basics.md)와 맞물려 동작합니다.

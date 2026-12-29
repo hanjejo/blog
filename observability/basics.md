@@ -1,7 +1,7 @@
 ---
 title: "관측성과 분산 추적 기초 정리: 3대 시그널·OpenTelemetry·컨텍스트 전파·샘플링"
 description: 마이크로서비스·비동기 환경에서 Metrics·Logs·Traces 3대 시그널을 상관관계로 묶는 원리와 OpenTelemetry 계측·컨텍스트 전파·Collector·샘플링 운영 기준을 정리합니다.
-updated: "2026-12-29 09:01"
+updated: "2026-12-29 12:28"
 tags:
   - 관측성
   - 분산 추적
@@ -15,8 +15,6 @@ series_order: 1
 
 * 목차
 {:toc}
-
-> 이 글은 관측성(Observability)과 분산 추적의 핵심 원리·계측·전파·운영 기준을 다룹니다. 실제 백엔드 스택 선택과 비용·도입 기준은 이어지는 [추적성 스택 비교와 도입 기준: Grafana LGTM vs ClickHouse(SigNoz) vs ELK+Jaeger vs 상용 SaaS](comparison.md)에서 다룹니다.
 
 ## 1. 관측성(Observability)과 추적성, 왜 로그 검색만으로는 부족한가
 

@@ -1,10 +1,14 @@
 ---
 title: "로컬 LLM 서빙 성능 평가: TTFT·프리필·디코드·컨텍스트·동시성"
 description: 로컬 환경(GPU · Apple Silicon)에서 LLM을 서빙할 때 실제로 봐야 할 TTFT·프리필(pp)·디코드(tg)·컨텍스트 크기·동시성·메모리·품질 평가 기준을 정리합니다.
-updated: "2026-12-29 06:11"
+updated: "2026-12-29 12:41"
 tags:
   - LLM 서빙
   - 성능 평가
+related:
+  - llm-serving/engines-1-dawn-and-serving.html
+  - llm-serving/engines-4-selection-guide.html
+  - ai-agent/ai-agent.html
 ---
 
 # 로컬 LLM 서빙 성능 평가: TTFT·프리필·디코드·컨텍스트·동시성

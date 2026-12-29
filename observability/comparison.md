@@ -1,7 +1,7 @@
 ---
 title: "추적성 스택 비교와 도입 기준: Grafana LGTM vs ClickHouse(SigNoz) vs ELK+Jaeger vs 상용 SaaS"
 description: OpenTelemetry 표준화 이후 저장소 아키텍처에 따라 갈리는 Grafana LGTM, ClickHouse 통합 스택(SigNoz·ClickStack), ELK+Jaeger, 상용 SaaS의 구조·비용·운영 트레이드오프와 도입 기준을 비교합니다.
-updated: "2026-12-29 08:55"
+updated: "2026-12-29 12:28"
 tags:
   - 관측성
   - 분산 추적
@@ -15,8 +15,6 @@ series_order: 2
 
 * 목차
 {:toc}
-
-> 3대 시그널의 상관관계, W3C Trace Context, OpenTelemetry Collector와 샘플링 원리는 [관측성과 분산 추적 기초 정리](basics.md)에서 먼저 다루었습니다.
 
 ## 1. 추적성 스택 비교 개요: OpenTelemetry 이후, 무엇이 스택의 성격을 가르는가
 

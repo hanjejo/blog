@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="760" height="389" role="img" aria-label="Trace와 Span 워터폴 타임라인 및 선택된 스팬의 내부 데이터 구조(Context, Attributes, Events, Status)">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .inspector { fill: #fff5f5; stroke: #cf222e; stroke-width: 1.3; }
+    .box { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.1; }
+    .grid { stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 3 3; }
+    .bar-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .bar-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .bar-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .bar-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.6; }
+    .bar-purple { fill: #f5f0ff; stroke: #8250df; stroke-width: 1.3; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 12.5px; }
+    .span-lbl { fill: #1f2328; font-weight: 600; font-size: 11.5px; }
+    .kind-lbl { fill: #57606a; font-size: 10px; }
+    .mono { fill: #1f2328; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+    .mono-muted { fill: #57606a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .lbl-red { fill: #cf222e; font-weight: 700; font-size: 10.5px; }
+    .col-hdr { fill: #0969da; font-weight: 700; font-size: 11.5px; }
+    .callout { stroke: #cf222e; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #151b23; stroke: #3d444d; }
+      .inspector { fill: #251316; stroke: #f85149; }
+      .box { fill: #0d1117; stroke: #3d444d; }
+      .grid { stroke: #30363d; }
+      .bar-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .bar-green { fill: #12261e; stroke: #3fb950; }
+      .bar-amber { fill: #2b2108; stroke: #d29922; }
+      .bar-red { fill: #3c1618; stroke: #f85149; }
+      .bar-purple { fill: #261a44; stroke: #a371f7; }
+      .h-title { fill: #e6edf3; }
+      .h-red { fill: #ff7b72; }
+      .span-lbl { fill: #e6edf3; }
+      .kind-lbl { fill: #9198a1; }
+      .mono { fill: #e6edf3; }
+      .mono-muted { fill: #9198a1; }
+      .sub { fill: #9198a1; }
+      .lbl-red { fill: #ff7b72; }
+      .col-hdr { fill: #58a6ff; }
+      .callout { stroke: #f85149; }
+      #arrow-red path { fill: #f85149; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="438" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif">
+    <!-- Top Waterfall Panel -->
+    <rect class="panel" x="20" y="16" width="820" height="248" rx="12"/>
+    <text class="h-title" x="36" y="40">Trace 워터폴 (요청 1건의 전체 인과 트리 · 총 240ms)</text>
+    <text class="mono-muted" x="456" y="40">trace_id: 4bf92f3577b34da6a3ce929d0e0e4736</text>
+
+    <!-- Time Axis Header -->
+    <g text-anchor="middle">
+      <text class="sub" x="320" y="64">0ms</text>
+      <text class="sub" x="440" y="64">60ms</text>
+      <text class="sub" x="560" y="64">120ms</text>
+      <text class="sub" x="680" y="64">180ms</text>
+      <text class="sub" x="800" y="64">240ms</text>
+    </g>
+
+    <!-- Vertical Gridlines -->
+    <line class="grid" x1="320" y1="72" x2="320" y2="252"/>
+    <line class="grid" x1="440" y1="72" x2="440" y2="252"/>
+    <line class="grid" x1="560" y1="72" x2="560" y2="252"/>
+    <line class="grid" x1="680" y1="72" x2="680" y2="252"/>
+    <line class="grid" x1="800" y1="72" x2="800" y2="252"/>
+
+    <!-- Row 1: Root Span (api-gateway) 0..240ms -->
+    <text class="span-lbl" x="36" y="92">api-gateway · POST /orders</text>
+    <text class="kind-lbl" x="238" y="92">[SERVER]</text>
+    <rect class="bar-blue" x="320" y="76" width="480" height="24" rx="5"/>
+    <text class="sub" x="560" y="92" text-anchor="middle">Root Span (240ms · parent: none)</text>
+
+    <!-- Row 2: Child Span (order-svc) 12..228ms -->
+    <text class="span-lbl" x="48" y="128">└ order-svc · createOrder</text>
+    <text class="kind-lbl" x="238" y="128">[SERVER]</text>
+    <rect class="bar-green" x="344" y="112" width="432" height="24" rx="5"/>
+    <text class="sub" x="560" y="128" text-anchor="middle">216ms · span_id: 00f067aa</text>
+
+    <!-- Row 3: DB Span (postgres) 22..56ms -->
+    <text class="span-lbl" x="64" y="164">├ postgres · SELECT stock</text>
+    <text class="kind-lbl" x="238" y="164">[CLIENT]</text>
+    <rect class="bar-amber" x="364" y="148" width="68" height="24" rx="5"/>
+    <text class="sub" x="442" y="164">34ms (OK)</text>
+
+    <!-- Row 4: Payment Span (ERROR) 62..182ms -->
+    <text class="lbl-red" x="64" y="200">├ payment-svc · POST /charge</text>
+    <text class="kind-lbl" x="238" y="200">[CLIENT]</text>
+    <rect class="bar-red" x="444" y="184" width="240" height="24" rx="5"/>
+    <circle cx="676" cy="196" r="4" fill="#cf222e"/>
+    <text class="lbl-red" x="564" y="200" text-anchor="middle">120ms · ERROR (PG 타임아웃)</text>
+
+    <!-- Row 5: Kafka Producer Span 188..218ms -->
+    <text class="span-lbl" x="64" y="236">└ kafka · order.failed 발행</text>
+    <text class="kind-lbl" x="232" y="236">[PRODUCER]</text>
+    <rect class="bar-purple" x="696" y="220" width="60" height="24" rx="5"/>
+    <text class="sub" x="764" y="236">30ms</text>
+
+    <!-- Callout line from Error Span to Bottom Inspector -->
+    <path class="callout" d="M564,208 L564,274" marker-end="url(#arrow-red)"/>
+
+    <!-- Bottom Inspector Panel -->
+    <rect class="inspector" x="20" y="278" width="820" height="146" rx="12"/>
+    <text class="h-red" x="36" y="302">Span 내부 데이터 구조 확대 — payment-svc · POST /charge</text>
+
+    <!-- Column 1: SpanContext -->
+    <rect class="box" x="34" y="314" width="188" height="98" rx="8"/>
+    <text class="col-hdr" x="46" y="332">1. SpanContext · Kind</text>
+    <text class="mono" x="46" y="352">trace_id: 4bf9...4736</text>
+    <text class="mono" x="46" y="369">span_id:  a1b2c3d4</text>
+    <text class="mono" x="46" y="386">parent:   00f067aa</text>
+    <text class="mono-muted" x="46" y="403">kind:     CLIENT</text>
+
+    <!-- Column 2: Attributes -->
+    <rect class="box" x="234" y="314" width="212" height="98" rx="8"/>
+    <text class="col-hdr" x="246" y="332">2. Attributes (표준 · 도메인)</text>
+    <text class="mono" x="246" y="352">http.request.method: POST</text>
+    <text class="mono" x="246" y="369">http.response.status: 504</text>
+    <text class="mono" x="246" y="386">server.address: pg.api</text>
+    <text class="mono-muted" x="246" y="403">order.id: ord-9021</text>
+
+    <!-- Column 3: Events -->
+    <rect class="box" x="458" y="314" width="188" height="98" rx="8"/>
+    <text class="col-hdr" x="470" y="332">3. Events (스팬 내 기록)</text>
+    <text class="mono" x="470" y="352">t=180ms: exception</text>
+    <text class="mono" x="470" y="369">type: TimeoutError</text>
+    <text class="mono" x="470" y="386">msg: PG 120ms 초과</text>
+    <text class="mono-muted" x="470" y="403">retry.attempt: 1</text>
+
+    <!-- Column 4: Status & Links -->
+    <rect class="box" x="658" y="314" width="168" height="98" rx="8"/>
+    <text class="col-hdr" x="670" y="332">4. Status · Links</text>
+    <text class="lbl-red" x="670" y="352">status: ERROR</text>
+    <text class="mono" x="670" y="369">desc: gateway timeout</text>
+    <text class="mono-muted" x="670" y="386">links: (비동기 배치 시</text>
+    <text class="mono-muted" x="670" y="402">다른 trace_id 참조)</text>
+  </g>
+</svg>

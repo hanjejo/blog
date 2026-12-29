@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="760" height="362" role="img" aria-label="전담 인력, 쿼리 패턴, 장기 보관 비용 민감도에 따른 추적성 스택 도입 의사결정 흐름도">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .q-node { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.3; }
+    .res-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.4; }
+    .res-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .res-purple { fill: #fbefff; stroke: #8250df; stroke-width: 1.4; }
+    .res-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.4; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12.5px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 12.5px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 12.5px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .q-node { fill: #151b23; stroke: #8b949e; }
+      .res-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .res-green { fill: #12261e; stroke: #3fb950; }
+      .res-purple { fill: #271052; stroke: #a371f7; }
+      .res-amber { fill: #2b2108; stroke: #d29922; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-purple { fill: #bc8cff; }
+      .h-amber { fill: #d29922; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="408" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Q1 -->
+    <rect class="q-node" x="210" y="18" width="440" height="52" rx="10"/>
+    <text class="title" x="430" y="36" dominant-baseline="central">전담 플랫폼 · SRE 인력이 자체 클러스터를 운영할 수 있는가?</text>
+    <text class="sub" x="430" y="55" dominant-baseline="central">초기 제품 팀 · 인프라 구축과 유지보수 공수 최소화 여부</text>
+
+    <!-- Q2 -->
+    <rect class="q-node" x="366" y="104" width="420" height="52" rx="10"/>
+    <text class="title" x="576" y="122" dominant-baseline="central">비정형 자유 텍스트 로그의 전문 · 형태소 검색이 최우선인가?</text>
+    <text class="sub" x="576" y="141" dominant-baseline="central">기존 Elastic/OpenSearch 자산 · 역인덱스 풀텍스트 검색 필요 여부</text>
+
+    <!-- Q3 -->
+    <rect class="q-node" x="456" y="190" width="380" height="52" rx="10"/>
+    <text class="title" x="646" y="208" dominant-baseline="central">대규모 장기 보관 단가 · 기존 Prom/Grafana 호환이 핵심인가?</text>
+    <text class="sub" x="646" y="227" dominant-baseline="central">S3 저비용 장기 보관 vs 단일 엔진 고카디널리티 애드혹 집계</text>
+
+    <!-- 4 Results along bottom -->
+    <!-- R1: Commercial SaaS -->
+    <rect class="res-purple" x="22" y="282" width="194" height="82" rx="10"/>
+    <text class="h-purple" x="119" y="304" dominant-baseline="central">상용 SaaS</text>
+    <text class="sub" x="119" y="326" dominant-baseline="central">Datadog · Grafana Cloud</text>
+    <text class="sub" x="119" y="346" dominant-baseline="central">운영 제로 · OTel SDK 계측</text>
+
+    <!-- R2: ELK + Jaeger -->
+    <rect class="res-amber" x="228" y="282" width="194" height="82" rx="10"/>
+    <text class="h-amber" x="325" y="304" dominant-baseline="central">ELK / OpenSearch + Jaeger</text>
+    <text class="sub" x="325" y="326" dominant-baseline="central">역인덱스 전문 검색 특화</text>
+    <text class="sub" x="325" y="346" dominant-baseline="central">디스크 · JVM 사이징 주의</text>
+
+    <!-- R3: Grafana LGTM -->
+    <rect class="res-blue" x="434" y="282" width="194" height="82" rx="10"/>
+    <text class="h-blue" x="531" y="304" dominant-baseline="central">Grafana LGTM</text>
+    <text class="sub" x="531" y="326" dominant-baseline="central">Loki · Tempo · Mimir + S3</text>
+    <text class="sub" x="531" y="346" dominant-baseline="central">초대규모 장기 보관 최저 단가</text>
+
+    <!-- R4: ClickHouse Unified -->
+    <rect class="res-green" x="640" y="282" width="198" height="82" rx="10"/>
+    <text class="h-green" x="739" y="304" dominant-baseline="central">ClickHouse 통합 스택</text>
+    <text class="sub" x="739" y="326" dominant-baseline="central">SigNoz · ClickStack</text>
+    <text class="sub" x="739" y="346" dominant-baseline="central">단일 엔진 · 고카디널리티 분석</text>
+
+    <!-- Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <path d="M 310 70 L 310 86 L 119 86 L 119 280"/>
+      <path d="M 540 70 L 540 86 L 576 86 L 576 102"/>
+      <path d="M 476 156 L 476 172 L 325 172 L 325 280"/>
+      <path d="M 646 156 L 646 188"/>
+      <path d="M 560 242 L 560 262 L 531 262 L 531 280"/>
+      <path d="M 739 242 L 739 280"/>
+    </g>
+
+    <!-- Branch labels -->
+    <text class="sub" x="206" y="80">아니오</text>
+    <text class="sub" x="562" y="80">예</text>
+    <text class="sub" x="396" y="166">예</text>
+    <text class="sub" x="676" y="175">아니오</text>
+    <text class="sub" x="514" y="256">예</text>
+    <text class="sub" x="770" y="264">아니오</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="392">초기에는 OTel 계측 + SaaS로 빠르게 시작하고, 트래픽과 운영 성숙도에 맞춰 ClickHouse · LGTM으로 진화한다</text>
+  </g>
+</svg>

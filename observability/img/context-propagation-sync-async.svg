@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="760" height="371" role="img" aria-label="동기 HTTP 요청과 비동기 Transactional Outbox 및 메시지 브로커 환경에서의 W3C Trace Context 전파 비교">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8250df"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .band-blue { fill: #f6f8fa; stroke: #0969da; stroke-width: 1.3; }
+    .band-purple { fill: #f8f5ff; stroke: #8250df; stroke-width: 1.3; stroke-dasharray: 6 4; }
+    .node { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .node-purple { fill: #f5f0ff; stroke: #8250df; stroke-width: 1.3; }
+    .warn-bar { fill: #fff5f5; stroke: #cf222e; stroke-width: 1.2; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 13px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 13px; }
+    .title { fill: #1f2328; font-weight: 700; font-size: 12px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .mono { fill: #0969da; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+    .mono-purple { fill: #8250df; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+    .tag-red { fill: #cf222e; font-weight: 700; font-size: 11px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.7; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.7; fill: none; }
+    .line-purple { stroke: #8250df; stroke-width: 1.7; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .band-blue { fill: #101722; stroke: #4493f8; }
+      .band-purple { fill: #181326; stroke: #a371f7; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .node-purple { fill: #261a44; stroke: #a371f7; }
+      .warn-bar { fill: #2b1417; stroke: #f85149; }
+      .h-blue { fill: #58a6ff; }
+      .h-purple { fill: #bc8cff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .mono { fill: #58a6ff; }
+      .mono-purple { fill: #bc8cff; }
+      .tag-red { fill: #ff7b72; }
+      .line-blue { stroke: #4493f8; }
+      .line-green { stroke: #3fb950; }
+      .line-purple { stroke: #a371f7; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+      #arrow-purple path { fill: #a371f7; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="418" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Band: Synchronous HTTP/gRPC -->
+    <rect class="band-blue" x="20" y="16" width="820" height="134" rx="12"/>
+    <text class="h-blue" x="204" y="38">동기 호출 (HTTP · gRPC) — 헤더로 직계 부모-자식 연결</text>
+
+    <rect class="node-blue" x="36" y="54" width="184" height="74" rx="9"/>
+    <text class="title" x="128" y="74" dominant-baseline="central">주문 서비스 (Client)</text>
+    <text class="sub" x="128" y="94" dominant-baseline="central">AsyncLocalStorage 컨텍스트</text>
+    <text class="mono" x="128" y="112" dominant-baseline="central">propagation.inject(headers)</text>
+
+    <line class="line-blue" x1="220" y1="91" x2="364" y2="91" marker-end="url(#arrow-blue)"/>
+    <text class="mono" x="292" y="75">HTTP traceparent</text>
+    <text class="mono" x="292" y="108">00-4bf9..-a1b2-01</text>
+
+    <rect class="node-green" x="368" y="54" width="204" height="74" rx="9"/>
+    <text class="title" x="470" y="74" dominant-baseline="central">결제 서비스 (Server)</text>
+    <text class="mono" x="470" y="94" dominant-baseline="central">propagation.extract(headers)</text>
+    <text class="sub" x="470" y="112" dominant-baseline="central">동일 trace_id · parent=a1b2</text>
+
+    <line class="line-green" x1="572" y1="91" x2="650" y2="91" marker-end="url(#arrow-green)"/>
+    <text class="sub" x="611" y="79">동일 방식</text>
+
+    <rect class="node" x="654" y="54" width="168" height="74" rx="9"/>
+    <text class="title" x="738" y="76" dominant-baseline="central">하위 서비스 · DB</text>
+    <text class="sub" x="738" y="97" dominant-baseline="central">단일 호출 트리 완성</text>
+    <text class="sub" x="738" y="114" dominant-baseline="central">(자동 계측 기본 지원)</text>
+
+    <!-- Bottom Band: Asynchronous Outbox + Broker -->
+    <rect class="band-purple" x="20" y="166" width="820" height="224" rx="12"/>
+    <text class="h-purple" x="266" y="189">비동기 메시징 (Transactional Outbox + Kafka/Broker) — 저장 경계 넘기기</text>
+
+    <!-- Node 1: Order Service + TX -->
+    <rect class="node-blue" x="36" y="206" width="166" height="96" rx="9"/>
+    <text class="title" x="119" y="226" dominant-baseline="central">1. 주문 서비스</text>
+    <text class="sub" x="119" y="246" dominant-baseline="central">로컬 DB 트랜잭션 내</text>
+    <text class="sub" x="119" y="263" dominant-baseline="central">orders + outbox 저장</text>
+    <text class="mono" x="119" y="284" dominant-baseline="central">inject → traceparent</text>
+
+    <line class="line-purple" x1="202" y1="254" x2="232" y2="254" marker-end="url(#arrow-purple)"/>
+
+    <!-- Node 2: Outbox Table -->
+    <rect class="node-amber" x="236" y="206" width="168" height="96" rx="9"/>
+    <text class="title" x="320" y="226" dominant-baseline="central">2. outbox_events</text>
+    <text class="sub" x="320" y="246" dominant-baseline="central">payload (도메인 이벤트)</text>
+    <text class="mono-purple" x="320" y="265" dominant-baseline="central">traceparent 컬럼 저장</text>
+    <text class="sub" x="320" y="285" dominant-baseline="central">(시간·프로세스 경계 보존)</text>
+
+    <line class="line-purple" x1="404" y1="254" x2="434" y2="254" marker-end="url(#arrow-purple)"/>
+
+    <!-- Node 3: Outbox Relay + Broker -->
+    <rect class="node-purple" x="438" y="206" width="174" height="96" rx="9"/>
+    <text class="title" x="525" y="226" dominant-baseline="central">3. Relay → Broker</text>
+    <text class="sub" x="525" y="246" dominant-baseline="central">Outbox에서 traceparent 읽기</text>
+    <text class="sub" x="525" y="263" dominant-baseline="central">Kafka 메시지 헤더에 복사</text>
+    <text class="mono-purple" x="525" y="284" dominant-baseline="central">[PRODUCER] 스팬 기록</text>
+
+    <line class="line-purple" x1="612" y1="254" x2="642" y2="254" marker-end="url(#arrow-purple)"/>
+
+    <!-- Node 4: Consumer -->
+    <rect class="node-green" x="646" y="206" width="176" height="96" rx="9"/>
+    <text class="title" x="734" y="226" dominant-baseline="central">4. 컨슈머 서비스</text>
+    <text class="mono" x="734" y="246" dominant-baseline="central">extract(msg.headers)</text>
+    <text class="sub" x="734" y="265" dominant-baseline="central">단건: parent 또는 Link 연결</text>
+    <text class="sub" x="734" y="284" dominant-baseline="central">배치: Span Links로 다수 연결</text>
+
+    <!-- Warning callout inside Bottom Band -->
+    <rect class="warn-bar" x="36" y="318" width="786" height="56" rx="8"/>
+    <text class="tag-red" x="429" y="338">실무 주의: Outbox 테이블에 traceparent를 함께 저장하지 않으면 컨텍스트가 끊어진다</text>
+    <text class="sub" x="429" y="359">별도 스레드·폴링 워커로 실행되는 Outbox Relay는 원래 요청의 메모리 컨텍스트가 없으므로, 헤더 미저장 시 고아 스팬(Orphan Span)이 양산된다</text>
+
+    <!-- Footer caption -->
+    <text class="sub" x="430" y="407">프로세스 내부는 AsyncLocalStorage가, 네트워크와 저장소 경계는 W3C traceparent 직렬화(Inject · Extract)가 추적 사슬을 잇는다</text>
+  </g>
+</svg>

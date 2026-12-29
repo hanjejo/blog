@@ -1,9 +1,11 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (2): 추론 병목과 핵심 기법 — MoE·MTP·Engram·DFlash"
 description: 대형 MoE 모델과 장문 코딩 에이전트 시대에 등장한 KV 축소(MLA·KV 양자화·Linear 하이브리드), 가중치 분리(MoE·Engram), 디코드 가속(MTP·DFlash), 저정밀 연산(FP8·FP4) 원리를 정리합니다.
+updated: "2026-12-29 12:17"
 tags:
   - LLM 서빙
   - 추론 엔진
+series_order: 2
 ---
 
 # 로컬 LLM 추론 엔진 정리 (2): 추론 병목과 핵심 기법 — MoE·MTP·Engram·DFlash

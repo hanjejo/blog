@@ -1,9 +1,11 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (3): 하드웨어 특화 엔진과 메모리 티어링 — MLX·oMLX·Basalt"
 description: Apple Silicon(Unified Memory)과 NVIDIA Blackwell(고정 VRAM·NVFP4)의 물리적 차이에서 출발해 3기 가교(MLX·KTransformers)와 4기 하드웨어 특화 엔진(oMLX·Basalt), 그리고 코딩 에이전트 시대의 듀얼 API 호환을 정리합니다.
+updated: "2026-12-29 12:17"
 tags:
   - LLM 서빙
   - 추론 엔진
+series_order: 3
 ---
 
 # 로컬 LLM 추론 엔진 정리 (3): 하드웨어 특화 엔진과 메모리 티어링 — MLX·oMLX·Basalt

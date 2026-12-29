@@ -1,9 +1,11 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (4): 대표 엔진 비교와 선택 기준"
 description: 대표 로컬 LLM 추론 엔진 6종(llama.cpp·Ollama·vLLM·SGLang·MLX/oMLX·Basalt)을 종합 비교하고, 하드웨어·병목별 선택 흐름도, 엔진 교체 가능한 TypeScript 클라이언트 구조, 실무 실패 패턴 진단표를 정리합니다.
+updated: "2026-12-29 12:17"
 tags:
   - LLM 서빙
   - 추론 엔진
+series_order: 4
 ---
 
 # 로컬 LLM 추론 엔진 정리 (4): 대표 엔진 비교와 선택 기준

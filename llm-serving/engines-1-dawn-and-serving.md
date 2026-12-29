@@ -1,9 +1,11 @@
 ---
 title: "로컬 LLM 추론 엔진 정리 (1): 초기 로컬 실행과 다중 서빙 — llama.cpp·Ollama·vLLM·SGLang"
 description: 로컬 LLM 추론 스택 4계층 구조와 물리적 제약(Prefill·Decode·메모리 계층·FlashAttention)에서 출발해 1기(llama.cpp·Ollama)와 2기(vLLM·SGLang) 추론 엔진의 설계 원리를 정리합니다.
+updated: "2026-12-29 12:17"
 tags:
   - LLM 서빙
   - 추론 엔진
+series_order: 1
 ---
 
 # 로컬 LLM 추론 엔진 정리 (1): 초기 로컬 실행과 다중 서빙 — llama.cpp·Ollama·vLLM·SGLang

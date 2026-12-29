@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="760" height="353" role="img" aria-label="2관문 커밋 푸시 전: AI의 가짜 통과 테스트를 변이 테스트가 적발하고 Fake 기반 도메인 테스트로 검증하는 원리">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .step-done { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .step-active { fill: #ddf4ff; stroke: #0969da; stroke-width: 2; }
+    .step-next { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.1; }
+    .step-txt-done { fill: #1a7f37; font-weight: 700; font-size: 11px; }
+    .step-txt-active { fill: #0969da; font-weight: 700; font-size: 11px; }
+    .step-txt-next { fill: #8c959f; font-weight: 600; font-size: 11px; }
+    .band-red { fill: #fff5f5; stroke: #cf222e; stroke-dasharray: 6 4; stroke-width: 1.3; }
+    .band-green { fill: #f0fdf4; stroke: #1a7f37; stroke-width: 1.4; }
+    .node-white { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .node-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 12.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11.5px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .code { fill: #1f2328; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+    .label { fill: #57606a; font-size: 11.5px; }
+    .line-red { stroke: #cf222e; stroke-width: 1.6; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .step-done { fill: #12261e; stroke: #3fb950; }
+      .step-active { fill: #0c2d6b; stroke: #4493f8; }
+      .step-next { fill: #151b23; stroke: #30363d; }
+      .step-txt-done { fill: #3fb950; }
+      .step-txt-active { fill: #58a6ff; }
+      .step-txt-next { fill: #6e7681; }
+      .band-red { fill: #251316; stroke: #f85149; }
+      .band-green { fill: #0f2218; stroke: #3fb950; }
+      .node-white { fill: #151b23; stroke: #8b949e; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .node-red { fill: #3c1618; stroke: #f85149; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .code { fill: #e6edf3; }
+      .label { fill: #9198a1; }
+      .line-red { stroke: #f85149; }
+      .line-green { stroke: #3fb950; }
+      #arrow-red path { fill: #f85149; }
+      #arrow-green path { fill: #3fb950; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="398" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Stepper Bar (Stage 2 Active) -->
+    <rect class="step-done" x="24" y="14" width="124" height="30" rx="15"/>
+    <text class="step-txt-done" x="86" y="29" dominant-baseline="central">✓ 1. 빌드 · 저장</text>
+    <rect class="step-active" x="160" y="14" width="126" height="30" rx="15"/>
+    <text class="step-txt-active" x="223" y="29" dominant-baseline="central">★ 2. 커밋 · 푸시 전</text>
+    <rect class="step-next" x="298" y="14" width="128" height="30" rx="15"/>
+    <text class="step-txt-next" x="362" y="29" dominant-baseline="central">3. PR 생성 · 리뷰</text>
+    <rect class="step-next" x="438" y="14" width="128" height="30" rx="15"/>
+    <text class="step-txt-next" x="502" y="29" dominant-baseline="central">4. 머지 · 스테이징</text>
+    <rect class="step-next" x="578" y="14" width="122" height="30" rx="15"/>
+    <text class="step-txt-next" x="639" y="29" dominant-baseline="central">5. 배포 직후</text>
+    <rect class="step-next" x="712" y="14" width="124" height="30" rx="15"/>
+    <text class="step-txt-next" x="774" y="29" dominant-baseline="central">6. 주기적 배치</text>
+
+    <!-- Top Band: AI's Vacuous Test caught by Mutation Testing -->
+    <rect class="band-red" x="24" y="56" width="812" height="142" rx="12"/>
+    <text class="h-red" x="292" y="78">문제: AI가 자주 만드는 ‘가짜 통과 테스트’ (커버리지 100%지만 버그를 못 잡음)</text>
+
+    <rect class="node-white" x="42" y="94" width="224" height="86" rx="9"/>
+    <text class="title" x="154" y="114">허술한 AI 단위 테스트</text>
+    <text class="code" x="154" y="136">const res = applyCoupon(10000);</text>
+    <text class="code" x="154" y="154">expect(res).toBeDefined();</text>
+    <text class="sub" x="154" y="171">(금액을 안 보고 존재 여부만 확인)</text>
+
+    <rect class="node-amber" x="304" y="94" width="232" height="86" rx="9"/>
+    <text class="title" x="420" y="114">변이 주입 (Mutation Testing)</text>
+    <text class="code" x="420" y="136">원본: if (amount &gt;= 10000)</text>
+    <text class="code" x="420" y="154">변이: if (amount &gt;  10000)</text>
+    <text class="sub" x="420" y="171">(일부러 경계 조건 버그를 심어 봄)</text>
+
+    <rect class="node-red" x="574" y="94" width="244" height="86" rx="9"/>
+    <text class="h-red" x="696" y="116">테스트가 여전히 통과함 (생존!)</text>
+    <text class="title" x="696" y="138">→ 가짜 테스트 적발 (커밋 차단)</text>
+    <text class="sub" x="696" y="160">코드를 망가뜨렸는데도 초록불이면</text>
+    <text class="sub" x="696" y="174">그 테스트는 아무것도 검증하지 않은 것</text>
+
+    <line class="line-red" x1="266" y1="137" x2="302" y2="137" marker-end="url(#arrow-red)"/>
+    <line class="line-red" x1="536" y1="137" x2="572" y2="137" marker-end="url(#arrow-red)"/>
+
+    <!-- Bottom Band: Fake Domain Unit Test killing Mutants -->
+    <rect class="band-green" x="24" y="212" width="812" height="148" rx="12"/>
+    <text class="h-green" x="306" y="234">해결: In-Memory Fake + 경계값 단언으로 변이를 즉시 잡아내고 3관문으로 전달</text>
+
+    <rect class="node-white" x="42" y="250" width="224" height="92" rx="9"/>
+    <text class="title" x="154" y="270">Fake + 결정적 시간 주입</text>
+    <text class="code" x="154" y="292">FixedClock("2026-12-29")</text>
+    <text class="code" x="154" y="310">expect(res.finalPrice).toBe(9000)</text>
+    <text class="sub" x="154" y="329">(DB·sleep 없이 1ms 안에 결과값 단언)</text>
+
+    <rect class="node-amber" x="304" y="250" width="232" height="92" rx="9"/>
+    <text class="title" x="420" y="270">동일한 변이(&gt;= → &gt;) 주입 시</text>
+    <text class="code" x="420" y="294">기대값 9000 !== 실제값 10000</text>
+    <text class="h-green" x="420" y="318">✔ 테스트 즉시 실패 (변이 사살!)</text>
+
+    <rect class="node-green" x="574" y="250" width="244" height="92" rx="9"/>
+    <text class="h-green" x="696" y="270">통과 → 3관문(PR 리뷰)으로 전달</text>
+    <text class="title" x="696" y="292">보장됨: 도메인 계산 · 시크릿 안전</text>
+    <text class="sub" x="696" y="313">남은 빈틈: 실제 SQL 제약과 동시성 락,</text>
+    <text class="sub" x="696" y="329">권한 체크는 3관문 실제 DB에서 잡는다</text>
+
+    <line class="line-green" x1="266" y1="296" x2="302" y2="296" marker-end="url(#arrow-green)"/>
+    <line class="line-green" x1="536" y1="296" x2="572" y2="296" marker-end="url(#arrow-green)"/>
+
+    <text class="label" x="430" y="382">2관문은 외부 I/O 없는 Fake로 속도를 지키면서, 변이 테스트로 AI가 대충 만든 허술한 단언을 걸러낸다</text>
+  </g>
+</svg>

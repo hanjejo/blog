@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="ClickHouse 단일 컬럼형 OLAP 데이터베이스 기반 통합 관측성 스택 아키텍처">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .group { fill: #f6f8fa; stroke: #1a7f37; stroke-dasharray: 6 4; stroke-width: 1.4; }
+    .node { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.3; }
+    .node-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.3; }
+    .node-purple { fill: #fbefff; stroke: #8250df; stroke-width: 1.3; }
+    .group-title { fill: #1a7f37; font-weight: 700; font-size: 13px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12.5px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12.5px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 12.5px; }
+    .title { fill: #1f2328; font-weight: 700; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .label { fill: #57606a; font-size: 12px; }
+    .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .group { fill: #0f1b14; stroke: #3fb950; }
+      .node { fill: #151b23; stroke: #8b949e; }
+      .node-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .node-purple { fill: #271052; stroke: #a371f7; }
+      .group-title { fill: #3fb950; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-amber { fill: #d29922; }
+      .h-purple { fill: #bc8cff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line { stroke: #9198a1; }
+      #arrow path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Left: OTel Collector -->
+    <rect class="node" x="22" y="96" width="132" height="156" rx="10"/>
+    <text class="title" x="88" y="132" dominant-baseline="central">OTel Collector</text>
+    <text class="sub" x="88" y="156" dominant-baseline="central">OTLP(gRPC/HTTP)</text>
+    <text class="sub" x="88" y="178" dominant-baseline="central">Logs · Traces · Metrics</text>
+    <text class="sub" x="88" y="198" dominant-baseline="central">단일 파이프라인 배치</text>
+
+    <!-- Center Group: Single ClickHouse OLAP Engine -->
+    <rect class="group" x="196" y="24" width="468" height="318" rx="12"/>
+    <text class="group-title" x="430" y="46">ClickHouse 단일 컬럼형 OLAP 저장소 (MergeTree 계열)</text>
+
+    <!-- Row 1: Unified Tables -->
+    <rect class="node-amber" x="214" y="64" width="136" height="62" rx="9"/>
+    <text class="h-amber" x="282" y="85" dominant-baseline="central">otel_logs</text>
+    <text class="sub" x="282" y="106" dominant-baseline="central">구조화 로그 · 속성</text>
+
+    <rect class="node-blue" x="362" y="64" width="136" height="62" rx="9"/>
+    <text class="h-blue" x="430" y="85" dominant-baseline="central">otel_traces</text>
+    <text class="sub" x="430" y="106" dominant-baseline="central">스팬 · trace_id</text>
+
+    <rect class="node-green" x="510" y="64" width="136" height="62" rx="9"/>
+    <text class="h-green" x="578" y="85" dominant-baseline="central">otel_metrics</text>
+    <text class="sub" x="578" y="106" dominant-baseline="central">시계열 메트릭</text>
+
+    <!-- Row 2: Columnar Engine & Indexes -->
+    <rect class="node-blue" x="214" y="152" width="432" height="78" rx="9"/>
+    <text class="title" x="430" y="174" dominant-baseline="central">컬럼형 압축 · 고속 필터링 계층</text>
+    <text class="sub" x="430" y="196" dominant-baseline="central">Primary / Sorting Key (service_name, timestamp) · ZSTD / Delta 코덱</text>
+    <text class="sub" x="430" y="214" dominant-baseline="central">Data Skipping Index (Bloom Filter · MinMax · TokenBF)로 블록 스킵</text>
+
+    <!-- Row 3: Storage Tiers -->
+    <rect class="node-green" x="214" y="256" width="222" height="68" rx="9"/>
+    <text class="h-green" x="325" y="279" dominant-baseline="central">Hot Tier (로컬 NVMe / SSD)</text>
+    <text class="sub" x="325" y="301" dominant-baseline="central">고카디널리티 필터 · P99 고속 집계</text>
+
+    <rect class="node-purple" x="466" y="256" width="180" height="68" rx="9"/>
+    <text class="h-purple" x="556" y="279" dominant-baseline="central">Cold Tier (S3/GCS, 선택)</text>
+    <text class="sub" x="556" y="301" dominant-baseline="central">TTL 정책 기반 장기 보관</text>
+
+    <!-- Right: Unified UI -->
+    <rect class="node" x="706" y="96" width="132" height="156" rx="10"/>
+    <text class="title" x="772" y="128" dominant-baseline="central">통합 관측성 UI</text>
+    <text class="sub" x="772" y="152" dominant-baseline="central">SigNoz · HyperDX</text>
+    <text class="sub" x="772" y="174" dominant-baseline="central">서비스 맵 · P99 차트</text>
+    <text class="sub" x="772" y="194" dominant-baseline="central">Trace ↔ Log 통합 필터</text>
+    <text class="sub" x="772" y="214" dominant-baseline="central">단일 SQL · 쿼리 빌더</text>
+
+    <!-- Internal Vertical Arrows -->
+    <g class="line" marker-end="url(#arrow)">
+      <line x1="282" y1="126" x2="282" y2="150"/>
+      <line x1="430" y1="126" x2="430" y2="150"/>
+      <line x1="578" y1="126" x2="578" y2="150"/>
+      <line x1="325" y1="230" x2="325" y2="254"/>
+      <line x1="556" y1="230" x2="556" y2="254"/>
+      <line x1="436" y1="290" x2="464" y2="290"/>
+    </g>
+
+    <!-- External Horizontal Arrows -->
+    <g class="line">
+      <line x1="154" y1="174" x2="194" y2="174" marker-end="url(#arrow)"/>
+      <line x1="666" y1="174" x2="704" y2="174" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <text class="sub" x="174" y="164">Batch</text>
+    <text class="sub" x="685" y="164">SQL</text>
+
+    <!-- Footer -->
+    <text class="label" x="430" y="368">3대 시그널을 단일 ClickHouse 엔진에 통합해 운영 단순성과 고카디널리티 실시간 분석을 동시에 확보한다</text>
+  </g>
+</svg>

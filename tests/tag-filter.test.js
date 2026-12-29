@@ -5,13 +5,17 @@ const path = require('node:path');
 
 const {
   ALL_TAG,
+  DEFAULT_SORT,
   parsePostTags,
   normalizeTag,
   normalizeQuery,
+  normalizeSort,
+  comparePostEntries,
   matchesTag,
   matchesQuery,
   readTagFromSearch,
   readQueryFromSearch,
+  readSortFromSearch,
   buildTagUrl,
   buildFilterUrl,
   formatFilterStatus,
@@ -89,16 +93,22 @@ function createFakeDomFixture(initialSearch = '') {
     createFakeElement({
       'data-post-item': '',
       'data-tags': 'AI 에이전트',
+      'data-title': 'AI 에이전트 정리',
+      'data-updated': '2026-12-27 23:25',
       'data-search-text': 'AI 에이전트 정리 루프 하네스 도구 호출'
     }),
     createFakeElement({
       'data-post-item': '',
       'data-tags': '온톨로지',
+      'data-title': '온톨로지 기초 정리',
+      'data-updated': '2026-12-29 06:11',
       'data-search-text': '온톨로지 기초 정리 OWL 추론 지식 그래프'
     }),
     createFakeElement({
       'data-post-item': '',
       'data-tags': 'RAG|온톨로지',
+      'data-title': 'RAG 응용 계층 정리',
+      'data-updated': '2026-12-28 10:00',
       'data-search-text': 'RAG 응용 계층 Hybrid BM25 온톨로지'
     })
   ];
@@ -106,7 +116,18 @@ function createFakeDomFixture(initialSearch = '') {
   filterList.querySelectorAll = () => filterButtons;
 
   const postList = createFakeElement({ 'data-post-list': '' });
+  postList.childrenOrder = postItems.slice();
   postList.querySelectorAll = () => postItems;
+  postList.replaceChildren = (...nodes) => {
+    postList.childrenOrder = nodes;
+  };
+
+  const sortButtons = [
+    createFakeElement({ 'data-sort-option': 'latest' }),
+    createFakeElement({ 'data-sort-option': 'title' })
+  ];
+  const sortToggle = createFakeElement({ 'data-sort-toggle': '' });
+  sortToggle.querySelectorAll = () => sortButtons;
 
   const searchForm = createFakeElement({ 'data-search-form': '' });
   const searchInput = createFakeElement({ 'data-search-input': '' });
@@ -120,6 +141,7 @@ function createFakeDomFixture(initialSearch = '') {
   const selectorMap = {
     '[data-tag-filter-list]': filterList,
     '[data-post-list]': postList,
+    '[data-sort-toggle]': sortToggle,
     '[data-search-form]': searchForm,
     '[data-search-input]': searchInput,
     '[data-search-clear]': searchClearBtn,
@@ -160,6 +182,8 @@ function createFakeDomFixture(initialSearch = '') {
     fakeWindow,
     filterList,
     postList,
+    sortToggle,
+    sortButtons,
     searchForm,
     searchInput,
     searchClearBtn,
@@ -357,15 +381,73 @@ describe('검색 순수 함수', () => {
     assert.equal(matchesQuery('실용적 EDA: Outbox와 Saga 패턴', 'eda kafka'), false);
     assert.equal(readQueryFromSearch('?tag=EDA&q=outbox+saga'), 'outbox saga');
     assert.equal(
-      buildFilterUrl('https://hanjejo.github.io/blog/?ref=home#top', 'EDA', 'outbox'),
-      '/blog/?ref=home&tag=EDA&q=outbox#top'
+      buildFilterUrl('https://hanjejo.github.io/blog/?ref=home#top', 'EDA', 'outbox', 'title'),
+      '/blog/?ref=home&tag=EDA&q=outbox&sort=title#top'
     );
     assert.equal(formatEmptyMessage(ALL_TAG, '없는글'), '"없는글"에 해당하는 글이 없습니다.');
+  });
+
+  it('정렬 기준을 정규화하고 최신순과 제목순으로 글 목록을 결정적으로 비교한다', () => {
+    // Arrange: 서로 다른 업데이트 시각과 동률 시각이 섞인 글 항목을 준비한다.
+    const entries = [
+      { title: '나 문서', updated: '2026-12-27 23:25' },
+      { title: '가 문서', updated: '2026-12-27 23:25' },
+      { title: '다 문서', updated: '2026-12-29 06:11' },
+      { title: '라 문서', updated: '' }
+    ];
+
+    // Act: 최신순과 제목순으로 각각 비파괴 정렬한다.
+    const byLatest = entries.toSorted((a, b) => comparePostEntries(a, b, 'latest'));
+    const byTitle = entries.toSorted((a, b) => comparePostEntries(a, b, 'title'));
+
+    // Assert: 최신순은 updated 내림차순(동률 시 제목순, 누락은 하단), 제목순은 가나다순이다.
+    assert.equal(normalizeSort(''), DEFAULT_SORT);
+    assert.equal(normalizeSort('TITLE'), 'title');
+    assert.equal(readSortFromSearch('?tag=EDA&sort=title'), 'title');
+    assert.deepEqual(byLatest.map((e) => e.title), ['다 문서', '가 문서', '나 문서', '라 문서']);
+    assert.deepEqual(byTitle.map((e) => e.title), ['가 문서', '나 문서', '다 문서', '라 문서']);
+  });
+});
+
+describe('initTagFilter 정렬 전환', () => {
+  it('기본 진입 시 최신순으로 카드를 배치하고 제목순 토글 시 순서와 URL 쿼리를 갱신한다', () => {
+    // Arrange: 초기 URL 쿼리가 없는 Fake DOM 픽스처를 준비한다.
+    const fixture = createFakeDomFixture('');
+
+    // Act: 필터 컨트롤러를 초기화한다.
+    const controller = initTagFilter({ document: fixture.fakeDocument, window: fixture.fakeWindow });
+
+    // Assert: 초기 정렬은 latest이며 업데이트 시각 내림차순으로 카드가 배치된다.
+    assert.equal(controller.getActiveSort(), 'latest');
+    assert.deepEqual(
+      fixture.postList.childrenOrder.map((el) => el.getAttribute('data-title')),
+      ['온톨로지 기초 정리', 'RAG 응용 계층 정리', 'AI 에이전트 정리']
+    );
+    assert.equal(fixture.sortButtons[0].getAttribute('aria-pressed'), 'true');
+    assert.equal(fixture.sortButtons[1].getAttribute('aria-pressed'), 'false');
+
+    // Act: 제목순 버튼을 클릭한다.
+    fixture.sortToggle.dispatchClick(fixture.sortButtons[1]);
+
+    // Assert: 한국어 로케일 제목순(한글 → 영문)으로 재배치되고 URL에 ?sort=title이 반영된다.
+    assert.equal(controller.getActiveSort(), 'title');
+    assert.deepEqual(
+      fixture.postList.childrenOrder.map((el) => el.getAttribute('data-title')),
+      ['온톨로지 기초 정리', 'AI 에이전트 정리', 'RAG 응용 계층 정리']
+    );
+    assert.equal(fixture.historyCalls.at(-1).nextUrl, '/blog/?sort=title');
+
+    // Act: 다시 최신순 버튼을 클릭한다.
+    fixture.sortToggle.dispatchClick(fixture.sortButtons[0]);
+
+    // Assert: 기본 정렬 복원 시 sort 쿼리가 제거된다.
+    assert.equal(controller.getActiveSort(), 'latest');
+    assert.equal(fixture.historyCalls.at(-1).nextUrl, '/blog/');
   });
 });
 
 describe('블로그 포스트 Front Matter 메타데이터', () => {
-  it('모든 포스트 마크다운 파일이 title, description, tags를 포함한다', () => {
+  it('모든 포스트 마크다운 파일이 title, description, updated, tags를 포함한다', () => {
     // Arrange: 주제별 디렉토리의 전체 포스트 파일 목록을 정의한다.
     const repoRoot = path.resolve(__dirname, '..');
     const postFiles = [
@@ -379,10 +461,15 @@ describe('블로그 포스트 Front Matter 메타데이터', () => {
       'llm-serving/engines-3-hardware-specialized.md',
       'llm-serving/engines-4-selection-guide.md',
       'llm-serving/performance-evaluation.md',
+      'observability/basics.md',
+      'observability/comparison.md',
       'ontology/basics.md',
       'ontology/comparison.md',
       'rag/basics.md',
-      'rag/applied.md'
+      'rag/applied.md',
+      'testing/basics.md',
+      'testing/practical.md',
+      'testing/overview.md'
     ];
 
     // Act & Assert: 각 파일 상단의 Front Matter에 필수 필드가 존재하는지 검증한다.
@@ -392,6 +479,11 @@ describe('블로그 포스트 Front Matter 메타데이터', () => {
       assert.ok(match, `${file}에 Front Matter가 없습니다.`);
       assert.match(match[1], /^title:\s*.+/m, `${file}에 title이 없습니다.`);
       assert.match(match[1], /^description:\s*.+/m, `${file}에 description이 없습니다.`);
+      assert.match(
+        match[1],
+        /^updated:\s*["']?\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}["']?\s*$/m,
+        `${file}에 YYYY-MM-DD HH:MM 형식의 updated가 없습니다.`
+      );
       assert.match(match[1], /^tags:\s*\n(?:\s*-\s*.+\n?)+/m, `${file}에 tags 목록이 없습니다.`);
     }
   });

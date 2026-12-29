@@ -1,0 +1,61 @@
+{% if page.series and page.series_order %}
+{% assign series_posts = site.pages | where: "series", page.series | where_exp: "item", "item.series_order != nil" | sort: "series_order" %}
+{% if series_posts.size > 1 %}
+  {% assign current_index = 0 %}
+  {% assign prev_post = nil %}
+  {% assign next_post = nil %}
+  {% for item in series_posts %}
+    {% if item.url == page.url %}
+      {% assign current_index = forloop.index %}
+      {% if forloop.index0 > 0 %}
+        {% assign prev_idx = forloop.index0 | minus: 1 %}
+        {% assign prev_post = series_posts[prev_idx] %}
+      {% endif %}
+      {% if forloop.index < series_posts.size %}
+        {% assign next_post = series_posts[forloop.index] %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% if include.position == "top" %}
+  {% assign series_meta = site.data.series[page.series] %}
+  <nav class="series-banner" aria-label="{{ page.series | escape }} 시리즈 목차" data-series-nav>
+    <div class="series-banner-head">
+      <span class="series-badge">시리즈 · {{ page.series | escape }}</span>
+      <span class="series-count">{{ current_index }} / {{ series_posts.size }}</span>
+    </div>
+    {% if series_meta.description %}
+    <p class="series-desc">{{ series_meta.description | escape }}</p>
+    {% endif %}
+    <ol class="series-list" role="list">
+      {% for item in series_posts %}
+      <li class="series-item{% if item.url == page.url %} is-current{% endif %}">
+        {% if item.url == page.url %}
+        <span aria-current="page">{{ item.title | escape }}</span>
+        {% else %}
+        <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% elsif include.position == "bottom" %}
+  <nav class="series-pager" aria-label="{{ page.series | escape }} 이전 및 다음 편" data-series-nav>
+    {% if prev_post %}
+    <a class="series-pager-card is-prev" href="{{ prev_post.url | relative_url }}">
+      <span class="series-pager-label">← 이전 편</span>
+      <span class="series-pager-title">{{ prev_post.title | escape }}</span>
+    </a>
+    {% else %}
+    <span class="series-pager-spacer" aria-hidden="true"></span>
+    {% endif %}
+    {% if next_post %}
+    <a class="series-pager-card is-next" href="{{ next_post.url | relative_url }}">
+      <span class="series-pager-label">다음 편 →</span>
+      <span class="series-pager-title">{{ next_post.title | escape }}</span>
+    </a>
+    {% endif %}
+  </nav>
+  {% endif %}
+{% endif %}
+{% endif %}

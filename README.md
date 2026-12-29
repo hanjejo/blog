@@ -24,3 +24,10 @@
   - [실용적 EDA 정리: Outbox·Saga·경량 CQRS로 설계 단순화하기](eda/eda.md)
 - **아키텍처**
   - [의존성과 경계 설계: DI·헥사고날·클린 아키텍처](architecture/di-hexagonal-clean.md)
+- **관측성**
+  - [관측성과 분산 추적 기초 정리: 3대 시그널·OpenTelemetry·컨텍스트 전파·샘플링](observability/basics.md)
+  - [추적성 스택 비교와 도입 기준: Grafana LGTM vs ClickHouse(SigNoz) vs ELK+Jaeger vs 상용 SaaS](observability/comparison.md)
+- **테스트**
+  - [테스트 기초 개념 정리: 테스트 종류 · 기법 · Test Double · 품질 기준](testing/basics.md)
+  - [테스트 실전 가이드: 무엇을 테스트하고 어떻게 짤 것인가](testing/practical.md)
+  - [AI 코딩 시대의 테스트 전략: 비결정적 코드를 결정적으로 검증하기](testing/overview.md)

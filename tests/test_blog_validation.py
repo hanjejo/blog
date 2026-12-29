@@ -75,6 +75,28 @@ class LintMarkdownTests(unittest.TestCase):
             self.assertEqual(len(errors), 1)
             self.assertIn("arch/arch.md", errors[0])
 
+    def test_Front_Matter_updated_누락과_형식_오류를_검출한다(self) -> None:
+        # Arrange: updated가 누락된 문서, 날짜만 있는 문서, 정상 YYYY-MM-DD HH:MM 문서를 준비한다.
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            post = base / "eda" / "sample.md"
+            post.parent.mkdir(parents=True)
+            missing_updated = '---\ntitle: "제목"\ndescription: 설명\ntags:\n  - EDA\n---\n'
+            bad_format = '---\ntitle: "제목"\ndescription: 설명\nupdated: "2026-12-29"\ntags:\n  - EDA\n---\n'
+            valid = '---\ntitle: "제목"\ndescription: 설명\nupdated: "2026-12-29 06:11"\ntags:\n  - EDA\n---\n'
+
+            # Act: 각 문서에 대해 Front Matter 린트를 실행한다.
+            err_missing = lint_markdown.lint_front_matter(post, missing_updated, base=base)
+            err_bad = lint_markdown.lint_front_matter(post, bad_format, base=base)
+            err_valid = lint_markdown.lint_front_matter(post, valid, base=base)
+
+            # Assert: 누락·오형식은 오류를 보고하고 정상 형식은 통과한다.
+            self.assertEqual(len(err_missing), 1)
+            self.assertIn("updated", err_missing[0])
+            self.assertEqual(len(err_bad), 1)
+            self.assertIn("updated", err_bad[0])
+            self.assertEqual(err_valid, [])
+
 
 class VerifyJekyllSiteTests(unittest.TestCase):
     def test_Rouge_토큰_누락과_깨진_HTML_링크와_미치환_Liquid를_검출한다(self) -> None:

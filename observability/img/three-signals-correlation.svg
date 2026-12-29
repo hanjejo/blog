@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 415" width="760" height="367" role="img" aria-label="Metrics, Logs, Traces 3대 시그널 상관관계 삼각 점프(Exemplar, trace_id, Span Metrics)와 실전 장애 추적 동선">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8250df"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9a6700"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .card-blue { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.4; }
+    .card-purple { fill: #f5f0ff; stroke: #8250df; stroke-width: 1.4; }
+    .card-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.4; }
+    .card-gray { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .pill { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.1; }
+    .step-card { fill: #ffffff; stroke: #0969da; stroke-width: 1.2; }
+    .h-title { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .title { fill: #1f2328; font-weight: 700; font-size: 13px; }
+    .sub { fill: #57606a; font-size: 11px; }
+    .lbl-blue { fill: #0969da; font-weight: 700; font-size: 11.5px; }
+    .lbl-green { fill: #1a7f37; font-weight: 700; font-size: 11.5px; }
+    .lbl-purple { fill: #8250df; font-weight: 700; font-size: 11.5px; }
+    .lbl-amber { fill: #9a6700; font-weight: 700; font-size: 11.5px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.8; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.8; fill: none; }
+    .line-purple { stroke: #8250df; stroke-width: 1.8; fill: none; }
+    .line-amber { stroke: #9a6700; stroke-width: 1.6; stroke-dasharray: 5 3; fill: none; }
+    .line-gray { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #151b23; stroke: #3d444d; }
+      .card-blue { fill: #0c2d6b; stroke: #4493f8; }
+      .card-purple { fill: #261a44; stroke: #a371f7; }
+      .card-amber { fill: #2b2108; stroke: #d29922; }
+      .card-gray { fill: #161b22; stroke: #6e7681; }
+      .pill { fill: #151b23; stroke: #3d444d; }
+      .step-card { fill: #151b23; stroke: #4493f8; }
+      .h-title { fill: #e6edf3; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .lbl-blue { fill: #58a6ff; }
+      .lbl-green { fill: #3fb950; }
+      .lbl-purple { fill: #bc8cff; }
+      .lbl-amber { fill: #e3b341; }
+      .line-blue { stroke: #4493f8; }
+      .line-green { stroke: #3fb950; }
+      .line-purple { stroke: #a371f7; }
+      .line-amber { stroke: #d29922; }
+      .line-gray { stroke: #9198a1; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+      #arrow-purple path { fill: #a371f7; }
+      #arrow-amber path { fill: #d29922; }
+      #arrow-gray path { fill: #9198a1; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="413" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Section: 3-Signal Correlation Triangle -->
+    <rect class="panel" x="20" y="16" width="820" height="278" rx="12"/>
+    <text class="h-title" x="196" y="40">3대 시그널 역할 분담과 삼각 상관관계 점프</text>
+
+    <!-- Metrics Card (Top Left) -->
+    <rect class="card-blue" x="38" y="56" width="232" height="104" rx="10"/>
+    <text class="lbl-blue" x="154" y="77">Metrics (메트릭)</text>
+    <text class="title" x="154" y="98">언제 · 얼마나 이상한가?</text>
+    <text class="sub" x="154" y="118">수치 집계 · 저카디널리티 · 장기 보관</text>
+    <text class="sub" x="154" y="136">예: p99 지연 1.8s, 5xx 에러율 4.2%</text>
+
+    <!-- Traces Card (Top Right) -->
+    <rect class="card-purple" x="590" y="56" width="232" height="104" rx="10"/>
+    <text class="lbl-purple" x="706" y="77">Traces (트레이스)</text>
+    <text class="title" x="706" y="98">어느 서비스 · 구간이 느린가?</text>
+    <text class="sub" x="706" y="118">요청 인과 트리 · 서비스 간 구간 분해</text>
+    <text class="sub" x="706" y="136">예: payment-svc 스팬 1,420ms 소요</text>
+
+    <!-- Arrows between Metrics and Traces -->
+    <line class="line-blue" x1="272" y1="88" x2="586" y2="88" marker-end="url(#arrow-blue)"/>
+    <rect class="pill" x="322" y="64" width="216" height="20" rx="10"/>
+    <text class="lbl-blue" x="430" y="78">Exemplar (버킷 → 대표 trace_id)</text>
+
+    <line class="line-green" x1="588" y1="130" x2="274" y2="130" marker-end="url(#arrow-green)"/>
+    <rect class="pill" x="322" y="136" width="216" height="20" rx="10"/>
+    <text class="lbl-green" x="430" y="150">Span Metrics (스팬 → RED 지표)</text>
+
+    <!-- Logs Card (Bottom Center) -->
+    <rect class="card-amber" x="284" y="182" width="272" height="98" rx="10"/>
+    <text class="lbl-amber" x="420" y="203">Logs (구조화 로그)</text>
+    <text class="title" x="420" y="224">그 지점에서 정확히 무슨 일인가?</text>
+    <text class="sub" x="420" y="244">이산 이벤트 · 예외 스택 · 비즈니스 맥락</text>
+    <text class="sub" x="420" y="262">예: {"trace_id":"4bf9..","err":"PG_TIMEOUT"}</text>
+
+    <!-- Profiling Optional Card (Bottom Right) -->
+    <rect class="card-gray" x="638" y="206" width="184" height="74" rx="10"/>
+    <text class="title" x="730" y="226">Continuous Profiling</text>
+    <text class="sub" x="730" y="245">(선택 보조 시그널)</text>
+    <text class="sub" x="730" y="263">함수·라인 단위 CPU/메모리</text>
+
+    <!-- Correlation Arrows to Logs & Profiling -->
+    <!-- Metrics <-> Logs (left) -->
+    <path class="line-amber" d="M154,160 L154,232 L280,232" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+    <text class="lbl-amber" x="96" y="200">공통 Resource</text>
+    <text class="sub" x="96" y="216">service.name · env</text>
+
+    <!-- Traces <-> Logs (right-center) -->
+    <path class="line-purple" d="M612,162 L612,232 L560,232" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+    <text class="lbl-purple" x="592" y="252">trace_id</text>
+    <text class="sub" x="592" y="267">span_id 주입</text>
+
+    <!-- Traces -> Profiling -->
+    <line class="line-gray" x1="730" y1="162" x2="730" y2="202" marker-end="url(#arrow-gray)"/>
+    <text class="sub" x="772" y="186">span_id 연결</text>
+
+    <!-- Bottom Section: Practical Triage Flow -->
+    <text class="h-title" x="150" y="322">실전 장애 대응 4단계 점프 동선</text>
+
+    <rect class="step-card" x="20" y="334" width="188" height="62" rx="9"/>
+    <text class="lbl-blue" x="114" y="354">1. 이상 탐지 (Metrics)</text>
+    <text class="sub" x="114" y="373">주문 API p99 지연 2s 초과</text>
+    <text class="sub" x="114" y="388">알람 발생 확인</text>
+
+    <line class="line-blue" x1="208" y1="365" x2="228" y2="365" marker-end="url(#arrow-blue)"/>
+
+    <rect class="step-card" x="232" y="334" width="188" height="62" rx="9"/>
+    <text class="lbl-blue" x="326" y="354">2. Exemplar 점프</text>
+    <text class="sub" x="326" y="373">고지연 히스토그램 점 클릭</text>
+    <text class="sub" x="326" y="388">대표 trace_id 즉시 열기</text>
+
+    <line class="line-blue" x1="420" y1="365" x2="440" y2="365" marker-end="url(#arrow-blue)"/>
+
+    <rect class="step-card" x="444" y="334" width="188" height="62" rx="9"/>
+    <text class="lbl-purple" x="538" y="354">3. 병목 특정 (Trace)</text>
+    <text class="sub" x="538" y="373">워터폴에서 payment-svc</text>
+    <text class="sub" x="538" y="388">ERROR 스팬(1.4s) 확인</text>
+
+    <line class="line-blue" x1="632" y1="365" x2="652" y2="365" marker-end="url(#arrow-blue)"/>
+
+    <rect class="step-card" x="656" y="334" width="184" height="62" rx="9"/>
+    <text class="lbl-amber" x="748" y="354">4. 근본 원인 (Logs)</text>
+    <text class="sub" x="748" y="373">span_id로 해당 로그 필터</text>
+    <text class="sub" x="748" y="388">PG 타임아웃 · 주문 ID 확보</text>
+  </g>
+</svg>

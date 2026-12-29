@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="3관문 PR 생성 시점: In-Memory Fake를 통과하지만 실제 컨테이너 DB와 권한 4종 매트릭스에서 잡히는 3가지 경계 결함">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .step-done { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .step-active { fill: #ddf4ff; stroke: #0969da; stroke-width: 2; }
+    .step-next { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.1; }
+    .step-txt-done { fill: #1a7f37; font-weight: 700; font-size: 11px; }
+    .step-txt-active { fill: #0969da; font-weight: 700; font-size: 11px; }
+    .step-txt-next { fill: #8c959f; font-weight: 600; font-size: 11px; }
+    .zone-fake { fill: #f6f8fa; stroke: #8c959f; stroke-dasharray: 5 4; stroke-width: 1.3; }
+    .zone-real { fill: #f0f8ff; stroke: #0969da; stroke-width: 1.6; }
+    .card-pass { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .card-leak { fill: #fff5f5; stroke: #cf222e; stroke-dasharray: 4 3; stroke-width: 1.2; }
+    .card-block { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.3; }
+    .h-gray { fill: #57606a; font-weight: 700; font-size: 12.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12.5px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 11.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 11.5px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11.5px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .label { fill: #57606a; font-size: 11.5px; }
+    .line-red { stroke: #cf222e; stroke-width: 1.6; fill: none; stroke-dasharray: 4 3; }
+    .line-blue { stroke: #0969da; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .step-done { fill: #12261e; stroke: #3fb950; }
+      .step-active { fill: #0c2d6b; stroke: #4493f8; }
+      .step-next { fill: #151b23; stroke: #30363d; }
+      .step-txt-done { fill: #3fb950; }
+      .step-txt-active { fill: #58a6ff; }
+      .step-txt-next { fill: #6e7681; }
+      .zone-fake { fill: #151b23; stroke: #6e7681; }
+      .zone-real { fill: #0e1c2f; stroke: #4493f8; }
+      .card-pass { fill: #12261e; stroke: #3fb950; }
+      .card-leak { fill: #251316; stroke: #f85149; }
+      .card-block { fill: #0c2d6b; stroke: #4493f8; }
+      .h-gray { fill: #9198a1; }
+      .h-blue { fill: #58a6ff; }
+      .h-red { fill: #ff7b72; }
+      .h-green { fill: #3fb950; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line-red { stroke: #f85149; }
+      .line-blue { stroke: #4493f8; }
+      #arrow-red path { fill: #f85149; }
+      #arrow-blue path { fill: #4493f8; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Stepper Bar (Stage 3 Active) -->
+    <rect class="step-done" x="24" y="14" width="124" height="30" rx="15"/>
+    <text class="step-txt-done" x="86" y="29" dominant-baseline="central">✓ 1. 빌드 · 저장</text>
+    <rect class="step-done" x="160" y="14" width="126" height="30" rx="15"/>
+    <text class="step-txt-done" x="223" y="29" dominant-baseline="central">✓ 2. 커밋 · 푸시 전</text>
+    <rect class="step-active" x="298" y="14" width="128" height="30" rx="15"/>
+    <text class="step-txt-active" x="362" y="29" dominant-baseline="central">★ 3. PR 생성 · 리뷰</text>
+    <rect class="step-next" x="438" y="14" width="128" height="30" rx="15"/>
+    <text class="step-txt-next" x="502" y="29" dominant-baseline="central">4. 머지 · 스테이징</text>
+    <rect class="step-next" x="578" y="14" width="122" height="30" rx="15"/>
+    <text class="step-txt-next" x="639" y="29" dominant-baseline="central">5. 배포 직후</text>
+    <rect class="step-next" x="712" y="14" width="124" height="30" rx="15"/>
+    <text class="step-txt-next" x="774" y="29" dominant-baseline="central">6. 주기적 배치</text>
+
+    <!-- Left Zone: What Stage 2 Fake caught vs leaked -->
+    <rect class="zone-fake" x="24" y="56" width="356" height="292" rx="12"/>
+    <text class="h-gray" x="202" y="78">2관문 In-Memory Fake의 한계 (메모리 배열)</text>
+
+    <rect class="card-leak" x="42" y="94" width="320" height="54" rx="8"/>
+    <text class="h-red" x="202" y="112" dominant-baseline="central">사각지대 ① SQL 문법 · 제약 · Outbox 원자성</text>
+    <text class="sub" x="202" y="132" dominant-baseline="central">Fake Map.set()은 UNIQUE 위반 · 외래키 · 컬럼 오타를 모름</text>
+
+    <rect class="card-leak" x="42" y="158" width="320" height="54" rx="8"/>
+    <text class="h-red" x="202" y="176" dominant-baseline="central">사각지대 ② 동시 요청 경쟁 조건 (락 누락)</text>
+    <text class="sub" x="202" y="196" dominant-baseline="central">단일 쿠폰 2번 동시 결제 시 트랜잭션 격리·락 미동작</text>
+
+    <rect class="card-leak" x="42" y="222" width="320" height="54" rx="8"/>
+    <text class="h-red" x="202" y="240" dominant-baseline="central">사각지대 ③ 권한 체크 누락 (IDOR) · 계약 불일치</text>
+    <text class="sub" x="202" y="260" dominant-baseline="central">HTTP 미들웨어를 안 거치면 타인 주문 조회(403 누락) 통과</text>
+
+    <rect class="card-pass" x="42" y="288" width="320" height="46" rx="8"/>
+    <text class="h-green" x="202" y="305" dominant-baseline="central">✔ 순수 도메인 계산 · 상태 전이 (2관문 검증 완료)</text>
+    <text class="sub" x="202" y="322" dominant-baseline="central">할인율 계산 · 만료 시각 비교</text>
+
+    <!-- Right Zone: Stage 3 PR CI Real Boundary Verification -->
+    <rect class="zone-real" x="424" y="56" width="412" height="292" rx="12"/>
+    <text class="h-blue" x="630" y="78">3관문 PR CI: 실제 경계 통합 · 계약 검증 (1~3분)</text>
+
+    <rect class="card-block" x="444" y="94" width="372" height="54" rx="8"/>
+    <text class="title" x="630" y="112" dominant-baseline="central">Testcontainers 실제 DB + 워커별 데이터 격리</text>
+    <text class="sub" x="630" y="132" dominant-baseline="central">실제 PostgreSQL 쿼리·인덱스·트랜잭션을 병렬 오염 없이 검증</text>
+
+    <rect class="card-block" x="444" y="158" width="372" height="54" rx="8"/>
+    <text class="title" x="630" y="176" dominant-baseline="central">동시 요청 통합 테스트 (Promise.all 경합 재현)</text>
+    <text class="sub" x="630" y="196" dominant-baseline="central">SELECT FOR UPDATE · 낙관적 버전 충돌로 중복 할인 원천 차단</text>
+
+    <rect class="card-block" x="444" y="222" width="372" height="54" rx="8"/>
+    <text class="title" x="630" y="240" dominant-baseline="central">권한 4종 매트릭스(401/200/403/200) + API·이벤트 계약</text>
+    <text class="sub" x="630" y="260" dominant-baseline="central">익명·본인·타 테넌트·관리자 경계와 OpenAPI/Zod 스키마 일치 보장</text>
+
+    <rect class="card-pass" x="444" y="288" width="372" height="46" rx="8"/>
+    <text class="h-green" x="630" y="305" dominant-baseline="central">→ 통과 시 의도 E2E &amp; PR 단위 UI GIF 검증으로 이동</text>
+    <text class="sub" x="630" y="322" dominant-baseline="central">DB · 동시성 · 권한 · 스키마 경계가 실제 런타임 기준으로 확정됨</text>
+
+    <!-- Arrows from leaks to blocks -->
+    <g class="line-red" marker-end="url(#arrow-red)">
+      <line x1="362" y1="121" x2="442" y2="121"/>
+      <line x1="362" y1="185" x2="442" y2="185"/>
+      <line x1="362" y1="249" x2="442" y2="249"/>
+    </g>
+
+    <text class="label" x="430" y="372">2관문 Fake가 ‘도메인 계산 속도’를 책임진다면, 3관문 실제 DB 통합은 Fake가 못 보는 ‘인프라·권한 경계’를 책임진다</text>
+  </g>
+</svg>

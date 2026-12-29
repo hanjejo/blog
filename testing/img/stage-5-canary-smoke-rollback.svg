@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="760" height="318" role="img" aria-label="5관문 프로덕션 배포 직후: 카나리 소량 노출과 1~3분 타깃 스모크 테스트로 환경 결함 발견 시 즉시 자동 롤백하는 흐름">
+  <defs>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9a6700"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .step-done { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.2; }
+    .step-active { fill: #ddf4ff; stroke: #0969da; stroke-width: 2; }
+    .step-next { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.1; }
+    .step-txt-done { fill: #1a7f37; font-weight: 700; font-size: 11px; }
+    .step-txt-active { fill: #0969da; font-weight: 700; font-size: 11px; }
+    .step-txt-next { fill: #8c959f; font-weight: 600; font-size: 11px; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .node-amber { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.4; }
+    .node-green { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .node-red { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.4; }
+    .node-white { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 12px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11.5px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .label { fill: #57606a; font-size: 11.5px; }
+    .line-amber { stroke: #9a6700; stroke-width: 1.6; fill: none; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.6; fill: none; }
+    .line-red { stroke: #cf222e; stroke-width: 1.6; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .step-done { fill: #12261e; stroke: #3fb950; }
+      .step-active { fill: #0c2d6b; stroke: #4493f8; }
+      .step-next { fill: #151b23; stroke: #30363d; }
+      .step-txt-done { fill: #3fb950; }
+      .step-txt-active { fill: #58a6ff; }
+      .step-txt-next { fill: #6e7681; }
+      .panel { fill: #151b23; stroke: #3d444d; }
+      .node-amber { fill: #2b2108; stroke: #d29922; }
+      .node-green { fill: #12261e; stroke: #3fb950; }
+      .node-red { fill: #3c1618; stroke: #f85149; }
+      .node-white { fill: #0d1117; stroke: #8b949e; }
+      .h-amber { fill: #e3b341; }
+      .h-green { fill: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line-amber { stroke: #d29922; }
+      .line-green { stroke: #3fb950; }
+      .line-red { stroke: #f85149; }
+      #arrow-amber path { fill: #d29922; }
+      #arrow-green path { fill: #3fb950; }
+      #arrow-red path { fill: #f85149; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="358" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Stepper Bar (Stage 5 Active) -->
+    <rect class="step-done" x="24" y="14" width="124" height="30" rx="15"/>
+    <text class="step-txt-done" x="86" y="29" dominant-baseline="central">✓ 1. 빌드 · 저장</text>
+    <rect class="step-done" x="160" y="14" width="126" height="30" rx="15"/>
+    <text class="step-txt-done" x="223" y="29" dominant-baseline="central">✓ 2. 커밋 · 푸시 전</text>
+    <rect class="step-done" x="298" y="14" width="128" height="30" rx="15"/>
+    <text class="step-txt-done" x="362" y="29" dominant-baseline="central">✓ 3. PR 생성 · 리뷰</text>
+    <rect class="step-done" x="438" y="14" width="128" height="30" rx="15"/>
+    <text class="step-txt-done" x="502" y="29" dominant-baseline="central">✓ 4. 머지 · 스테이징</text>
+    <rect class="step-active" x="578" y="14" width="122" height="30" rx="15"/>
+    <text class="step-txt-active" x="639" y="29" dominant-baseline="central">★ 5. 배포 직후</text>
+    <rect class="step-next" x="712" y="14" width="124" height="30" rx="15"/>
+    <text class="step-txt-next" x="774" y="29" dominant-baseline="central">6. 주기적 배치</text>
+
+    <rect class="panel" x="24" y="56" width="812" height="262" rx="12"/>
+
+    <!-- Step 1: Canary -->
+    <rect class="node-white" x="42" y="132" width="154" height="106" rx="10"/>
+    <text class="h-amber" x="119" y="156">1. 카나리 소량 배포</text>
+    <text class="title" x="119" y="178">신규 버전 1% ~ 5%</text>
+    <text class="sub" x="119" y="198">기존 안정 버전 95% 유지</text>
+    <text class="sub" x="119" y="216">Readiness 통과 확인</text>
+
+    <!-- Step 2: Target Smoke Test -->
+    <rect class="node-amber" x="234" y="114" width="218" height="142" rx="10"/>
+    <text class="h-amber" x="343" y="138">2. 타깃 스모크 테스트 (1~3분)</text>
+    <text class="title" x="343" y="160">로직 재검증이 아닌 ‘운영 환경’ 점검</text>
+    <text class="sub" x="343" y="182">• 운영 PG 시크릿 · API 키 유효성</text>
+    <text class="sub" x="343" y="200">• VPC · 방화벽 · 외부 엔드포인트 연결</text>
+    <text class="sub" x="343" y="218">• 전용 테스트 계정으로 핵심 10~15개 경로</text>
+    <text class="sub" x="343" y="236">(실제 고객 데이터 오염 제로)</text>
+
+    <!-- Step 3A: Pass -> Promote -->
+    <rect class="node-green" x="500" y="78" width="316" height="96" rx="10"/>
+    <text class="h-green" x="658" y="100">통과 → 점진적 트래픽 승격 (5% → 25% → 100%)</text>
+    <text class="title" x="658" y="122">배포 완료 · 6관문(주기적 배치) 체제로 진입</text>
+    <text class="sub" x="658" y="144">남은 빈틈: 배포 시점엔 없던 신규 패키지 CVE와</text>
+    <text class="sub" x="658" y="160">시간 경과에 따른 누수·성능 저하는 6관문이 맡는다</text>
+
+    <!-- Step 3B: Fail -> Auto Rollback -->
+    <rect class="node-red" x="500" y="196" width="316" height="100" rx="10"/>
+    <text class="h-red" x="658" y="218">실패 → 사람 개입 없이 즉시 자동 롤백</text>
+    <text class="title" x="658" y="240">예: 운영 환경변수 STRIPE_LIVE_KEY 오타로 500 발생</text>
+    <text class="sub" x="658" y="262">1분 만에 이전 안정 버전으로 트래픽 100% 복구</text>
+    <text class="sub" x="658" y="280">→ 전체 사용자 장애 대신 1% 카나리 구간에서 즉시 봉쇄</text>
+
+    <!-- Arrows -->
+    <line class="line-amber" x1="196" y1="185" x2="232" y2="185" marker-end="url(#arrow-amber)"/>
+    <path class="line-green" d="M 452,162 L 476,162 L 476,126 L 498,126" marker-end="url(#arrow-green)"/>
+    <path class="line-red" d="M 452,208 L 476,208 L 476,246 L 498,246" marker-end="url(#arrow-red)"/>
+
+    <text class="label" x="430" y="340">1~4관문이 코드 결함을 막았다면, 5관문은 스테이징과 프로덕션의 환경 차이에서 오는 사고만 3분 안에 차단한다</text>
+  </g>
+</svg>

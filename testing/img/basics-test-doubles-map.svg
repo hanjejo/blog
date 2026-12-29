@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="테스트 대상(SUT)을 중심으로 본 Test Double 5종 역할 지도: 입력·상태 제어(Stub·Fake), 호출 감시(Spy·Mock), 자리 채우기(Dummy)">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#8250df"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel-left { fill: #f0fff4; stroke: #1a7f37; stroke-width: 1.3; }
+    .panel-right { fill: #fbefff; stroke: #8250df; stroke-width: 1.3; }
+    .sut { fill: #ddf4ff; stroke: #0969da; stroke-width: 2; }
+    .box-white { fill: #ffffff; stroke: #8c959f; stroke-width: 1.2; }
+    .box-dummy { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .h-main { fill: #1f2328; font-weight: 700; font-size: 13px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 12px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11.5px; }
+    .code { fill: #1f2328; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .label { fill: #57606a; font-size: 11.5px; }
+    .line-green { stroke: #1a7f37; stroke-width: 1.8; fill: none; }
+    .line-purple { stroke: #8250df; stroke-width: 1.8; fill: none; }
+    .line-gray { stroke: #57606a; stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel-left { fill: #12261e; stroke: #3fb950; }
+      .panel-right { fill: #271a3b; stroke: #a371f7; }
+      .sut { fill: #0c2d6b; stroke: #4493f8; }
+      .box-white { fill: #0d1117; stroke: #6e7681; }
+      .box-dummy { fill: #151b23; stroke: #6e7681; }
+      .h-main { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-purple { fill: #bc8cff; }
+      .title { fill: #e6edf3; }
+      .code { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .line-green { stroke: #3fb950; }
+      .line-purple { stroke: #bc8cff; }
+      .line-gray { stroke: #8b949e; }
+      #arrow-green path { fill: #3fb950; }
+      #arrow-purple path { fill: #bc8cff; }
+      #arrow-gray path { fill: #8b949e; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-main" x="430" y="26">Test Double 5종 역할 지도: 입력·상태 제어(좌) vs 호출 감시(우)</text>
+
+    <!-- Left Group: Indirect Input & State -->
+    <rect class="panel-left" x="24" y="48" width="262" height="296" rx="12"/>
+    <text class="h-green" x="155" y="72">간접 입력 · 상태 검증 (좌)</text>
+    <text class="sub" x="155" y="89">“무엇을 돌려주고 상태가 어떻게 바뀌었는가”</text>
+
+    <rect class="box-white" x="42" y="106" width="226" height="96" rx="9"/>
+    <text class="h-green" x="155" y="128">Stub (스텁)</text>
+    <text class="title" x="155" y="148">고정 값 · 예외만 반환</text>
+    <text class="code" x="155" y="168">FixedClock → 2026-12-29</text>
+    <text class="sub" x="155" y="186">시간 · 환율 · 외부 오류 시뮬레이션</text>
+
+    <rect class="box-white" x="42" y="220" width="226" height="106" rx="9"/>
+    <text class="h-green" x="155" y="242">Fake (페이크)</text>
+    <text class="title" x="155" y="262">메모리로 실제처럼 경량 구현</text>
+    <text class="code" x="155" y="282">InMemoryCouponRepo (Map)</text>
+    <text class="sub" x="155" y="300">저장 후 재조회로 상태 변화 검증</text>
+    <text class="sub" x="155" y="316">리팩토링에 강함 (기본 권장)</text>
+
+    <!-- Center: Dummy + SUT -->
+    <rect class="box-dummy" x="330" y="54" width="200" height="72" rx="9"/>
+    <text class="title" x="430" y="76">Dummy (더미)</text>
+    <text class="sub" x="430" y="95">타입만 채우고 호출 안 됨</text>
+    <text class="code" x="430" y="114">unusedLogger: {} as Logger</text>
+
+    <line class="line-gray" x1="430" y1="126" x2="430" y2="162" marker-end="url(#arrow-gray)"/>
+
+    <rect class="sut" x="326" y="166" width="208" height="114" rx="12"/>
+    <text class="h-blue" x="430" y="196">SUT (테스트 대상)</text>
+    <text class="code" x="430" y="220">OrderCheckoutService</text>
+    <text class="sub" x="430" y="244">외부 DB · PG · 시계 없이</text>
+    <text class="sub" x="430" y="262">핵심 로직을 1ms 안에 격리 검증</text>
+
+    <!-- Right Group: Indirect Output & Interaction -->
+    <rect class="panel-right" x="574" y="48" width="262" height="296" rx="12"/>
+    <text class="h-purple" x="705" y="72">간접 출력 · 호출 감시 (우)</text>
+    <text class="sub" x="705" y="89">“어떤 인자로 몇 번 호출했는가”</text>
+
+    <rect class="box-white" x="592" y="106" width="226" height="96" rx="9"/>
+    <text class="h-purple" x="705" y="128">Spy (스파이)</text>
+    <text class="title" x="705" y="148">호출 횟수 · 인자를 사후 기록</text>
+    <text class="code" x="705" y="168">calls.push({ orderId, amount })</text>
+    <text class="sub" x="705" y="186">메일 · 알림 · 결제 요청 기록 확인</text>
+
+    <rect class="box-white" x="592" y="220" width="226" height="106" rx="9"/>
+    <text class="h-purple" x="705" y="242">Mock (목)</text>
+    <text class="title" x="705" y="262">기대 호출 계약을 엄격히 검증</text>
+    <text class="code" x="705" y="282">expect(fn).toHaveBeenCalledWith</text>
+    <text class="sub" x="705" y="300">호출 자체가 명세인 외부 경계 전용</text>
+    <text class="sub" x="705" y="316">내부 남용 시 리팩토링마다 깨짐</text>
+
+    <!-- Connecting Arrows -->
+    <line class="line-green" x1="268" y1="154" x2="324" y2="196" marker-end="url(#arrow-green)"/>
+    <line class="line-green" x1="268" y1="268" x2="324" y2="242" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+    <line class="line-purple" x1="536" y1="196" x2="590" y2="154" marker-end="url(#arrow-purple)"/>
+    <line class="line-purple" x1="536" y1="242" x2="590" y2="268" marker-end="url(#arrow-purple)"/>
+
+    <text class="label" x="430" y="372">실무에서는 5종 명칭을 암기하기보다 ‘입력·상태(Stub/Fake)는 결과 검증, 외부 부수 효과(Spy/Mock)는 호출 검증’으로 나눈다</text>
+  </g>
+</svg>

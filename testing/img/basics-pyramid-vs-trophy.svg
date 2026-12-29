@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="760" height="345" role="img" aria-label="테스트 피라미드와 테스트 트로피의 비중 대조 및 속도·비용 대 신뢰도 트레이드오프">
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .layer-e2e { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.4; }
+    .layer-int { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.4; }
+    .layer-unit { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.4; }
+    .layer-static { fill: #fbefff; stroke: #8250df; stroke-width: 1.4; }
+    .h-main { fill: #1f2328; font-weight: 700; font-size: 13px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12.5px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 12.5px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 11px; }
+    .h-purple { fill: #8250df; font-weight: 700; font-size: 11px; }
+    .title { fill: #1f2328; font-weight: 600; font-size: 11.5px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .label { fill: #57606a; font-size: 11.5px; }
+    .axis { stroke: #57606a; stroke-width: 1.5; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #151b23; stroke: #3d444d; }
+      .layer-e2e { fill: #3c1618; stroke: #f85149; }
+      .layer-int { fill: #0c2d6b; stroke: #4493f8; }
+      .layer-unit { fill: #12261e; stroke: #3fb950; }
+      .layer-static { fill: #271a3b; stroke: #a371f7; }
+      .h-main { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .h-green { fill: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .h-purple { fill: #bc8cff; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .label { fill: #9198a1; }
+      .axis { stroke: #8b949e; }
+      #arrow-gray path { fill: #8b949e; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="388" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <text class="h-main" x="430" y="26">테스트 비중 모델 비교: 테스트 피라미드 vs 테스트 트로피</text>
+
+    <!-- Left Panel: Test Pyramid -->
+    <rect class="panel" x="24" y="42" width="356" height="306" rx="12"/>
+    <text class="h-green" x="202" y="66">테스트 피라미드 (도메인 규칙이 복잡한 백엔드)</text>
+
+    <!-- Pyramid polygons -->
+    <polygon class="layer-e2e" points="202,88 148,144 256,144"/>
+    <text class="h-red" x="202" y="128" dominant-baseline="central">E2E (소수)</text>
+
+    <polygon class="layer-int" points="144,152 260,152 296,214 108,214"/>
+    <text class="title" x="202" y="177" dominant-baseline="central">통합 테스트</text>
+    <text class="sub" x="202" y="196" dominant-baseline="central">DB · HTTP · 외부 경계</text>
+
+    <polygon class="layer-unit" points="104,222 300,222 344,300 60,300"/>
+    <text class="title" x="202" y="254" dominant-baseline="central">단위 테스트 (다수)</text>
+    <text class="sub" x="202" y="274" dominant-baseline="central">순수 도메인 계산 · 상태 전이 · 경계값</text>
+
+    <text class="sub" x="202" y="328">빠른 피드백과 정확한 결함 위치 파악에 강함</text>
+
+    <!-- Center Axis -->
+    <line class="axis" x1="430" y1="296" x2="430" y2="92" marker-end="url(#arrow-gray)"/>
+    <text class="h-red" x="430" y="76">신뢰도 ↑</text>
+    <text class="sub" x="430" y="172">비용 ↑</text>
+    <text class="sub" x="430" y="190">속도 ↓</text>
+    <text class="sub" x="430" y="208">Flaky ↑</text>
+    <text class="h-green" x="430" y="316">속도 ↑ · 격리 ↑</text>
+
+    <!-- Right Panel: Test Trophy -->
+    <rect class="panel" x="480" y="42" width="356" height="306" rx="12"/>
+    <text class="h-blue" x="658" y="66">테스트 트로피 (웹 UI · CRUD 비중이 큰 서비스)</text>
+
+    <!-- Trophy shapes -->
+    <rect class="layer-e2e" x="606" y="88" width="104" height="38" rx="6"/>
+    <text class="h-red" x="658" y="107" dominant-baseline="central">E2E (핵심 여정)</text>
+
+    <rect class="layer-int" x="526" y="134" width="264" height="72" rx="8"/>
+    <text class="title" x="658" y="162" dominant-baseline="central">통합 테스트 (가장 큰 비중)</text>
+    <text class="sub" x="658" y="182" dominant-baseline="central">컴포넌트 · API · 실제 DB 경계를 함께 검증</text>
+
+    <rect class="layer-unit" x="582" y="214" width="152" height="40" rx="6"/>
+    <text class="title" x="658" y="234" dominant-baseline="central">단위 테스트 (복잡 로직)</text>
+
+    <rect class="layer-static" x="546" y="262" width="224" height="38" rx="6"/>
+    <text class="h-purple" x="658" y="281" dominant-baseline="central">정적 분석 (TypeScript · ESLint)</text>
+
+    <text class="sub" x="658" y="328">정적 타입으로 바닥을 깔고 통합 비중을 높여 실사용 신뢰 확보</text>
+
+    <text class="label" x="430" y="374">핵심은 모양 암기가 아니라 ‘정적 분석 + 복잡한 계산은 단위 + 경계는 통합 + 핵심 여정만 E2E’라는 비용 대비 신뢰도 배분이다</text>
+  </g>
+</svg>

@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="760" height="389" role="img" aria-label="AI 코드가 운영에 가기까지의 6개 검증 관문과 빌드타임 조기 발견 대 배포 후 발견의 에이전트 컨텍스트 비용 대조">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.2; }
+    .gate-pre { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .gate-post { fill: #fff8c5; stroke: #9a6700; stroke-width: 1.5; }
+    .drop-pill { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.1; }
+    .seg-fast { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.3; }
+    .seg-dead { fill: #f6f8fa; stroke: #8c959f; stroke-dasharray: 4 3; stroke-width: 1.2; }
+    .seg-slow { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.3; }
+    .h-main { fill: #1f2328; font-weight: 700; font-size: 13.5px; }
+    .h-blue { fill: #0969da; font-weight: 700; font-size: 12px; }
+    .h-amber { fill: #9a6700; font-weight: 700; font-size: 12px; }
+    .h-green { fill: #1a7f37; font-weight: 700; font-size: 11.5px; }
+    .h-red { fill: #cf222e; font-weight: 700; font-size: 11.5px; }
+    .title { fill: #1f2328; font-weight: 700; font-size: 11.5px; }
+    .sub { fill: #57606a; font-size: 10.5px; }
+    .drop-txt { fill: #cf222e; font-weight: 600; font-size: 10px; }
+    .label { fill: #57606a; font-size: 11.5px; }
+    .line-blue { stroke: #0969da; stroke-width: 1.8; fill: none; }
+    .line-red { stroke: #cf222e; stroke-width: 1.3; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #3d444d; }
+      .panel { fill: #151b23; stroke: #3d444d; }
+      .gate-pre { fill: #0c2d6b; stroke: #4493f8; }
+      .gate-post { fill: #2b2108; stroke: #d29922; }
+      .drop-pill { fill: #3c1618; stroke: #f85149; }
+      .seg-fast { fill: #12261e; stroke: #3fb950; }
+      .seg-dead { fill: #151b23; stroke: #6e7681; }
+      .seg-slow { fill: #3c1618; stroke: #f85149; }
+      .h-main { fill: #e6edf3; }
+      .h-blue { fill: #58a6ff; }
+      .h-amber { fill: #e3b341; }
+      .h-green { fill: #3fb950; }
+      .h-red { fill: #ff7b72; }
+      .title { fill: #e6edf3; }
+      .sub { fill: #9198a1; }
+      .drop-txt { fill: #ff7b72; }
+      .label { fill: #9198a1; }
+      .line-blue { stroke: #4493f8; }
+      .line-red { stroke: #f85149; }
+      #arrow-blue path { fill: #4493f8; }
+      #arrow-green path { fill: #3fb950; }
+      #arrow-red path { fill: #f85149; }
+    }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="858" height="438" rx="14"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" text-anchor="middle">
+    <!-- Top Section: 6-Gate Defect Sieve -->
+    <text class="h-main" x="430" y="26">AI 코드가 운영까지 통과하는 6개 검증 관문 (각 관문이 서로 다른 결함을 걸러낸다)</text>
+    <rect class="panel" x="20" y="38" width="820" height="176" rx="12"/>
+
+    <text class="h-blue" x="292" y="58">배포 전 검증 (1~4관문 · 에이전트 세션과 PR 컨텍스트 유지)</text>
+    <text class="h-amber" x="704" y="58">배포 후 · 정기 검증 (5~6관문)</text>
+    <line x1="568" y1="46" x2="568" y2="204" stroke="#8c959f" stroke-dasharray="4 4"/>
+
+    <!-- 6 Gates -->
+    <rect class="gate-pre" x="34" y="72" width="114" height="54" rx="9"/>
+    <text class="title" x="91" y="92" dominant-baseline="central">1. 빌드 · 저장</text>
+    <text class="sub" x="91" y="110" dominant-baseline="central">0ms ~ 2초</text>
+
+    <rect class="gate-pre" x="168" y="72" width="114" height="54" rx="9"/>
+    <text class="title" x="225" y="92" dominant-baseline="central">2. 커밋 · 푸시 전</text>
+    <text class="sub" x="225" y="110" dominant-baseline="central">수 초 ~ 30초</text>
+
+    <rect class="gate-pre" x="302" y="72" width="118" height="54" rx="9"/>
+    <text class="title" x="361" y="92" dominant-baseline="central">3. PR 생성 · 리뷰</text>
+    <text class="sub" x="361" y="110" dominant-baseline="central">1~5분 + UI GIF</text>
+
+    <rect class="gate-pre" x="440" y="72" width="114" height="54" rx="9"/>
+    <text class="title" x="497" y="92" dominant-baseline="central">4. 머지 · 스테이징</text>
+    <text class="sub" x="497" y="110" dominant-baseline="central">3 ~ 15분</text>
+
+    <rect class="gate-post" x="582" y="72" width="114" height="54" rx="9"/>
+    <text class="title" x="639" y="92" dominant-baseline="central">5. 배포 직후</text>
+    <text class="sub" x="639" y="110" dominant-baseline="central">1 ~ 3분</text>
+
+    <rect class="gate-post" x="716" y="72" width="110" height="54" rx="9"/>
+    <text class="title" x="771" y="92" dominant-baseline="central">6. 주기적 배치</text>
+    <text class="sub" x="771" y="110" dominant-baseline="central">야간 · 주간</text>
+
+    <!-- Forward pipeline arrows -->
+    <g class="line-blue" marker-end="url(#arrow-blue)">
+      <line x1="148" y1="99" x2="166" y2="99"/>
+      <line x1="282" y1="99" x2="300" y2="99"/>
+      <line x1="420" y1="99" x2="438" y2="99"/>
+      <line x1="554" y1="99" x2="580" y2="99"/>
+      <line x1="696" y1="99" x2="714" y2="99"/>
+    </g>
+
+    <!-- Dropped defect pills below each gate -->
+    <g class="line-red" marker-end="url(#arrow-red)">
+      <line x1="91" y1="126" x2="91" y2="148"/>
+      <line x1="225" y1="126" x2="225" y2="148"/>
+      <line x1="361" y1="126" x2="361" y2="148"/>
+      <line x1="497" y1="126" x2="497" y2="148"/>
+      <line x1="639" y1="126" x2="639" y2="148"/>
+      <line x1="771" y1="126" x2="771" y2="148"/>
+    </g>
+
+    <rect class="drop-pill" x="34" y="152" width="114" height="46" rx="7"/>
+    <text class="drop-txt" x="91" y="169" dominant-baseline="central">타입 · 환각 API</text>
+    <text class="drop-txt" x="91" y="185" dominant-baseline="central">폴더 경계 침범 차단</text>
+
+    <rect class="drop-pill" x="168" y="152" width="114" height="46" rx="7"/>
+    <text class="drop-txt" x="225" y="169" dominant-baseline="central">도메인 계산 오류</text>
+    <text class="drop-txt" x="225" y="185" dominant-baseline="central">가짜 통과 테스트 차단</text>
+
+    <rect class="drop-pill" x="302" y="152" width="118" height="46" rx="7"/>
+    <text class="drop-txt" x="361" y="169" dominant-baseline="central">SQL · 권한(IDOR)</text>
+    <text class="drop-txt" x="361" y="185" dominant-baseline="central">계약 · 화면 UX 이탈 차단</text>
+
+    <rect class="drop-pill" x="440" y="152" width="114" height="46" rx="7"/>
+    <text class="drop-txt" x="497" y="169" dominant-baseline="central">PR 간 결합 충돌</text>
+    <text class="drop-txt" x="497" y="185" dominant-baseline="central">마이그레이션 오류 차단</text>
+
+    <rect class="drop-pill" x="582" y="152" width="114" height="46" rx="7"/>
+    <text class="drop-txt" x="639" y="169" dominant-baseline="central">운영 시크릿 오타</text>
+    <text class="drop-txt" x="639" y="185" dominant-baseline="central">방화벽 누락 즉시 롤백</text>
+
+    <rect class="drop-pill" x="716" y="152" width="110" height="46" rx="7"/>
+    <text class="drop-txt" x="771" y="169" dominant-baseline="central">신규 패키지 CVE</text>
+    <text class="drop-txt" x="771" y="185" dominant-baseline="central">커넥션 누수 · 퇴화 탐지</text>
+
+    <!-- Bottom Section: AI Context Cost Timeline Contrast -->
+    <text class="h-main" x="430" y="240">왜 앞단(1~3관문) 차단이 결정적인가: AI 에이전트 컨텍스트 유지 vs 증발 후 재구성 비용</text>
+    <rect class="panel" x="20" y="252" width="820" height="152" rx="12"/>
+
+    <!-- Track A: Caught Early -->
+    <text class="h-green" x="102" y="284">앞단(1~2관문) 발각</text>
+    <text class="sub" x="102" y="302">세션 · 캐시 살아 있음</text>
+    <rect class="seg-fast" x="186" y="270" width="320" height="42" rx="7"/>
+    <text class="title" x="346" y="285" dominant-baseline="central">코드 저장 → 1초 에러 → 같은 턴 즉시 자가 수정</text>
+    <text class="sub" x="346" y="301" dominant-baseline="central">파일 재탐색 없음 · 최소 토큰 · 수 초 완료</text>
+    <text class="h-green" x="664" y="291" dominant-baseline="central">✔ 비용 1x (가장 저렴하고 정확)</text>
+
+    <!-- Track B: Caught After Deploy -->
+    <text class="h-red" x="102" y="352">배포 후(5관문 뒤) 발각</text>
+    <text class="sub" x="102" y="370">세션 종료 · 컨텍스트 증발</text>
+    <rect class="seg-dead" x="186" y="338" width="144" height="46" rx="7"/>
+    <text class="sub" x="258" y="354" dominant-baseline="central">작업 세션 종료</text>
+    <text class="sub" x="258" y="370" dominant-baseline="central">(맥락 완전 소멸)</text>
+
+    <rect class="seg-slow" x="342" y="338" width="482" height="46" rx="7"/>
+    <text class="title" x="583" y="354" dominant-baseline="central">장애 발생 → 새 세션 기동 → 로그·코드 재탐색 → 원인 추정·수정·재배포</text>
+    <text class="drop-txt" x="583" y="370" dominant-baseline="central">토큰 소모 · 복구 시간 50~100배 급증 + 맥락 누락으로 인한 2차 회귀 위험</text>
+
+    <text class="label" x="430" y="424">결함을 왼쪽 관문에서 잡을수록 에이전트가 방금 수정한 맥락 안에서 바로 고치므로 시간과 토큰이 최소가 된다</text>
+  </g>
+</svg>
